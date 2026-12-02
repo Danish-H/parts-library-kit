@@ -108,7 +108,7 @@ As soon as `partkit check` says ALL GOOD (or after your second fixing attempt), 
 **draft**, so the work isn't lost if the conversation stops here:
 
 ```bash
-partkit submit part.py --draft --model "<your model name>"
+partkit submit part.py --draft --model "<your model name>" [--token pct_...]
 ```
 
 It appears in the Community tab marked "draft · not checked yet". Tell the person in one line that you saved an
@@ -128,13 +128,16 @@ Save their answers as `answers.json`:
 {"checks": [{"id": "c1", "answer": "yes"}, {"id": "c2", "answer": "no", "note": "holes are countersunk on the other side"}]}
 ```
 
+If the person's message contains a **contributor token** (`pct_…`), always pass it as `--token`: it links the part to
+their account so they see its status and get notified. Never print it back or share it.
+
 ## 5. Update the entry with their answers
 
 Ask what name to show (or "Anonymous") and whether to keep it in the library (if not, say the maintainer
 will remove the draft and tell them to reply "remove it"; note that in `--note`). Then:
 
 ```bash
-partkit submit part.py --contributor "Their name" --answers answers.json --model "<your model name>"
+partkit submit part.py --contributor "Their name" --answers answers.json --model "<your model name>" [--token pct_...]
 ```
 
 - If it prints `UPDATED` or `SUBMITTED`, tell them it's in the Community tab: https://www.danishhumair.com/parts/#view=community
@@ -142,6 +145,10 @@ partkit submit part.py --contributor "Their name" --answers answers.json --model
   `out/<family>/submission.zip` to download and tell them to drop it on
   https://www.danishhumair.com/parts/upload.html (one step). Tip for next time: in Claude.ai they can allow
   the domain `parts-library-api.danishhumair.workers.dev` in the code-execution settings.
+
+Later, `partkit status part.py` shows the part's review state, second checks and **maintainer feedback**. If the
+person comes back ("any feedback on my part?") or the status is `changes_requested`, read the note, fix `part.py`,
+re-run `check`, show them the new pictures, and `partkit submit` again: it updates the same entry.
 
 Also offer them the STEP and STL files from `out/<family>/` to use in their own CAD.
 

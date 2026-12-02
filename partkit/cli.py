@@ -8,7 +8,8 @@ Instructions for the AI: https://www.danishhumair.com/parts/chat.md
   partkit check part.py                      # build every size, find clashes, export STEP/STL, render pictures
   partkit check part.py --size 2             # pictures for size index 2 (default: the first size)
   partkit pair part.py --drawing drawing.png # vendor drawing next to the model views (local only, never uploaded)
-  partkit submit part.py --contributor "Name" --answers answers.json [--model "Claude ..."]
+  partkit submit part.py --contributor "Name" --answers answers.json [--token pct_...] [--draft]
+  partkit status part.py                     # review state and maintainer feedback for this part
 
 (`python partkit.py ...` works the same if you only have this file.)
 
@@ -247,11 +248,14 @@ def cmd_submit(a):
     if a.dry_run:
         return
     state = d / "submission.json"            # remembers the id, so the next submit updates the same entry
-    prev = json.loads(state.read_text()).get("id") if state.exists() and not a.new else ""
-    hdr = {"Content-Type": "application/zip", "User-Agent": "partkit/0.2 (+https://www.danishhumair.com/parts)",
+    prev = a.update or (json.loads(state.read_text()).get("id") if state.exists() and not a.new else "")
+    hdr = {"Content-Type": "application/zip", "User-Agent": "partkit/0.4 (+https://www.danishhumair.com/parts)",
            "X-Contributor": a.contributor[:80], "X-Family": fam["family"][:120], "X-Contributor-Key": contributor_key()}
     if prev:
         hdr["X-Update-Id"] = prev
+    tok = a.token or os.environ.get("PARTS_LIBRARY_TOKEN", "")
+    if tok:
+        hdr["X-Account-Token"] = tok
     req = urllib.request.Request(API + "/submit", data=data, method="POST", headers=hdr)
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -262,6 +266,27 @@ def cmd_submit(a):
     except Exception as e:
         print(f"UPLOAD BLOCKED ({e}). Give the user {zp} to download and tell them to drop it on "
               "https://www.danishhumair.com/parts/upload.html")
+
+
+def cmd_status(a):
+    """Status, second checks and maintainer feedback for the parts submitted from this sandbox."""
+    m = load(a.script); d = outdir(m.part)
+    state = d / "submission.json"
+    sid = json.loads(state.read_text()).get("id") if state.exists() else ""
+    req = urllib.request.Request(API + "/mine", data=json.dumps({"key": contributor_key(), "token": a.token or os.environ.get("PARTS_LIBRARY_TOKEN", "")}).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": "partkit/0.4 (+https://www.danishhumair.com/parts)"})
+    subs = json.loads(urllib.request.urlopen(req, timeout=30).read().decode()).get("submissions", [])
+    subs = [s for s in subs if not sid or s["id"] == sid] or subs
+    if not subs:
+        print("No submissions from this sandbox yet."); return
+    for s in subs:
+        print(f"{s['family']}  [{s['id']}]  status: {s.get('status')}  version: {s.get('version', 1)}  review: {s.get('human_review')}")
+        for f in s.get("feedback", []):
+            print(f"  MAINTAINER ({f.get('action')}, {f.get('at', '')[:10]}): {f.get('note')}")
+        for r in s.get("reviews", []):
+            print(f"  SECOND CHECK by {r.get('name')}: {r.get('overall')} {('- ' + r['comment']) if r.get('comment') else ''}")
+    if any(s.get("status") == "changes_requested" for s in subs):
+        print("\nChanges were requested: fix part.py, run `partkit check`, show the person, then `partkit submit` to update the same entry.")
 
 
 def cmd_pair(a):
@@ -306,10 +331,13 @@ def main():
     s.add_argument("--note", default=""); s.add_argument("--dry-run", action="store_true", help="only write submission.zip")
     s.add_argument("--draft", action="store_true", help="submit now as an unverified draft; a later submit updates it")
     s.add_argument("--new", action="store_true", help="make a new entry instead of updating the earlier one")
+    s.add_argument("--token", default="", help="the person's contributor token (pct_...) from danishhumair.com/parts/me.html, links the part to their account")
+    s.add_argument("--update", default="", help="id of an earlier submission to update (needs the same key or the owner's --token)")
+    st = sp.add_parser("status"); st.add_argument("script"); st.add_argument("--token", default="")
     pr = sp.add_parser("pair"); pr.add_argument("script"); pr.add_argument("--drawing", required=True); pr.add_argument("--page", type=int, default=0)
     sp.add_parser("example")
     a = ap.parse_args()
-    {"check": cmd_check, "submit": cmd_submit, "pair": cmd_pair, "example": cmd_example}[a.cmd](a)
+    {"check": cmd_check, "submit": cmd_submit, "pair": cmd_pair, "example": cmd_example, "status": cmd_status}[a.cmd](a)
 
 
 if __name__ == "__main__":

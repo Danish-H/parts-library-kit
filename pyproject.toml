@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "partkit"
-version = "0.3.0"
+version = "0.4.0"
 description = "Build, check and submit moving mechanical parts for the Open Parametric Hardware Library, from any AI sandbox (no FreeCAD needed)."
 readme = "README.md"
 license = { text = "MIT" }
