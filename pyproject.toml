@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "partkit"
+version = "0.2.0"
+description = "Build, check and submit moving mechanical parts for the Open Parametric Hardware Library, from any AI sandbox (no FreeCAD needed)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["build123d", "matplotlib", "pillow"]
+
+[project.scripts]
+partkit = "partkit.cli:main"
+
+[project.urls]
+Library = "https://www.danishhumair.com/parts"
+
+[tool.setuptools.package-data]
+partkit = ["example_part.py"]
