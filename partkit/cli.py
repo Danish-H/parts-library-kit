@@ -96,7 +96,7 @@ def clashes(items, joints, tol):
     return found
 
 
-def render(items, path, view, title, pose=None):
+def render(items, path, view, title, pose=None, transparent=False):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -128,6 +128,9 @@ def render(items, path, view, title, pose=None):
     c, r = (lo + hi) / 2, (hi - lo).max() / 2 * 1.05
     ax.set_xlim(c[0] - r, c[0] + r); ax.set_ylim(c[1] - r, c[1] + r); ax.set_zlim(c[2] - r, c[2] + r)
     ax.set_box_aspect((1, 1, 1)); ax.view_init(elev=elev, azim=azim); ax.set_axis_off()
+    if transparent:  # library thumbnail: no title, no background, so it sits on the site's own view colour
+        fig.patch.set_alpha(0); ax.patch.set_alpha(0)
+        fig.savefig(path, bbox_inches="tight", pad_inches=0.02, transparent=True); plt.close(fig); return
     ax.set_title(title, fontsize=9)
     fig.savefig(path, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
@@ -194,6 +197,7 @@ def cmd_check(a):
     pics = []
     for v in ("iso", "front", "top", "right"):
         p = d / f"{v}.png"; render(items, p, v, f"{part.get('family', '')} {label} · {v}"); pics.append(p)
+    render(items, d / "thumb.png", "iso", "", transparent=True)
     for j in part.get("joints", [])[:2]:
         for v in (j.get("min", 0), j.get("max", 0)):
             p = d / f"joint_{j.get('name', 'j')}_{v:g}.png"
@@ -238,7 +242,7 @@ def cmd_submit(a):
         z.writestr("review/checks.json", json.dumps({"checks": checks}, indent=1))
         z.writestr("review/confirmation.json", json.dumps({"overall": overall, "checks": list(got.values()),
                                                            "corrections": [c.get("note") for c in got.values() if c.get("note")]}, indent=1))
-        z.write(d / "iso.png", "review/model_3d.png")
+        z.write(d / "thumb.png" if (d / "thumb.png").is_file() else d / "iso.png", "review/model_3d.png")
         for p in sorted(d.glob("*.png")):          # model-only pictures; never the drawing pair
             if p.name in ("front.png", "top.png", "right.png", "views.png") or p.name.startswith("joint_"):
                 z.write(p, f"review/M1/{p.stem}_model.png")
