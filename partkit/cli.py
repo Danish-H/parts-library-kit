@@ -142,6 +142,26 @@ def contact_sheet(paths, out):
     sheet.save(out)
 
 
+def contributor_key():
+    """Private key kept in ~/.parts-library/contributor.json: links this person's submissions and lets them update them."""
+    import secrets
+    f = Path(os.environ.get("PARTS_LIBRARY_KEY_FILE", Path.home() / ".parts-library" / "contributor.json"))
+    try:
+        k = json.loads(f.read_text()).get("key")
+        if k:
+            return k
+    except Exception:
+        pass
+    k = "plk_" + secrets.token_urlsafe(32)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"key": k, "created": datetime.now(timezone.utc).isoformat(), "about": "Private key for danishhumair.com/parts. Keep it; don't share it."}))
+    try:
+        os.chmod(f, 0o600)
+    except Exception:
+        pass
+    return k
+
+
 def outdir(part):
     d = Path("out") / "".join(c if c.isalnum() or c in "-_." else "_" for c in str(part.get("family", "part")))
     d.mkdir(parents=True, exist_ok=True)
@@ -197,14 +217,14 @@ def cmd_submit(a):
     got = {c.get("id"): c for c in ans.get("checks", [])}
     answered = [c for c in checks if got.get(c.get("id"), {}).get("answer")]
     no = any(got[c["id"]]["answer"] == "no" for c in answered)
-    overall = ans.get("overall") or ("not reviewed" if not answered else "has problems" if no else "looks right" if len(answered) == len(checks) else "partly checked by contributor")
+    overall = "not reviewed yet (draft, waiting for the contributor)" if a.draft else ans.get("overall") or ("not reviewed" if not answered else "has problems" if no else "looks right" if len(answered) == len(checks) else "partly checked by contributor")
     fam = {"family": str(part.get("family", "Unnamed part")), "title": part.get("title", ""), "vendor": part.get("vendor", ""),
            "source_url": part.get("source_url", ""), "units": "mm", "sizes": part.get("sizes", []), "joints": part.get("joints", []),
            "components": part.get("facts", {}).get("components", ""), "states_and_motion": part.get("facts", {}).get("motion", ""),
            "mounting": part.get("facts", {}).get("mounting", ""), "doubts": part.get("doubts", []), "build": "chat sandbox (build123d / OpenCASCADE)"}
     meta = {"family": fam["family"], "contributor": a.contributor, "model": a.model or part.get("model", "unknown"), "agent": a.agent,
             "skill_version": "partkit-0.1", "source_url": fam["source_url"], "verification": "chat build (not FreeCAD)", "human_review": overall,
-            "note": a.note, "submitted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            "note": a.note, "draft": bool(a.draft), "submitted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("submission_meta.json", json.dumps(meta, indent=1))
@@ -226,13 +246,19 @@ def cmd_submit(a):
     print(f"Packed {zp} ({len(data):,} bytes)")
     if a.dry_run:
         return
-    req = urllib.request.Request(API + "/submit", data=data, method="POST", headers={
-        "Content-Type": "application/zip", "User-Agent": "partkit/0.1 (+https://www.danishhumair.com/parts)",
-        "X-Contributor": a.contributor[:80], "X-Family": fam["family"][:120]})
+    state = d / "submission.json"            # remembers the id, so the next submit updates the same entry
+    prev = json.loads(state.read_text()).get("id") if state.exists() and not a.new else ""
+    hdr = {"Content-Type": "application/zip", "User-Agent": "partkit/0.2 (+https://www.danishhumair.com/parts)",
+           "X-Contributor": a.contributor[:80], "X-Family": fam["family"][:120], "X-Contributor-Key": contributor_key()}
+    if prev:
+        hdr["X-Update-Id"] = prev
+    req = urllib.request.Request(API + "/submit", data=data, method="POST", headers=hdr)
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             body = json.loads(r.read().decode())
-        print("SUBMITTED:", json.dumps(body))
+        state.write_text(json.dumps(body))
+        print(("UPDATED" if prev else "SUBMITTED") + (" AS DRAFT" if a.draft else "") + ":", json.dumps(body))
+        print("Link:", body.get("view", ""))
     except Exception as e:
         print(f"UPLOAD BLOCKED ({e}). Give the user {zp} to download and tell them to drop it on "
               "https://www.danishhumair.com/parts/upload.html")
@@ -278,6 +304,8 @@ def main():
     s = sp.add_parser("submit"); s.add_argument("script"); s.add_argument("--contributor", default="Anonymous")
     s.add_argument("--answers", default=""); s.add_argument("--model", default=""); s.add_argument("--agent", default="chat app sandbox")
     s.add_argument("--note", default=""); s.add_argument("--dry-run", action="store_true", help="only write submission.zip")
+    s.add_argument("--draft", action="store_true", help="submit now as an unverified draft; a later submit updates it")
+    s.add_argument("--new", action="store_true", help="make a new entry instead of updating the earlier one")
     pr = sp.add_parser("pair"); pr.add_argument("script"); pr.add_argument("--drawing", required=True); pr.add_argument("--page", type=int, default=0)
     sp.add_parser("example")
     a = ap.parse_args()

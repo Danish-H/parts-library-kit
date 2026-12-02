@@ -102,6 +102,19 @@ plate -= Pos(x, y, top) * revolve(Plane.XZ * Polygon((0, 0), (D / 2, 0), (d / 2,
 Tips: overlap pieces you add together by 0.01 mm instead of letting faces just touch; leave 0.1–0.3 mm between
 pieces that move against each other; add fillets and chamfers last and drop them if they fail.
 
+### Save a draft right away
+
+As soon as `partkit check` says ALL GOOD (or after your second fixing attempt), save it to the library as a
+**draft**, so the work isn't lost if the conversation stops here:
+
+```bash
+partkit submit part.py --draft --model "<your model name>"
+```
+
+It appears in the Community tab marked "draft · not checked yet". Tell the person in one line that you saved an
+unchecked draft and that their answers will update it. Every later `partkit submit` **updates the same entry**
+(only from this sandbox's private key); use `--new` only for a genuinely different part.
+
 ## 4. Ask the person to check it (the only part they do)
 
 Show the person `out/<family>/pair_LOCAL_ONLY.png` if you made it (drawing next to the model), otherwise
@@ -115,16 +128,17 @@ Save their answers as `answers.json`:
 {"checks": [{"id": "c1", "answer": "yes"}, {"id": "c2", "answer": "no", "note": "holes are countersunk on the other side"}]}
 ```
 
-## 5. Submit (only if they agree)
+## 5. Update the entry with their answers
 
-Ask whether to share it with the library and what name to show (or "Anonymous"). Then:
+Ask what name to show (or "Anonymous") and whether to keep it in the library (if not, say the maintainer
+will remove the draft and tell them to reply "remove it"; note that in `--note`). Then:
 
 ```bash
 partkit submit part.py --contributor "Their name" --answers answers.json --model "<your model name>"
 ```
 
-- If it prints `SUBMITTED`, tell them it's in the Community tab: https://www.danishhumair.com/parts/#view=community
-- If it prints `UPLOAD BLOCKED`, your sandbox can't reach the library. Give the person
+- If it prints `UPDATED` or `SUBMITTED`, tell them it's in the Community tab: https://www.danishhumair.com/parts/#view=community
+- If it prints `UPLOAD BLOCKED` (also for the draft), your sandbox can't reach the library. Give the person
   `out/<family>/submission.zip` to download and tell them to drop it on
   https://www.danishhumair.com/parts/upload.html (one step). Tip for next time: in Claude.ai they can allow
   the domain `parts-library-api.danishhumair.workers.dev` in the code-execution settings.
