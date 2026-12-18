@@ -115,6 +115,12 @@ def loc_matrix(loc):
 
 def overlap(a, b):
     try:
+        ba, bb = a.bounding_box(), b.bounding_box()      # cheap reject first: most pairs are nowhere near each other
+        if ba.min.X > bb.max.X or bb.min.X > ba.max.X or ba.min.Y > bb.max.Y or bb.min.Y > ba.max.Y or ba.min.Z > bb.max.Z or bb.min.Z > ba.max.Z:
+            return 0.0
+    except Exception:
+        pass
+    try:
         x = a & b
         return float(getattr(x, "volume", 0) or 0)
     except Exception:
