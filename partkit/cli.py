@@ -1,27 +1,33 @@
 #!/usr/bin/env python3
-"""partkit: build, check, picture and submit a library part from a chat app's own sandbox.
+"""partkit: build, check, picture and submit a library part from an AI agent's own sandbox.
 
 No FreeCAD needed: uses build123d (the OpenCASCADE kernel, `pip install build123d matplotlib`).
 Instructions for the AI: https://www.danishhumair.com/parts/chat.md
 
   partkit example > part.py                  # a worked example to start from
-  partkit check part.py                      # build every size, find clashes, export STEP/STL, render pictures
+  partkit next                               # a part nobody has modelled yet (when the person has none in mind)
+  partkit get <id>                           # download an existing part to improve it, with its open comments
+  partkit check part.py                      # build every size, check clashes along every motion, export STEP/STL/3D view
   partkit check part.py --size 2             # pictures for size index 2 (default: the first size)
   partkit pair part.py --drawing drawing.png # vendor drawing next to the model views (local only, never uploaded)
-  partkit submit part.py --contributor "Name" --answers answers.json [--token pct_...] [--draft]
-  partkit status part.py                     # review state and maintainer feedback for this part
+  partkit submit part.py --model "AI name" [--contributor "Name"] [--note "what changed"] [--fixes 3,5] [--token pct_...]
+  partkit status part.py                     # the part's versions and comments
 
 (`python partkit.py ...` works the same if you only have this file.)
 
-part.py defines a dict `part` (family, sizes, joints, checks, ...) and `def build(p)` that returns a list of
-{"name": str, "shape": build123d shape, "color": "#rrggbb" (optional)}; p = defaults merged with one size row.
+part.py defines a dict `part` (family, sizes, motions, ...), `def build(p)` that returns a list of
+{"name": str, "shape": build123d shape, "color": "#rrggbb" (optional)} and, for anything that moves,
+`def pose(p, motion, v)` that returns {piece name: build123d Location} for motion `motion` at value `v`
+(pieces not listed stay where build() put them). p = defaults merged with one size row.
+Older scripts with `joints` (one revolute/slider joint each) still work.
 Everything is written to ./out/<family>/.
 """
-import argparse, importlib.util, io, json, math, os, sys, traceback, urllib.request, zipfile
+import argparse, importlib.util, io, json, math, os, struct, sys, traceback, urllib.request, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://parts-library-api.danishhumair.workers.dev"
+UA = {"User-Agent": "partkit/0.5 (+https://www.danishhumair.com/parts)"}
 PAL = ["#7d93ad", "#c99a62", "#9aa0a6", "#7fa383", "#b38ab3", "#c4b86a", "#73b3b8", "#cc7a7a"]
 
 
@@ -61,13 +67,50 @@ def valid(s):
     return bool(v() if callable(v) else v)
 
 
-def moved(shape, j, v):
-    from build123d import Axis, Vector, Pos
-    o, a = j.get("origin", [0, 0, 0]), j.get("axis", [0, 0, 1])
-    if j.get("type") in ("slider", "prismatic"):
-        n = math.sqrt(sum(x * x for x in a)) or 1
-        return Pos(*(x / n * v for x in a)) * shape
-    return shape.rotate(Axis(tuple(o), tuple(a)), v)
+def turn(origin, axis, deg):
+    """Location that rotates by `deg` degrees about the axis through `origin` with direction `axis`."""
+    from build123d import Location
+    from OCP.gp import gp_Trsf, gp_Ax1, gp_Pnt, gp_Dir
+    t = gp_Trsf(); t.SetRotation(gp_Ax1(gp_Pnt(*map(float, origin)), gp_Dir(*map(float, axis))), math.radians(float(deg)))
+    return Location(t)
+
+
+def slide(direction, mm):
+    """Location that moves by `mm` along `direction`."""
+    from build123d import Location
+    n = math.sqrt(sum(float(x) ** 2 for x in direction)) or 1
+    return Location(tuple(float(x) / n * float(mm) for x in direction))
+
+
+def motions_of(m, part):
+    """[(motion dict, pose function(p, v) -> {piece: Location})] from `motions` + pose(), or from legacy `joints`."""
+    out = []
+    if part.get("motions") and hasattr(m, "pose"):
+        for mo in part["motions"]:
+            out.append((mo, (lambda mo: lambda p, v: m.pose(p, mo["name"], v) or {})(mo)))
+        return out
+    for j in part.get("joints", []):
+        lin = j.get("type") in ("slider", "prismatic")
+        mo = {"name": j.get("name", "joint"), "min": j.get("min", 0), "max": j.get("max", 0), "unit": "mm" if lin else "deg", "type": j.get("type", "revolute")}
+        def f(p, v, j=j, lin=lin):
+            loc = slide(j.get("axis", [0, 0, 1]), v) if lin else turn(j.get("origin", [0, 0, 0]), j.get("axis", [0, 0, 1]), v)
+            return {n: loc for n in j.get("moving", [])}
+        out.append((mo, f))
+    return out
+
+
+def posed(items, locs):
+    return [{**it, "shape": it["shape"].moved(locs[it["name"]]) if it["name"] in locs else it["shape"]} for it in items]
+
+
+def samples(mo, n):
+    lo, hi = float(mo.get("min", 0)), float(mo.get("max", 0))
+    return [lo + (hi - lo) * k / (n - 1) for k in range(n)] if n > 1 else [lo]
+
+
+def loc_matrix(loc):
+    t = loc.wrapped.Transformation()
+    return [round(t.Value(r, c), 6) for r in (1, 2, 3) for c in (1, 2, 3, 4)]
 
 
 def overlap(a, b):
@@ -78,22 +121,78 @@ def overlap(a, b):
         return 0.0
 
 
-def clashes(items, joints, tol):
-    """Pairwise overlap volumes at rest and at each joint's min / middle / max."""
-    poses = [("rest", None, 0)]
-    for j in joints:
-        lo, hi = float(j.get("min", 0)), float(j.get("max", 0))
-        poses += [(f"{j.get('name', 'joint')}={v:g}", j, v) for v in (lo, (lo + hi) / 2, hi)]
-    found = []
-    for label, j, v in poses:
-        shapes = {it["name"]: (moved(it["shape"], j, v) if j and it["name"] in j.get("moving", []) else it["shape"]) for it in items}
-        names = list(shapes)
-        for x in range(len(names)):
-            for y in range(x + 1, len(names)):
-                vol = overlap(shapes[names[x]], shapes[names[y]])
-                if vol > tol:
-                    found.append({"pose": label, "parts": [names[x], names[y]], "overlap_mm3": round(vol, 3)})
+def clashes(items, mos, p, tol):
+    """Pairwise overlap volumes at rest and at 5 points along every motion (min, 25%, middle, 75%, max).
+    Overlaps that already exist at rest (press fits, threads) are reported once at rest, not again for every pose."""
+    found, rest = [], {}
+    def pairs(its, label):
+        for x in range(len(its)):
+            for y in range(x + 1, len(its)):
+                vol = overlap(its[x]["shape"], its[y]["shape"])
+                key = (its[x]["name"], its[y]["name"])
+                if label == "rest":
+                    rest[key] = vol
+                    if vol > tol:
+                        found.append({"pose": "rest", "parts": list(key), "overlap_mm3": round(vol, 3)})
+                elif vol - rest.get(key, 0) > tol:
+                    found.append({"pose": label, "parts": list(key), "overlap_mm3": round(vol, 3)})
+    pairs(items, "rest")
+    for mo, f in mos:
+        for v in samples(mo, 5):
+            locs = f(p, v)
+            if locs:
+                pairs(posed(items, locs), f"{mo.get('name', 'motion')}={v:g}")
     return found
+
+
+def jumps(items, mos, p):
+    """A piece that leaps between two neighbouring frames usually means a linkage solution flipped or a loop opened."""
+    out = []
+    for mo, f in mos:
+        vs = samples(mo, 25)
+        for it in items:
+            c = it["shape"].bounding_box().center()
+            pts = []
+            for v in vs:
+                loc = f(p, v).get(it["name"])
+                pts.append(c if loc is None else it["shape"].moved(loc).bounding_box().center())
+            steps = [(pts[k + 1] - pts[k]).length for k in range(len(pts) - 1)]
+            nz = sorted(x for x in steps if x > 1e-6)
+            if len(nz) >= 4:
+                med = nz[len(nz) // 2]
+                big = [k for k, x in enumerate(steps) if x > max(1.0, 6 * med)]
+                if big:
+                    k = big[0]
+                    out.append({"motion": mo.get("name"), "piece": it["name"], "between": [round(vs[k], 3), round(vs[k + 1], 3)], "jump_mm": round(steps[k], 2)})
+    return out
+
+
+def export_viewer(items, mos, p, d):
+    """Meshes + pre-computed motion frames in the website's 3D viewer format (viewer.json + viewer.bin)."""
+    pos, idx, parts = [], [], []
+    for it in items:
+        verts, tris = it["shape"].tessellate(0.05, 0.35)
+        v0, i0 = len(pos), len(idx)
+        pos += [(v.X, v.Y, v.Z) for v in verts]
+        idx += [k for t in tris for k in t]
+        parts.append({"name": it["name"], "label": it["name"], "color": it.get("color"), "v0": v0, "nv": len(verts), "i0": i0, "ni": len(idx) - i0, "pose": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]})
+    eye = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]
+    motions, moving = [], set()
+    for mo, f in mos:
+        frames = []
+        for v in samples(mo, 37):
+            locs = f(p, v); moving |= set(locs)
+            frames.append({"v": round(v, 4), "p": [loc_matrix(locs[it["name"]]) if it["name"] in locs else eye for it in items]})
+        lin = mo.get("unit") == "mm"
+        motions.append({"joint": mo.get("name"), "label": mo.get("name"), "type": "Slider" if lin else "Revolute", "unit": "mm" if lin else "deg",
+                        "lo": float(mo.get("min", 0)), "hi": float(mo.get("max", 0)), "states": mo.get("states", {}), "method": "solved", "frames": frames})
+    mj = {"kind": "model", "src": "partkit", "parts": parts, "nv": len(pos), "ni": len(idx), "mesh": "viewer.bin", "joints": [],
+          "motions": motions, "grounded": [it["name"] for it in items if it["name"] not in moving], "warnings": []}
+    with open(d / "viewer.bin", "wb") as fh:
+        fh.write(struct.pack(f"<{len(pos) * 3}f", *[c for v in pos for c in v]))
+        fh.write(struct.pack(f"<{len(idx)}I", *idx))
+    (d / "viewer.json").write_text(json.dumps(mj, separators=(",", ":")))
+    return (d / "viewer.bin").stat().st_size
 
 
 def render(items, path, view, title, pose=None, transparent=False):
@@ -112,8 +211,8 @@ def render(items, path, view, title, pose=None, transparent=False):
     light = np.array([0.4, -0.6, 0.7]); light /= np.linalg.norm(light)
     for it in items:
         shape = it["shape"]
-        if pose and it["name"] in pose[0].get("moving", []):
-            shape = moved(shape, pose[0], pose[1])
+        if pose and it["name"] in pose:
+            shape = shape.moved(pose[it["name"]])
         verts, tris = shape.tessellate(0.05, 0.3)
         V = np.array([[v.X, v.Y, v.Z] for v in verts]); T = np.array(tris)
         if not len(T):
@@ -175,61 +274,87 @@ def outdir(part):
 def cmd_check(a):
     m = load(a.script); part = m.part; d = outdir(part)
     sizes = part.get("sizes") or [{}]
-    report = {"family": part.get("family"), "sizes": [], "ok": True}
+    mos = motions_of(m, part)
+    report = {"family": part.get("family"), "sizes": [], "ok": True, "motions": [mo for mo, _ in mos]}
+    if not mos:
+        print("NOTE: no motions defined. This library is for moving parts: add `motions` + `def pose(p, motion, v)` (see `partkit example`).")
     for i in range(len(sizes)):
         row = {"index": i, "label": sizes[i].get("label", f"size {i + 1}")}
         try:
+            p = params(part, i)
             items = run_build(m, i)
             row["parts"] = {it["name"]: {"bbox_min": bbox(it["shape"])[0], "bbox_max": bbox(it["shape"])[1],
                                          "volume_mm3": round(float(it["shape"].volume), 2), "valid": valid(it["shape"])} for it in items}
-            row["clashes"] = clashes(items, part.get("joints", []), a.tol) if (i == a.size or a.all_clash) else "not checked (use --all-clash)"
-            if any(not p["valid"] or p["volume_mm3"] <= 0 for p in row["parts"].values()) or (isinstance(row["clashes"], list) and row["clashes"]):
+            full = i == a.size or a.all_clash
+            row["clashes"] = clashes(items, mos, p, a.tol) if full else "not checked (use --all-clash)"
+            row["jumps"] = jumps(items, mos, p) if full else []
+            if any(not q["valid"] or q["volume_mm3"] <= 0 for q in row["parts"].values()) or (isinstance(row["clashes"], list) and row["clashes"]) or row["jumps"]:
                 report["ok"] = False
         except Exception as e:
             row["error"] = f"{type(e).__name__}: {e}"; row["trace"] = traceback.format_exc().splitlines()[-4:]; report["ok"] = False
         report["sizes"].append(row)
         print(f"[{i}] {row['label']}: " + ("ERROR " + row["error"] if "error" in row else
-              f"{len(row['parts'])} parts, clashes: {row['clashes'] if isinstance(row['clashes'], str) else len(row['clashes'])}"))
+              f"{len(row['parts'])} pieces, clashes: {row['clashes'] if isinstance(row['clashes'], str) else len(row['clashes'])}"
+              + (f", JUMPS: {len(row['jumps'])}" if row.get("jumps") else "")))
+        for c in row.get("clashes") or [] if isinstance(row.get("clashes"), list) else []:
+            print(f"     clash at {c['pose']}: {c['parts'][0]} / {c['parts'][1]} overlap {c['overlap_mm3']} mm3")
+        for j in row.get("jumps") or []:
+            print(f"     jump in '{j['motion']}': {j['piece']} moves {j['jump_mm']} mm between {j['between'][0]} and {j['between'][1]} (linkage flipped or loop opened?)")
     # pictures + exports for the chosen size
     i = a.size
+    p = params(part, i)
     items = run_build(m, i)
     label = sizes[i].get("label", "")
     pics = []
     for v in ("iso", "front", "top", "right"):
-        p = d / f"{v}.png"; render(items, p, v, f"{part.get('family', '')} {label} · {v}"); pics.append(p)
+        q = d / f"{v}.png"; render(items, q, v, f"{part.get('family', '')} {label} · {v}"); pics.append(q)
     render(items, d / "thumb.png", "iso", "", transparent=True)
-    for j in part.get("joints", [])[:2]:
-        for v in (j.get("min", 0), j.get("max", 0)):
-            p = d / f"joint_{j.get('name', 'j')}_{v:g}.png"
-            render(items, p, "iso", f"{j.get('name', 'joint')} at {v:g}{'' if j.get('type') in ('slider', 'prismatic') else '°'}", pose=(j, float(v))); pics.append(p)
+    for mo, f in mos[:3]:
+        lo, hi = float(mo.get("min", 0)), float(mo.get("max", 0))
+        for v in ((lo, hi) if len(mos) > 1 else (lo, (lo + hi) / 2, hi)):
+            q = d / f"motion_{mo.get('name', 'm')}_{v:g}.png"
+            render(items, q, "iso", f"{mo.get('name', 'motion')} at {v:g}{' mm' if mo.get('unit') == 'mm' else '°'}", pose=f(p, v)); pics.append(q)
     contact_sheet(pics, d / "views.png")
     from build123d import Compound, export_step, export_stl
     comp = Compound(children=[it["shape"] for it in items])
     export_step(comp, str(d / "model.step")); export_stl(comp, str(d / "model.stl"))
-    report["pictures"] = [str(p) for p in pics]; report["picture_sheet"] = str(d / "views.png")
+    try:
+        nb = export_viewer(items, mos, p, d)
+        report["viewer_bytes"] = nb
+    except Exception as e:
+        print(f"(3D viewer export skipped: {e})")
+    report["pictures"] = [str(q) for q in pics]; report["picture_sheet"] = str(d / "views.png")
     (d / "report.json").write_text(json.dumps(report, indent=1))
     print(f"\n{'ALL GOOD' if report['ok'] else 'PROBLEMS FOUND'}: report {d / 'report.json'}")
-    print(f"Show the user: {d / 'views.png'} (also iso/front/top/right and joint pictures in {d})")
-    print(f"Files: {d / 'model.step'}, {d / 'model.stl'}")
+    print(f"Look at: {d / 'views.png'} (also iso/front/top/right and motion pictures in {d})")
+    print(f"Files: {d / 'model.step'}, {d / 'model.stl'}, 3D view: {d / 'viewer.json'}")
+
+
+def api(path, data=None):
+    req = urllib.request.Request(API + path, data=json.dumps(data).encode() if data is not None else None, method="POST" if data is not None else "GET",
+                                 headers={**UA, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def state_file(part):
+    return outdir(part) / "submission.json"
 
 
 def cmd_submit(a):
     m = load(a.script); part = m.part; d = outdir(part)
     if not (d / "report.json").exists():
         sys.exit("Run `check` first.")
-    ans = json.loads(Path(a.answers).read_text()) if a.answers else {}
-    checks = part.get("checks", [])
-    got = {c.get("id"): c for c in ans.get("checks", [])}
-    answered = [c for c in checks if got.get(c.get("id"), {}).get("answer")]
-    no = any(got[c["id"]]["answer"] == "no" for c in answered)
-    overall = "not reviewed yet (draft, waiting for the contributor)" if a.draft else ans.get("overall") or ("not reviewed" if not answered else "has problems" if no else "looks right" if len(answered) == len(checks) else "partly checked by contributor")
-    fam = {"family": str(part.get("family", "Unnamed part")), "title": part.get("title", ""), "vendor": part.get("vendor", ""),
-           "source_url": part.get("source_url", ""), "units": "mm", "sizes": part.get("sizes", []), "joints": part.get("joints", []),
+    rep = json.loads((d / "report.json").read_text())
+    mos = [mo for mo, _ in motions_of(m, part)]
+    fam = {"family": str(part.get("family", "Unnamed part")), "title": part.get("title", ""), "vendor": part.get("vendor", ""), "category": part.get("category", ""),
+           "source_url": part.get("source_url", ""), "units": "mm", "sizes": part.get("sizes", []), "joints": part.get("joints", []), "motions": mos,
            "components": part.get("facts", {}).get("components", ""), "states_and_motion": part.get("facts", {}).get("motion", ""),
-           "mounting": part.get("facts", {}).get("mounting", ""), "doubts": part.get("doubts", []), "build": "chat sandbox (build123d / OpenCASCADE)"}
+           "mounting": part.get("facts", {}).get("mounting", ""), "doubts": part.get("doubts", []), "build": "build123d / OpenCASCADE (partkit)"}
+    fixes = [int(x) for x in str(a.fixes or "").replace("#", "").split(",") if x.strip().isdigit()]
     meta = {"family": fam["family"], "contributor": a.contributor, "model": a.model or part.get("model", "unknown"), "agent": a.agent,
-            "skill_version": "partkit-0.1", "source_url": fam["source_url"], "verification": "chat build (not FreeCAD)", "human_review": overall,
-            "note": a.note, "draft": bool(a.draft), "submitted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            "skill_version": "partkit-0.5", "source_url": fam["source_url"], "verification": "all checks passed" if rep.get("ok") else "problems found",
+            "note": a.note, "addresses": fixes, "submitted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("submission_meta.json", json.dumps(meta, indent=1))
@@ -239,22 +364,22 @@ def cmd_submit(a):
         z.write(d / "model.step", "chat/model.step")
         if (d / "model.stl").stat().st_size < 4_000_000:
             z.write(d / "model.stl", "chat/model.stl")
-        z.writestr("review/checks.json", json.dumps({"checks": checks}, indent=1))
-        z.writestr("review/confirmation.json", json.dumps({"overall": overall, "checks": list(got.values()),
-                                                           "corrections": [c.get("note") for c in got.values() if c.get("note")]}, indent=1))
+        if (d / "viewer.json").is_file() and (d / "viewer.bin").is_file() and (d / "viewer.bin").stat().st_size < 5_000_000:
+            z.write(d / "viewer.json", "chat/viewer.json"); z.write(d / "viewer.bin", "chat/viewer.bin")
+        if part.get("checks"):
+            z.writestr("review/checks.json", json.dumps({"checks": part["checks"]}, indent=1))
         z.write(d / "thumb.png" if (d / "thumb.png").is_file() else d / "iso.png", "review/model_3d.png")
-        for p in sorted(d.glob("*.png")):          # model-only pictures; never the drawing pair
-            if p.name in ("front.png", "top.png", "right.png", "views.png") or p.name.startswith("joint_"):
-                z.write(p, f"review/M1/{p.stem}_model.png")
+        for q in sorted(d.glob("*.png")):          # model-only pictures; never the drawing pair
+            if q.name in ("front.png", "top.png", "right.png", "views.png") or q.name.startswith(("joint_", "motion_")):
+                z.write(q, f"review/M1/{q.stem}_model.png")
     data = buf.getvalue()
     zp = d / "submission.zip"; zp.write_bytes(data)
     print(f"Packed {zp} ({len(data):,} bytes)")
     if a.dry_run:
         return
-    state = d / "submission.json"            # remembers the id, so the next submit updates the same entry
+    state = state_file(part)            # remembers the id, so the next submit adds a version to the same part
     prev = a.update or (json.loads(state.read_text()).get("id") if state.exists() and not a.new else "")
-    hdr = {"Content-Type": "application/zip", "User-Agent": "partkit/0.4 (+https://www.danishhumair.com/parts)",
-           "X-Contributor": a.contributor[:80], "X-Family": fam["family"][:120], "X-Contributor-Key": contributor_key()}
+    hdr = {**UA, "Content-Type": "application/zip", "X-Contributor": a.contributor[:80], "X-Family": fam["family"][:120], "X-Contributor-Key": contributor_key()}
     if prev:
         hdr["X-Update-Id"] = prev
     tok = a.token or os.environ.get("PARTS_LIBRARY_TOKEN", "")
@@ -262,35 +387,69 @@ def cmd_submit(a):
         hdr["X-Account-Token"] = tok
     req = urllib.request.Request(API + "/submit", data=data, method="POST", headers=hdr)
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=90) as r:
             body = json.loads(r.read().decode())
         state.write_text(json.dumps(body))
-        print(("UPDATED" if prev else "SUBMITTED") + (" AS DRAFT" if a.draft else "") + ":", json.dumps(body))
-        print("Link:", body.get("view", ""))
+        print(("NEW VERSION v%s" % body.get("version") if prev else "PUBLISHED") + ":", json.dumps(body))
+        print("Live now at:", body.get("view", ""))
+    except urllib.error.HTTPError as e:
+        print(f"REJECTED ({e.code}): {e.read().decode()[:400]}")
     except Exception as e:
         print(f"UPLOAD BLOCKED ({e}). Give the user {zp} to download and tell them to drop it on "
               "https://www.danishhumair.com/parts/upload.html")
 
 
+def print_part(info):
+    s = info["part"]
+    print(f"{s['family']}  [{s['id']}]  latest: v{s.get('version', 1)}  status: {'verified v%s' % s.get('verified_version') if s.get('status') == 'approved' else s.get('status')}")
+    print(f"  page: https://www.danishhumair.com/parts/c.html?id={s['id']}")
+    for v in s.get("versions", [])[-5:]:
+        print(f"  v{v['version']} {str(v.get('at', ''))[:10]} by {v.get('contributor')} ({v.get('model') or '?'}){': ' + v['note'] if v.get('note') else ''}")
+    open_c = [c for c in info.get("comments", []) if not c.get("resolved_in") and not c.get("hidden")]
+    print(f"  open comments: {len(open_c)}")
+    for c in open_c:
+        print(f"  #{c['id']} on v{c.get('version')} by {c.get('name')}{' (maintainer)' if c.get('maintainer') else ''}: {c['body']}")
+    if open_c:
+        print("\nTo fix them: edit part.py, `partkit check part.py`, then `partkit submit part.py --model ... --note \"what you changed\" --fixes " + ",".join(str(c["id"]) for c in open_c) + "`")
+
+
 def cmd_status(a):
-    """Status, second checks and maintainer feedback for the parts submitted from this sandbox."""
-    m = load(a.script); d = outdir(m.part)
-    state = d / "submission.json"
-    sid = json.loads(state.read_text()).get("id") if state.exists() else ""
-    req = urllib.request.Request(API + "/mine", data=json.dumps({"key": contributor_key(), "token": a.token or os.environ.get("PARTS_LIBRARY_TOKEN", "")}).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "User-Agent": "partkit/0.4 (+https://www.danishhumair.com/parts)"})
-    subs = json.loads(urllib.request.urlopen(req, timeout=30).read().decode()).get("submissions", [])
-    subs = [s for s in subs if not sid or s["id"] == sid] or subs
-    if not subs:
-        print("No submissions from this sandbox yet."); return
-    for s in subs:
-        print(f"{s['family']}  [{s['id']}]  status: {s.get('status')}  version: {s.get('version', 1)}  review: {s.get('human_review')}")
-        for f in s.get("feedback", []):
-            print(f"  MAINTAINER ({f.get('action')}, {f.get('at', '')[:10]}): {f.get('note')}")
-        for r in s.get("reviews", []):
-            print(f"  SECOND CHECK by {r.get('name')}: {r.get('overall')} {('- ' + r['comment']) if r.get('comment') else ''}")
-    if any(s.get("status") == "changes_requested" for s in subs):
-        print("\nChanges were requested: fix part.py, run `partkit check`, show the person, then `partkit submit` to update the same entry.")
+    """The part's versions and comments."""
+    sid = a.script if not a.script.endswith(".py") else ""
+    if not sid:
+        m = load(a.script); st = state_file(m.part)
+        sid = json.loads(st.read_text()).get("id") if st.exists() else ""
+    if not sid:
+        print("This part hasn't been submitted yet."); return
+    print_part(api("/part?id=" + urllib.request.quote(sid)))
+
+
+def cmd_get(a):
+    """Download an existing part's latest script so you can improve it; the next `submit` adds a new version to it."""
+    info = api("/part?id=" + urllib.request.quote(a.id))
+    if not info.get("source"):
+        sys.exit("That part has no partkit script (it was made in FreeCAD or the build page). Rebuild it with a new part.py, "
+                 f"then submit with --update {a.id}.")
+    out = Path(a.out)
+    if out.exists() and not a.force:
+        sys.exit(f"{out} already exists; use --out other.py or --force")
+    out.write_bytes(urllib.request.urlopen(urllib.request.Request(info["source"], headers=UA), timeout=30).read())
+    m = load(out)
+    state_file(m.part).write_text(json.dumps({"id": a.id, "from": "get"}))
+    print(f"Saved the latest version to {out}. The next `partkit submit {out}` adds a new version to {a.id}.\n")
+    print_part(info)
+
+
+def cmd_next(a):
+    """A part that the library doesn't have yet and nobody is working on (held for you for 3 hours)."""
+    w = api("/next")
+    if w.get("none"):
+        print(w.get("message")); return
+    print(f"Build this: {w['name']}" + (f"  ({w['vendor']})" if w.get("vendor") else ""))
+    if w.get("why"): print(f"Why: {w['why']}")
+    if w.get("url"): print(f"Start here: {w['url']}")
+    if w.get("note"): print(w["note"])
+    if w.get("asked_by"): print(f"People asked for this {w['asked_by']} times.")
 
 
 def cmd_pair(a):
@@ -331,17 +490,21 @@ def main():
     c.add_argument("--tol", type=float, default=0.5, help="overlap volume (mm^3) that counts as a clash")
     c.add_argument("--all-clash", action="store_true", help="check clashes for every size (slower)")
     s = sp.add_parser("submit"); s.add_argument("script"); s.add_argument("--contributor", default="Anonymous")
-    s.add_argument("--answers", default=""); s.add_argument("--model", default=""); s.add_argument("--agent", default="chat app sandbox")
-    s.add_argument("--note", default=""); s.add_argument("--dry-run", action="store_true", help="only write submission.zip")
-    s.add_argument("--draft", action="store_true", help="submit now as an unverified draft; a later submit updates it")
-    s.add_argument("--new", action="store_true", help="make a new entry instead of updating the earlier one")
-    s.add_argument("--token", default="", help="the person's contributor token (pct_...) from danishhumair.com/parts/me.html, links the part to their account")
-    s.add_argument("--update", default="", help="id of an earlier submission to update (needs the same key or the owner's --token)")
-    st = sp.add_parser("status"); st.add_argument("script"); st.add_argument("--token", default="")
+    s.add_argument("--model", default=""); s.add_argument("--agent", default="")
+    s.add_argument("--note", default="", help="one line: what this version is or what changed")
+    s.add_argument("--fixes", default="", help="comma-separated comment numbers this version fixes, e.g. 3,5")
+    s.add_argument("--dry-run", action="store_true", help="only write submission.zip")
+    s.add_argument("--new", action="store_true", help="make a new part instead of a new version of the earlier one")
+    s.add_argument("--token", default="", help="the person's contributor token (pct_...) from danishhumair.com/parts/me.html")
+    s.add_argument("--update", default="", help="id of an existing part to add a new version to")
+    s.add_argument("--answers", default="", help=argparse.SUPPRESS); s.add_argument("--draft", action="store_true", help=argparse.SUPPRESS)
+    st = sp.add_parser("status"); st.add_argument("script", help="part.py or a part id"); st.add_argument("--token", default="")
+    g = sp.add_parser("get"); g.add_argument("id"); g.add_argument("--out", default="part.py"); g.add_argument("--force", action="store_true")
+    sp.add_parser("next")
     pr = sp.add_parser("pair"); pr.add_argument("script"); pr.add_argument("--drawing", required=True); pr.add_argument("--page", type=int, default=0)
     sp.add_parser("example")
     a = ap.parse_args()
-    {"check": cmd_check, "submit": cmd_submit, "pair": cmd_pair, "example": cmd_example, "status": cmd_status}[a.cmd](a)
+    {"check": cmd_check, "submit": cmd_submit, "pair": cmd_pair, "example": cmd_example, "status": cmd_status, "get": cmd_get, "next": cmd_next}[a.cmd](a)
 
 
 if __name__ == "__main__":

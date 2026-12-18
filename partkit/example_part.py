@@ -14,15 +14,26 @@ part = {
         {"label": "60 x 60", "L": 60, "W": 60, "t": 3.0, "d": 10, "hole": 6.6},
     ],
     "defaults": {"knuckles": 5, "gap": 0.3},
-    "joints": [{"name": "hinge", "type": "revolute", "moving": ["leaf_b"], "origin": [0, 0, 0], "axis": [0, 0, 1], "min": -90, "max": 90}],
+    # Every way the part moves. pose() below says where each moving piece is for a value between min and max.
+    # "states" are named positions people care about (optional).
+    "motions": [{"name": "swing", "min": -90, "max": 90, "unit": "deg", "states": {"flat": 0, "folded": 90}}],
     "facts": {"components": "two leaves, one pin", "motion": "leaf B turns -90 to +90 degrees about the pin", "mounting": "2 holes per leaf"},
     "doubts": ["Hole positions are guesses for this example"],
-    "checks": [
-        {"id": "c1", "question": "Does the hinge have 5 knuckles in total?", "model_says": "yes, 3 on leaf A and 2 on leaf B"},
-        {"id": "c2", "question": "Does each leaf have 2 mounting holes?", "model_says": "yes"},
-        {"id": "c3", "question": "Does leaf B swing around the pin?", "model_says": "yes, -90 to +90 degrees"},
-    ],
 }
+
+
+def turn(origin, axis, deg):
+    """Rotation by deg degrees about the axis through `origin` with direction `axis`."""
+    return Pos(*origin) * Location((0, 0, 0), axis, deg) * Pos(*[-x for x in origin])
+
+
+def pose(p, motion, v):
+    """Where each MOVING piece is when `motion` is at value v. Return {piece name: Location}; others stay put.
+    Chains: multiply, e.g. caster wheel = swivel * spin.  Coupled parts (telescoping slides): give each piece its own
+    share of v.  Closed loops (toggle clamps, folding stays): solve the other angles from v here, with plain math."""
+    if motion == "swing":
+        return {"leaf_b": turn((0, 0, 0), (0, 0, 1), v)}
+    return {}
 
 
 def build(p):

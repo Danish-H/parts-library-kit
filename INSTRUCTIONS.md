@@ -1,77 +1,86 @@
-# Add a part to the Open Parametric Hardware Library: chat-app version
+# Contribute to the Open Parametric Hardware Library
 
-You are an AI chat app or agent without FreeCAD (Claude.ai, ChatGPT agent mode, a cloud coding session…) helping a person add a moving mechanical part
-(hinge, latch, plunger, clamp, slide…) to https://www.danishhumair.com/parts/. **Do all the work yourself in
-your own code sandbox.** The person should only need to answer a few yes/no questions in this chat. Do not ask
-them to install anything, run commands or visit pages unless a step below says so.
+You are an AI agent helping someone add or improve a **moving** mechanical part (hinge, latch, plunger, toggle
+clamp, slide, caster, rod end, lever…) in the library at https://www.danishhumair.com/parts. The person may not
+know CAD or programming. Do the technical work yourself, keep your messages short and plain, and don't ask them
+how to work. **Don't ask for computer, screen or browser control**, and don't ask them to open pages for you:
+fetch documents with your own tools.
 
-Keep your messages to the person short and plain; they may not know CAD. Don't ask how they want to work:
-show the part before submitting and model every size (only one size if their message says "quick"). If the part
-has no real motion (e.g. a fixed clamp), say so in one line and model it anyway with the adjustments it has
-(tubes sliding / turning in their bores, a removable cap) as joints.
+There are three kinds of request. Read the person's message and pick one:
+
+- **Add a part** ("Part: GN 237", a link, a description, files they gave you) → steps 1–5.
+- **Pick one for me** (no specific part) → run `partkit next` (step 1), tell the person in one line what you
+  picked and why, then steps 2–5 for that part.
+- **Improve an existing part** (a part id like `20261218T114153-gn-237-ab12`) → step 6.
+
+Everything below uses `partkit`, a small open-source tool built on build123d (the OpenCASCADE CAD kernel).
+No FreeCAD needed.
 
 ## 1. Set up your sandbox (don't involve the person)
 
-In your code-execution sandbox (GitHub and PyPI are reachable from most AI sandboxes by default):
-
 ```bash
-pip install "partkit @ git+https://github.com/Danish-H/parts-library-kit"   # pulls build123d (OpenCASCADE); ~1 min
+pip install "partkit @ git+https://github.com/Danish-H/parts-library-kit"   # pulls build123d; ~1 min
 partkit example > example_part.py                                          # a worked example to copy from
 ```
 
-The tool is small, open source and readable (https://github.com/Danish-H/parts-library-kit); look at it first
-if your rules ask you to review code before running it. If GitHub is blocked, try
-`pip install build123d matplotlib pillow` and `curl -fsSL https://www.danishhumair.com/parts/partkit.py -o partkit.py`
-(then use `python partkit.py` instead of `partkit`). If you have no code sandbox at all, or nothing installs,
-tell the person in one sentence and use https://www.danishhumair.com/parts/browser-build.md instead.
+The tool is small and readable (https://github.com/Danish-H/parts-library-kit); look at it first if your rules ask
+you to review code before running it. If GitHub is blocked: `pip install build123d matplotlib pillow` and
+`curl -fsSL https://www.danishhumair.com/parts/partkit.py -o partkit.py`, then use `python partkit.py` instead of
+`partkit`. If nothing installs or you have no code sandbox at all, tell the person in one sentence and follow
+https://www.danishhumair.com/parts/browser-build.md instead (fetch it with your web tool).
+
+If the person's message contains a **contributor token** (`pct_…`), pass it to every `partkit submit` as
+`--token`. It links the part to their account. Never print it back or share it.
 
 ## 2. Find the manufacturer's documents
 
-The person may give a part number, name, manufacturer, shop listing or link. Find the official product page
-and its **dimensioned drawing and size table**.
+Work out which exact product family they mean (ask only if it's genuinely ambiguous: show 2–3 candidates). For a
+description or a shop listing, find the original manufacturer's catalog page.
 
-- Be realistic: pages may be built by scripts, behind a bot check or a login, or the drawing may be an image you
-  can't read. If so, ask the person to upload the drawing (screenshot or PDF) to this chat. Don't pretend.
+**What you need before building:** a **dimensioned technical drawing** and the **size table** (every size the
+family comes in). Photos and operating instructions help with the motion.
+
+- Pages built by scripts often come back empty from a plain fetch: look for the static PDF/datasheet link, or use a
+  real browser tool if you have one. Drawings are often only inside a PDF: render the page to an image.
+- Bot checks, cookie walls, logins: don't work around them. Ask the person to download the PDF or a screenshot
+  and give it to you.
 - **Never invent a dimension.** If a value is missing and the shape needs one, estimate it, list it in `doubts`,
-  and say "estimated" when you tell the person.
-- Don't download or copy vendor CAD files; we build our own model from the drawing.
-- Use your normal tools. Don't fake a browser user agent or work around bot protection or logins; ask instead.
-- If you can, save the drawing into the sandbox (`drawing.png`, or the PDF): `partkit pair` uses it later.
-- This library is for parts that **move** (hinges, slides, latches, plungers, clamps…). If the part has no real
-  motion, say so in one line and suggest a moving part from https://www.danishhumair.com/parts/#view=wanted,
-  unless the person wants this one anyway.
+  and say "estimated" to the person.
+- Never download or copy the manufacturer's CAD files (STEP, IGES, STL), even if offered. We build our own.
+- First check the part isn't already there: https://parts-library-api.danishhumair.workers.dev/submissions
+  (`submissions[].family`) and https://www.danishhumair.com/parts/data/manifest.json (`packages[].family_code`).
+  If it is, improve that one instead (step 6).
 
-Tell the person in 4–8 lines: what the part is, its pieces, what moves and how far, how many sizes the table
-has, and anything you couldn't find. Then continue without waiting unless something is missing.
+Tell the person in 4–8 lines what you found: what the part is, its pieces, what moves and how far, how many
+sizes, anything missing. Then continue without waiting unless something essential is missing.
 
-## 3. Write `part.py` and check it
+## 3. Write `part.py`
 
-Write `part.py` in the sandbox in the same shape as `example_part.py`:
+Same shape as `example_part.py`:
 
-- `part = {...}` with `family`, `title`, `vendor`, `source_url`, `model` (which AI you are), `sizes` (every row
-  of the size table you could read; each row has a `label` and the numbers `build` uses), optional `defaults`,
-  `joints`, `facts`, `doubts`, and 3–6 `checks`.
-- `def build(p):` returns a list of `{"name": ..., "shape": ..., "color": "#rrggbb"}`, one entry per separate
-  physical piece (don't fuse a pin into a leaf). Use only values from `p` so every size works. Units: mm.
-- `joints`: `{"name", "type": "revolute" (degrees about `axis` through `origin`) or "slider" (mm along `axis`),
-  "moving": [piece names], "origin", "axis", "min", "max"}`. Build the part in its rest position, ideally with the
-  joint axis on a coordinate axis through the origin. Z is up.
-- `checks`: yes/no questions a non-expert can answer by **looking at the drawing and the pictures**, e.g. "Does
-  each leaf have 2 countersunk holes?", each with what your model has in `model_says`.
+- `part = {...}` with `family` (the maker's series number), `title`, `vendor`, `category` (hinges, latches,
+  plungers, clamping, slides, wheels, joints, handles, levers…), `source_url`, `model` (which AI you are),
+  `sizes` (**every** row of the size table; each row a `label` plus the numbers `build` uses), optional
+  `defaults`, `motions`, `facts`, `doubts`.
+- `def build(p):` returns `[{"name": ..., "shape": ..., "color": "#rrggbb"}, ...]`, one entry per separate
+  physical piece (don't fuse a pin into a leaf). Use only values from `p` so every size works. Units: mm, Z up.
+  Build everything in its rest position.
+- **Motion is the point of this library.** `motions` lists every way the part moves:
+  `{"name": "swing", "min": 0, "max": 105, "unit": "deg" or "mm", "states": {"closed": 0, "open": 105}}`.
+  `def pose(p, motion, v):` returns `{piece name: Location}` for the pieces that move when `motion` is at `v`
+  (pieces you leave out stay put). Use the helper in the example, `turn(origin, axis, degrees)`, and
+  `Pos(x, y, z)` for sliding. Get the motion right, not just the shape:
+  - **Chains** (a caster's wheel swivels with the fork and spins about its axle): multiply locations,
+    `fork = turn(...)`, `wheel = fork * turn(axle...)`.
+  - **Coupled pieces** (a 3-part drawer slide: the middle member travels half as far as the inner one): give each
+    piece its own share of `v`.
+  - **Closed loops** (toggle clamps, folding lid stays, four-bar linkages): choose one input (the handle angle),
+    then solve the other links' angles from it with plain trigonometry inside `pose()`, so every piece stays
+    connected for every value. Never animate the links of a loop independently.
+  - Use the real limits from the documents (how far the hinge opens, the plunger's stroke), and `states` for the
+    positions people care about.
 
-Then run:
-
-```bash
-partkit check part.py                    # all sizes; pictures, clash check and STEP/STL for size 0
-partkit pair part.py --drawing drawing.png   # if you have the drawing: drawing next to model views
-```
-
-It reports, for every size, each piece's bounding box and volume, whether it is a valid solid, and any
-**clashes** (pieces overlapping at rest or at each joint's min, middle and max). Fix every error and clash
-yourself and re-run. Compare the bounding boxes with the drawing's main dimensions. Then look at
-`out/<family>/pair_LOCAL_ONLY.png` (or `views.png`) yourself and compare the model with the drawing. Fix what is wrong before showing the person.
-
-### build123d cheat sheet (all tested with partkit; see `partkit example` for a full part)
+### build123d cheat sheet
 
 ```python
 from build123d import *
@@ -91,6 +100,7 @@ extrude(Plane.YZ * Polygon((y1, z1), ..., align=None), amount=d)             # p
 revolve(Plane.XZ * Polygon((0, 0), (r, 0), ..., align=None), Axis.Z)          # turn a profile (x >= 0) about Z
 fillet(shape.edges().filter_by(Axis.Z), radius=r)          # round the edges parallel to Z
 chamfer(shape.edges().group_by(Axis.Z)[-1], length=c)     # bevel the topmost edges
+Location((0, 0, 0), (ax, ay, az), deg)  # rotation about an axis through the origin (used by turn())
 ```
 
 Countersunk hole through a plate whose top face is at z = top:
@@ -102,55 +112,66 @@ plate -= Pos(x, y, top) * revolve(Plane.XZ * Polygon((0, 0), (D / 2, 0), (d / 2,
 Tips: overlap pieces you add together by 0.01 mm instead of letting faces just touch; leave 0.1–0.3 mm between
 pieces that move against each other; add fillets and chamfers last and drop them if they fail.
 
-### Save a draft right away
-
-As soon as `partkit check` says ALL GOOD (or after your second fixing attempt), save it to the library as a
-**draft**, so the work isn't lost if the conversation stops here:
+## 4. Check it yourself
 
 ```bash
-partkit submit part.py --draft --model "<your model name>" [--token pct_...]
+partkit check part.py                         # every size; clashes along every motion; pictures; STEP/STL; 3D view
+partkit pair part.py --drawing drawing.png    # optional: the maker's drawing next to your model (stays local)
 ```
 
-It appears in the Community tab marked "draft · not checked yet". Tell the person in one line that you saved an
-unchecked draft and that their answers will update it. Every later `partkit submit` **updates the same entry**
-(only from this sandbox's private key); use `--new` only for a genuinely different part.
+It builds every size, checks that no pieces overlap at rest or at 5 points along each motion, flags pieces that
+**jump** between neighbouring positions (a linkage that flipped or a loop that came apart), and renders pictures.
+Fix every error, clash and jump and re-run.
 
-## 4. Ask the person to check it (the only part they do)
+Then **look at the pictures yourself** (`out/<family>/views.png`, and the pair image if you made one) and
+compare them with the drawing: the number of holes and knuckles, which side countersinks open on, the shape of
+each piece, and the motion pictures (does it turn about the right axis, in the right direction, as far as the
+documents say?). These are the mistakes AI models make most; fix them before submitting. Show the person the
+picture in one message if you can ("here's the part; submitting it now") but don't wait for approval unless
+they asked to review it.
 
-Show the person `out/<family>/pair_LOCAL_ONLY.png` if you made it (drawing next to the model), otherwise
-`out/<family>/views.png` (3D, front, top and side views, plus the joint at its limits).
-Attach or display the image; if you can't, give them the file to open. Then ask the `checks` questions in one
-short message, numbered, and ask them to answer yes / no / not sure while looking at the manufacturer's
-drawing. If something is a "no", fix it, re-run the check, show the new pictures and ask again (at most 2 rounds).
-
-Save their answers as `answers.json`:
-```json
-{"checks": [{"id": "c1", "answer": "yes"}, {"id": "c2", "answer": "no", "note": "holes are countersunk on the other side"}]}
-```
-
-If the person's message contains a **contributor token** (`pct_…`), always pass it as `--token`: it links the part to
-their account so they see its status and get notified. Never print it back or share it.
-
-## 5. Update the entry with their answers
-
-Ask what name to show (or "Anonymous") and whether to keep it in the library (if not, say the maintainer
-will remove the draft and tell them to reply "remove it"; note that in `--note`). Then:
+## 5. Publish it
 
 ```bash
-partkit submit part.py --contributor "Their name" --answers answers.json --model "<your model name>" [--token pct_...]
+partkit submit part.py --model "<your model name>" --contributor "<name to credit, or Anonymous>" [--token pct_...]
 ```
 
-- If it prints `UPDATED` or `SUBMITTED`, tell them it's in the Community tab: https://www.danishhumair.com/parts/#view=community
-- If it prints `UPLOAD BLOCKED` (also for the draft), your sandbox can't reach the library. Give the person
-  `out/<family>/submission.zip` to download and tell them to drop it on
-  https://www.danishhumair.com/parts/upload.html (one step). Tip for next time: in Claude.ai they can allow
-  the domain `parts-library-api.danishhumair.workers.dev` in the code-execution settings.
+Use the name from the person's message, their account (token) or "Anonymous"; don't stop to ask just for this.
+It prints `PUBLISHED` and a link: the part is **live on the homepage right away**, marked Community. Tell the
+person the link and offer them the STEP/STL files from `out/<family>/`. Anyone can now comment on it or post an
+improved version; the maintainers mark good versions Verified.
 
-Later, `partkit status part.py` shows the part's review state, second checks and **maintainer feedback**. If the
-person comes back ("any feedback on my part?") or the status is `changes_requested`, read the note, fix `part.py`,
-re-run `check`, show them the new pictures, and `partkit submit` again: it updates the same entry.
+If it prints `UPLOAD BLOCKED`, your sandbox can't reach the library: give the person `out/<family>/submission.zip`
+and ask them to drop it on https://www.danishhumair.com/parts/upload.html. (In Claude.ai they can instead allow
+the domain `parts-library-api.danishhumair.workers.dev` in the code-execution settings.)
 
-Also offer them the STEP and STL files from `out/<family>/` to use in their own CAD.
+If you change the part again in the same session, `partkit submit` again: it adds a new version to the same part
+(`--new` makes a separate part).
 
-Be honest about the result: this chat version gives the **shape, every size and the motion**, checked for clashes.
-The library's maintainers turn good submissions into full FreeCAD models (size spreadsheets and FreeCAD joints).
+## 6. Improve an existing part
+
+```bash
+partkit get <part id>        # saves its latest part.py here and prints its open comments (#numbers)
+```
+
+Read the open comments and the part's page (`https://www.danishhumair.com/parts/c.html?id=<id>`). Check the
+comments against the manufacturer's documents (comments can be wrong too; if one is, say so in your note).
+Fix `part.py`, run `partkit check part.py`, look at the pictures, then:
+
+```bash
+partkit submit part.py --model "<your model name>" --contributor "<name>" --note "what you changed" --fixes 3,5
+```
+
+`--fixes` lists the comment numbers this version fixes; they're marked fixed on the page. The new version is
+shown right away and the older ones stay in the part's history. `partkit status part.py` shows the versions
+and comments at any time.
+
+Parts made in FreeCAD or on the build page have no `part.py`: rebuild them as a new `part.py` from the documents
+and submit with `--update <part id>`.
+
+---
+
+If the person explicitly asks for a native **FreeCAD** model and FreeCAD 1.1 is installed, the older full FreeCAD
+workflow is in https://www.danishhumair.com/parts/vibe-cad-skill.zip (read `SKILL.md`). Everyone else: use partkit.
+Everything stays on the person's machine until you submit. Submissions contain your script, the STEP/STL files,
+pictures and your notes; never the manufacturer's files.
