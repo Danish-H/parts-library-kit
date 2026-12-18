@@ -179,20 +179,27 @@ def explode_steps(m, p, items):
         if d.length < 1e-9: raise ValueError(f"explode step {k + 1}: dir is zero")
         miss = [n for n in st.get("parts", []) if n not in names]
         if miss: raise ValueError(f"explode step {k + 1}: unknown pieces {miss} (build() names: {sorted(names)})")
+        on = st.get("on")
+        if on is not None and not (isinstance(on, int) and 1 <= on <= k):
+            raise ValueError(f"explode step {k + 1}: 'on' must be the number of an earlier step (1..{k})")
         out.append({"title": str(st.get("title") or f"Step {k + 1}"), "note": str(st.get("note") or ""), "parts": list(st.get("parts", [])),
-                    "dir": tuple(d.normalized()), "dist": float(st.get("dist", 50))})
+                    "dir": tuple(d.normalized()), "dist": float(st.get("dist", 50)), "on": on})
     return out
 
 
 def explode_locs(steps, u):
     """Piece -> Location at explode amount u in [0, 1]: the last step leaves first, then the one before it, and so on."""
     from build123d import Location, Vector
-    n, out = len(steps), {}
+    n, out, off = len(steps), {}, []
     for k, st in enumerate(steps):
         f = min(1.0, max(0.0, u * n - (n - 1 - k)))
-        if f > 0:
+        v = [c * st["dist"] * f for c in st["dir"]]
+        if st.get("on"):   # rides on an earlier step (screws on the rail they hold): add that step's offset
+            v = [a + b for a, b in zip(v, off[st["on"] - 1])]
+        off.append(v)
+        if any(abs(c) > 1e-9 for c in v):
             for name in st["parts"]:
-                out[name] = Location(tuple(c * st["dist"] * f for c in st["dir"]))
+                out[name] = Location(tuple(v))
     return out
 
 
