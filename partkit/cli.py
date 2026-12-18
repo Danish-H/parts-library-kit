@@ -167,6 +167,73 @@ def jumps(items, mos, p):
     return out
 
 
+def explode_steps(m, p, items):
+    """Assemblies: explode(p) -> ordered assembly steps [{title, parts:[names], dir:(x,y,z), dist}]. Step 1 goes on first."""
+    from build123d import Location, Vector
+    if not hasattr(m, "explode"):
+        return []
+    names = {it["name"] for it in items}
+    out = []
+    for k, st in enumerate(m.explode(p) or []):
+        d = Vector(*st.get("dir", (0, 0, 1)))
+        if d.length < 1e-9: raise ValueError(f"explode step {k + 1}: dir is zero")
+        miss = [n for n in st.get("parts", []) if n not in names]
+        if miss: raise ValueError(f"explode step {k + 1}: unknown pieces {miss} (build() names: {sorted(names)})")
+        out.append({"title": str(st.get("title") or f"Step {k + 1}"), "note": str(st.get("note") or ""), "parts": list(st.get("parts", [])),
+                    "dir": tuple(d.normalized()), "dist": float(st.get("dist", 50))})
+    return out
+
+
+def explode_locs(steps, u):
+    """Piece -> Location at explode amount u in [0, 1]: the last step leaves first, then the one before it, and so on."""
+    from build123d import Location, Vector
+    n, out = len(steps), {}
+    for k, st in enumerate(steps):
+        f = min(1.0, max(0.0, u * n - (n - 1 - k)))
+        if f > 0:
+            for name in st["parts"]:
+                out[name] = Location(tuple(c * st["dist"] * f for c in st["dir"]))
+    return out
+
+
+def explode_clashes(items, steps, tol):
+    """Take the assembly apart in reverse order; each step's pieces must slide out without passing through the pieces
+    still in place (the ground pieces and every earlier step)."""
+    from build123d import Location, Vector
+    found, by = [], {it["name"]: it for it in items}
+    for k in range(len(steps) - 1, -1, -1):
+        st = steps[k]
+        later = {n for s2 in steps[k:] for n in s2["parts"]}
+        still = [it for it in items if it["name"] not in later]
+        moving = [by[n] for n in st["parts"]]
+        rest = {(a["name"], b["name"]): overlap(a["shape"], b["shape"]) for a in moving for b in still}
+        for f in (0.25, 0.5, 0.75, 1.0):
+            loc = Location(tuple(c * st["dist"] * f for c in st["dir"]))
+            for a in moving:
+                sa = a["shape"].moved(loc)
+                for b in still:
+                    vol = overlap(sa, b["shape"])
+                    if vol - rest[(a["name"], b["name"])] > tol:
+                        found.append({"step": k + 1, "title": st["title"], "at": f, "parts": [a["name"], b["name"]], "overlap_mm3": round(vol, 3)})
+                        break
+    # fully exploded: nothing may overlap (a later step must go further than an earlier one in the same direction)
+    if steps:
+        locs = explode_locs(steps, 1.0)
+        ex = [{**it, "shape": it["shape"].moved(locs[it["name"]]) if it["name"] in locs else it["shape"]} for it in items]
+        for x in range(len(ex)):
+            for y in range(x + 1, len(ex)):
+                if ex[x]["name"] in locs or ex[y]["name"] in locs:
+                    vol = overlap(ex[x]["shape"], ex[y]["shape"]) - overlap(items[x]["shape"], items[y]["shape"])
+                    if vol > tol:
+                        found.append({"step": 0, "title": "fully exploded view", "at": 1.0, "parts": [ex[x]["name"], ex[y]["name"]], "overlap_mm3": round(vol, 3)})
+    # one report per step/pair is enough
+    seen, uniq = set(), []
+    for c in found:
+        key = (c["step"], tuple(c["parts"]))
+        if key not in seen: seen.add(key); uniq.append(c)
+    return uniq
+
+
 def mesh_tol(items, budget):
     """Tessellation tolerance that keeps the viewer mesh near `budget` bytes (fine threads/springs explode otherwise)."""
     lo = [min(bbox(it["shape"])[0][k] for it in items) for k in range(3)]; hi = [max(bbox(it["shape"])[1][k] for it in items) for k in range(3)]
@@ -211,18 +278,18 @@ def dims_of(m, p, items=None):
     return out
 
 
-def export_viewer(items, mos, p, d, budget=4_000_000, stem="viewer", dims=None):
+def export_viewer(items, mos, p, d, budget=4_000_000, stem="viewer", dims=None, steps=None):
     """Meshes + pre-computed motion frames in the website's 3D viewer format (<stem>.json + <stem>.bin).
     Coarsens the mesh until the binary is under `budget` bytes."""
     tol = mesh_tol(items, budget)
     for _ in range(5):
-        n = _export_viewer(items, mos, p, d, tol, stem, dims or [])
+        n = _export_viewer(items, mos, p, d, tol, stem, dims or [], steps or [])
         if n <= budget: return n
         tol *= 2
     return n
 
 
-def _export_viewer(items, mos, p, d, tol, stem, dims):
+def _export_viewer(items, mos, p, d, tol, stem, dims, steps=()):
     pos, idx, parts = [], [], []
     for it in items:
         verts, tris = it["shape"].tessellate(tol, 0.5)
@@ -242,6 +309,14 @@ def _export_viewer(items, mos, p, d, tol, stem, dims):
                         "lo": float(mo.get("min", 0)), "hi": float(mo.get("max", 0)), "states": mo.get("states", {}), "method": "solved", "frames": frames})
     mj = {"kind": "model", "src": "partkit", "parts": parts, "nv": len(pos), "ni": len(idx), "mesh": stem + ".bin", "joints": [],
           "motions": motions, "grounded": [it["name"] for it in items if it["name"] not in moving], "warnings": [], "dims": dims}
+    if steps:   # assemblies: an "explode" pseudo-motion (0 = assembled, 1 = fully apart, steps leave in reverse order) + the steps
+        nf = min(97, 8 * len(steps) + 1)
+        fr = []
+        for k in range(nf):
+            u = k / (nf - 1); locs = explode_locs(steps, u)
+            fr.append({"v": round(u, 5), "p": [loc_matrix(locs[it["name"]]) if it["name"] in locs else eye for it in items]})
+        mj["explode"] = {"steps": [{"title": s["title"], "note": s["note"], "parts": s["parts"]} for s in steps],
+                         "motion": {"joint": "explode", "label": "explode", "type": "Slider", "unit": "", "lo": 0, "hi": 1, "states": {}, "method": "solved", "frames": fr}}
     with open(d / (stem + ".bin"), "wb") as fh:
         fh.write(struct.pack(f"<{len(pos) * 3}f", *[c for v in pos for c in v]))
         fh.write(struct.pack(f"<{len(idx)}I", *idx))
@@ -330,7 +405,10 @@ def cmd_check(a):
     sizes = part.get("sizes") or [{}]
     mos = motions_of(m, part)
     report = {"family": part.get("family"), "sizes": [], "ok": True, "motions": [mo for mo, _ in mos]}
-    if not hasattr(m, "dims"):
+    is_asm = part.get("kind") == "assembly"
+    if is_asm and not hasattr(m, "explode"):
+        print("NOTE: no explode(p) defined. Add it so the website can show the exploded view and step-by-step instructions (see assemble.md).")
+    if not hasattr(m, "dims") and not is_asm:
         print("NOTE: no dims(p) defined. Add it so the website can draw the catalog dimensions (A, B, C...) on the 3D view and we can check them (see `partkit example`).")
     if not mos:
         print("NOTE: no motions defined. This library is for moving parts: add `motions` + `def pose(p, motion, v)` (see `partkit example`).")
@@ -345,6 +423,11 @@ def cmd_check(a):
             row["clashes"] = clashes(items, mos, p, a.tol) if full else "not checked (use --all-clash)"
             row["jumps"] = jumps(items, mos, p) if full else []
             row["dims"] = dims_of(m, p, items if full else None)
+            if hasattr(m, "explode") and full:
+                st = explode_steps(m, p, items)
+                row["explode_steps"] = len(st)
+                row["explode_clashes"] = explode_clashes(items, st, a.tol)
+                if row["explode_clashes"]: report["ok"] = False
             bad = [q for q in row["dims"] if q.get("status") in ("mismatch", "off part")]
             if bad: report["ok"] = False
             if any(not q["valid"] or q["volume_mm3"] <= 0 for q in row["parts"].values()) or (isinstance(row["clashes"], list) and row["clashes"]) or row["jumps"]:
@@ -362,6 +445,9 @@ def cmd_check(a):
                 print(f"     dimension {q['symbol']}: measured {q['measured']} but the size table says {q['table_value']} (points in dims() or the geometry are off)")
             elif q.get("status") == "off part":
                 print(f"     dimension {q['symbol']}: its end points are {q['off_surface_mm']} mm away from the model; put them on the real edges/faces it measures")
+        for c in row.get("explode_clashes") or []:
+            print(f"     explode step {c['step']} ('{c['title']}'): {c['parts'][0]} passes through {c['parts'][1]} at {int(c['at'] * 100)}% of its way out. "
+                  "Change its dir/dist or the step order (later steps come out first).")
         for j in row.get("jumps") or []:
             print(f"     jump in '{j['motion']}': {j['piece']} moves {j['jump_mm']} mm between {j['between'][0]} and {j['between'][1]} (linkage flipped or loop opened?)")
     # pictures + exports for the chosen size
@@ -383,7 +469,7 @@ def cmd_check(a):
     comp = Compound(children=[it["shape"] for it in items])
     export_step(comp, str(d / "model.step")); export_stl(comp, str(d / "model.stl"))
     try:
-        nb = export_viewer(items, mos, p, d, dims=dims_of(m, p, items))
+        nb = export_viewer(items, mos, p, d, dims=dims_of(m, p, items), steps=explode_steps(m, p, items))
         report["viewer_bytes"] = nb
     except Exception as e:
         print(f"(3D viewer export skipped: {e})")
@@ -428,7 +514,8 @@ def cmd_submit(a):
     fam = {"family": str(part.get("family", "Unnamed part")), "title": part.get("title", ""), "vendor": part.get("vendor", ""), "category": part.get("category", ""),
            "source_url": part.get("source_url", ""), "units": "mm", "sizes": part.get("sizes", []), "joints": part.get("joints", []), "motions": mos,
            "components": part.get("facts", {}).get("components", ""), "states_and_motion": part.get("facts", {}).get("motion", ""),
-           "mounting": part.get("facts", {}).get("mounting", ""), "doubts": part.get("doubts", []), "build": "build123d / OpenCASCADE (partkit)"}
+           "mounting": part.get("facts", {}).get("mounting", ""), "doubts": part.get("doubts", []), "build": "build123d / OpenCASCADE (partkit)",
+           "kind": part.get("kind", "part"), "why": part.get("why", ""), "bom": part.get("bom", [])}
     fixes = [int(x) for x in str(a.fixes or "").replace("#", "").split(",") if x.strip().isdigit()]
     meta = {"family": fam["family"], "contributor": a.contributor, "model": a.model or part.get("model", "unknown"), "agent": a.agent,
             "skill_version": "partkit-0.7", "source_url": fam["source_url"], "verification": "all checks passed" if rep.get("ok") else "problems found",
