@@ -167,11 +167,28 @@ def jumps(items, mos, p):
     return out
 
 
-def export_viewer(items, mos, p, d):
-    """Meshes + pre-computed motion frames in the website's 3D viewer format (viewer.json + viewer.bin)."""
+def mesh_tol(items, budget):
+    """Tessellation tolerance that keeps the viewer mesh near `budget` bytes (fine threads/springs explode otherwise)."""
+    lo = [min(bbox(it["shape"])[0][k] for it in items) for k in range(3)]; hi = [max(bbox(it["shape"])[1][k] for it in items) for k in range(3)]
+    diag = math.dist(lo, hi) or 1.0
+    return max(0.02, diag * (0.0015 if budget > 3_000_000 else 0.004))
+
+
+def export_viewer(items, mos, p, d, budget=4_000_000, stem="viewer"):
+    """Meshes + pre-computed motion frames in the website's 3D viewer format (<stem>.json + <stem>.bin).
+    Coarsens the mesh until the binary is under `budget` bytes."""
+    tol = mesh_tol(items, budget)
+    for _ in range(5):
+        n = _export_viewer(items, mos, p, d, tol, stem)
+        if n <= budget: return n
+        tol *= 2
+    return n
+
+
+def _export_viewer(items, mos, p, d, tol, stem):
     pos, idx, parts = [], [], []
     for it in items:
-        verts, tris = it["shape"].tessellate(0.05, 0.35)
+        verts, tris = it["shape"].tessellate(tol, 0.5)
         v0, i0 = len(pos), len(idx)
         pos += [(v.X, v.Y, v.Z) for v in verts]
         idx += [k for t in tris for k in t]
@@ -186,13 +203,13 @@ def export_viewer(items, mos, p, d):
         lin = mo.get("unit") == "mm"
         motions.append({"joint": mo.get("name"), "label": mo.get("name"), "type": "Slider" if lin else "Revolute", "unit": "mm" if lin else "deg",
                         "lo": float(mo.get("min", 0)), "hi": float(mo.get("max", 0)), "states": mo.get("states", {}), "method": "solved", "frames": frames})
-    mj = {"kind": "model", "src": "partkit", "parts": parts, "nv": len(pos), "ni": len(idx), "mesh": "viewer.bin", "joints": [],
+    mj = {"kind": "model", "src": "partkit", "parts": parts, "nv": len(pos), "ni": len(idx), "mesh": stem + ".bin", "joints": [],
           "motions": motions, "grounded": [it["name"] for it in items if it["name"] not in moving], "warnings": []}
-    with open(d / "viewer.bin", "wb") as fh:
+    with open(d / (stem + ".bin"), "wb") as fh:
         fh.write(struct.pack(f"<{len(pos) * 3}f", *[c for v in pos for c in v]))
         fh.write(struct.pack(f"<{len(idx)}I", *idx))
-    (d / "viewer.json").write_text(json.dumps(mj, separators=(",", ":")))
-    return (d / "viewer.bin").stat().st_size
+    (d / (stem + ".json")).write_text(json.dumps(mj, separators=(",", ":")))
+    return (d / (stem + ".bin")).stat().st_size
 
 
 def render(items, path, view, title, pose=None, transparent=False):
@@ -323,6 +340,20 @@ def cmd_check(a):
         report["viewer_bytes"] = nb
     except Exception as e:
         print(f"(3D viewer export skipped: {e})")
+    # every size: its own STEP and a lighter 3D view, so the website can offer a size picker
+    sd = d / "sizes"
+    if not a.no_sizes and len(sizes) > 1:
+        import shutil
+        shutil.rmtree(sd, ignore_errors=True)
+        for k in range(len(sizes)):
+            try:
+                kd = sd / str(k); kd.mkdir(parents=True, exist_ok=True)
+                its = run_build(m, k); pk = params(part, k)
+                export_step(Compound(children=[it["shape"] for it in its]), str(kd / "model.step"))
+                export_viewer(its, mos, pk, kd, budget=1_500_000)
+            except Exception as e:
+                print(f"(size {k} export skipped: {e})")
+        print(f"Exported STEP + 3D view for all {len(sizes)} sizes to {sd}")
     report["pictures"] = [str(q) for q in pics]; report["picture_sheet"] = str(d / "views.png")
     (d / "report.json").write_text(json.dumps(report, indent=1))
     print(f"\n{'ALL GOOD' if report['ok'] else 'PROBLEMS FOUND'}: report {d / 'report.json'}")
@@ -353,7 +384,7 @@ def cmd_submit(a):
            "mounting": part.get("facts", {}).get("mounting", ""), "doubts": part.get("doubts", []), "build": "build123d / OpenCASCADE (partkit)"}
     fixes = [int(x) for x in str(a.fixes or "").replace("#", "").split(",") if x.strip().isdigit()]
     meta = {"family": fam["family"], "contributor": a.contributor, "model": a.model or part.get("model", "unknown"), "agent": a.agent,
-            "skill_version": "partkit-0.5", "source_url": fam["source_url"], "verification": "all checks passed" if rep.get("ok") else "problems found",
+            "skill_version": "partkit-0.6", "source_url": fam["source_url"], "verification": "all checks passed" if rep.get("ok") else "problems found",
             "note": a.note, "addresses": fixes, "submitted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
@@ -364,8 +395,16 @@ def cmd_submit(a):
         z.write(d / "model.step", "chat/model.step")
         if (d / "model.stl").stat().st_size < 4_000_000:
             z.write(d / "model.stl", "chat/model.stl")
-        if (d / "viewer.json").is_file() and (d / "viewer.bin").is_file() and (d / "viewer.bin").stat().st_size < 5_000_000:
+        if (d / "viewer.json").is_file() and (d / "viewer.bin").is_file() and (d / "viewer.bin").stat().st_size < 6_000_000:
             z.write(d / "viewer.json", "chat/viewer.json"); z.write(d / "viewer.bin", "chat/viewer.bin")
+        total = 0
+        for kd in sorted((d / "sizes").glob("*"), key=lambda q: int(q.name) if q.name.isdigit() else 0) if (d / "sizes").is_dir() else []:
+            fs = [kd / "model.step", kd / "viewer.json", kd / "viewer.bin"]
+            if not all(f.is_file() for f in fs): continue
+            n = sum(f.stat().st_size for f in fs)
+            if total + n > 16_000_000: print("(some sizes left out: upload size limit)"); break
+            total += n
+            for f in fs: z.write(f, f"chat/sizes/{kd.name}/{f.name}")
         if part.get("checks"):
             z.writestr("review/checks.json", json.dumps({"checks": part["checks"]}, indent=1))
         z.write(d / "thumb.png" if (d / "thumb.png").is_file() else d / "iso.png", "review/model_3d.png")
@@ -486,7 +525,7 @@ def cmd_example(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    c = sp.add_parser("check"); c.add_argument("script"); c.add_argument("--size", type=int, default=0)
+    c = sp.add_parser("check"); c.add_argument("script"); c.add_argument("--size", type=int, default=0); c.add_argument("--no-sizes", action="store_true", help="skip the per-size STEP + 3D exports")
     c.add_argument("--tol", type=float, default=0.5, help="overlap volume (mm^3) that counts as a clash")
     c.add_argument("--all-clash", action="store_true", help="check clashes for every size (slower)")
     s = sp.add_parser("submit"); s.add_argument("script"); s.add_argument("--contributor", default="Anonymous")
