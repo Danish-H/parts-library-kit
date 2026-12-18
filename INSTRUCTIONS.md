@@ -59,7 +59,9 @@ sizes, anything missing. Then continue without waiting unless something essentia
 Same shape as `example_part.py`:
 
 - `part = {...}` with `family` (the maker's series number), `title`, `vendor`, `category` (hinges, latches,
-  plungers, clamping, slides, wheels, joints, handles, levers…), `source_url`, `model` (which AI you are),
+  plungers, clamping, slides, wheels, joints, handles, levers…), `source_url`, `model` (your exact model name,
+  plus the reasoning effort if your tool shows it, e.g. "gpt-6.3-astra (high)"; Codex prints both at the top of
+  the session; don't guess),
   `sizes` (**every** row of the size table; each row a `label` plus the numbers `build` uses), optional
   `defaults`, `motions`, `facts`, `doubts`.
 - `def build(p):` returns `[{"name": ..., "shape": ..., "color": "#rrggbb"}, ...]`, one entry per separate
@@ -79,6 +81,11 @@ Same shape as `example_part.py`:
     connected for every value. Never animate the links of a loop independently.
   - Use the real limits from the documents (how far the hinge opens, the plunger's stroke), and `states` for the
     positions people care about.
+- **Dimensions on the 3D view.** `def dims(p):` returns the drawing's lettered dimensions (A, B, C, d1…) as
+  `[{"symbol": "C", "p1": (x, y, z), "p2": (x, y, z), "kind": "length" | "diameter"}]`, two points in the rest
+  pose on the real edges or faces that the drawing measures between. Use the same letters as the maker's drawing
+  and size table, so people can compare the model with the drawing. Include every lettered dimension you can
+  place. `partkit check` measures each one against the size table and flags points that aren't on the model.
 
 ### build123d cheat sheet
 
@@ -120,7 +127,9 @@ partkit pair part.py --drawing drawing.png    # optional: the maker's drawing ne
 ```
 
 It builds every size, checks that no pieces overlap at rest or at 5 points along each motion, flags pieces that
-**jump** between neighbouring positions (a linkage that flipped or a loop that came apart), and renders pictures.
+**jump** between neighbouring positions (a linkage that flipped or a loop that came apart), checks every
+dimension in `dims()` against the size table and the model, renders pictures, and exports a STEP file and a 3D
+view for every size.
 Fix every error, clash and jump and re-run.
 
 Then **look at the pictures yourself** (`out/<family>/views.png`, and the pair image if you made one) and

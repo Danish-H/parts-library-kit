@@ -174,18 +174,55 @@ def mesh_tol(items, budget):
     return max(0.02, diag * (0.0015 if budget > 3_000_000 else 0.004))
 
 
-def export_viewer(items, mos, p, d, budget=4_000_000, stem="viewer"):
+def dims_of(m, p, items=None):
+    """Catalog dimensions drawn in the 3D view, from optional `def dims(p)` in part.py:
+    [{"symbol": "C", "p1": (x, y, z), "p2": (x, y, z), "kind": "length" | "diameter" | "radius", "value": optional}]
+    Each is measured (|p2 - p1|) and compared with the size table value p[symbol] (or "value")."""
+    if not hasattr(m, "dims"): return []
+    out = []
+    for it in (m.dims(p) or []):
+        try:
+            p1 = [float(x) for x in it["p1"]]; p2 = [float(x) for x in it["p2"]]
+        except Exception:
+            continue
+        sym = str(it.get("symbol", "?")); kind = it.get("kind", "length")
+        want = it.get("value", p.get(sym))
+        meas = math.dist(p1, p2) * (2 if kind == "radius" and it.get("as_diameter") else 1)
+        row = {"symbol": sym, "kind": kind, "p1": p1, "p2": p2, "measured": round(meas, 3)}
+        if isinstance(want, (int, float)) and not isinstance(want, bool):
+            row["table_value"] = round(float(want), 3)
+            row["status"] = "ok" if abs(meas - want) <= max(0.05, 0.01 * abs(want)) else "mismatch"
+        if items:   # both points must sit on the model, otherwise the line proves nothing about the geometry
+            from build123d import Vector
+            tol = max(0.1, 0.005 * meas)
+            def off_by(q):   # 0 if on or inside a piece (OpenCASCADE measures an inside point to the nearest face)
+                v = Vector(*q)
+                for i in items:
+                    try:
+                        if i["shape"].is_inside(v, tol / 2): return 0.0
+                    except Exception:
+                        pass
+                return min(float(i["shape"].distance_to(v)) for i in items)
+            off = [off_by(q) for q in (p1, p2)]
+            row["off_surface_mm"] = [round(x, 3) for x in off]
+            if max(off) > tol:
+                row["status"] = "off part"
+        out.append(row)
+    return out
+
+
+def export_viewer(items, mos, p, d, budget=4_000_000, stem="viewer", dims=None):
     """Meshes + pre-computed motion frames in the website's 3D viewer format (<stem>.json + <stem>.bin).
     Coarsens the mesh until the binary is under `budget` bytes."""
     tol = mesh_tol(items, budget)
     for _ in range(5):
-        n = _export_viewer(items, mos, p, d, tol, stem)
+        n = _export_viewer(items, mos, p, d, tol, stem, dims or [])
         if n <= budget: return n
         tol *= 2
     return n
 
 
-def _export_viewer(items, mos, p, d, tol, stem):
+def _export_viewer(items, mos, p, d, tol, stem, dims):
     pos, idx, parts = [], [], []
     for it in items:
         verts, tris = it["shape"].tessellate(tol, 0.5)
@@ -204,7 +241,7 @@ def _export_viewer(items, mos, p, d, tol, stem):
         motions.append({"joint": mo.get("name"), "label": mo.get("name"), "type": "Slider" if lin else "Revolute", "unit": "mm" if lin else "deg",
                         "lo": float(mo.get("min", 0)), "hi": float(mo.get("max", 0)), "states": mo.get("states", {}), "method": "solved", "frames": frames})
     mj = {"kind": "model", "src": "partkit", "parts": parts, "nv": len(pos), "ni": len(idx), "mesh": stem + ".bin", "joints": [],
-          "motions": motions, "grounded": [it["name"] for it in items if it["name"] not in moving], "warnings": []}
+          "motions": motions, "grounded": [it["name"] for it in items if it["name"] not in moving], "warnings": [], "dims": dims}
     with open(d / (stem + ".bin"), "wb") as fh:
         fh.write(struct.pack(f"<{len(pos) * 3}f", *[c for v in pos for c in v]))
         fh.write(struct.pack(f"<{len(idx)}I", *idx))
@@ -293,6 +330,8 @@ def cmd_check(a):
     sizes = part.get("sizes") or [{}]
     mos = motions_of(m, part)
     report = {"family": part.get("family"), "sizes": [], "ok": True, "motions": [mo for mo, _ in mos]}
+    if not hasattr(m, "dims"):
+        print("NOTE: no dims(p) defined. Add it so the website can draw the catalog dimensions (A, B, C...) on the 3D view and we can check them (see `partkit example`).")
     if not mos:
         print("NOTE: no motions defined. This library is for moving parts: add `motions` + `def pose(p, motion, v)` (see `partkit example`).")
     for i in range(len(sizes)):
@@ -305,6 +344,9 @@ def cmd_check(a):
             full = i == a.size or a.all_clash
             row["clashes"] = clashes(items, mos, p, a.tol) if full else "not checked (use --all-clash)"
             row["jumps"] = jumps(items, mos, p) if full else []
+            row["dims"] = dims_of(m, p, items if full else None)
+            bad = [q for q in row["dims"] if q.get("status") in ("mismatch", "off part")]
+            if bad: report["ok"] = False
             if any(not q["valid"] or q["volume_mm3"] <= 0 for q in row["parts"].values()) or (isinstance(row["clashes"], list) and row["clashes"]) or row["jumps"]:
                 report["ok"] = False
         except Exception as e:
@@ -315,6 +357,11 @@ def cmd_check(a):
               + (f", JUMPS: {len(row['jumps'])}" if row.get("jumps") else "")))
         for c in row.get("clashes") or [] if isinstance(row.get("clashes"), list) else []:
             print(f"     clash at {c['pose']}: {c['parts'][0]} / {c['parts'][1]} overlap {c['overlap_mm3']} mm3")
+        for q in row.get("dims") or []:
+            if q.get("status") == "mismatch":
+                print(f"     dimension {q['symbol']}: measured {q['measured']} but the size table says {q['table_value']} (points in dims() or the geometry are off)")
+            elif q.get("status") == "off part":
+                print(f"     dimension {q['symbol']}: its end points are {q['off_surface_mm']} mm away from the model; put them on the real edges/faces it measures")
         for j in row.get("jumps") or []:
             print(f"     jump in '{j['motion']}': {j['piece']} moves {j['jump_mm']} mm between {j['between'][0]} and {j['between'][1]} (linkage flipped or loop opened?)")
     # pictures + exports for the chosen size
@@ -336,7 +383,7 @@ def cmd_check(a):
     comp = Compound(children=[it["shape"] for it in items])
     export_step(comp, str(d / "model.step")); export_stl(comp, str(d / "model.stl"))
     try:
-        nb = export_viewer(items, mos, p, d)
+        nb = export_viewer(items, mos, p, d, dims=dims_of(m, p, items))
         report["viewer_bytes"] = nb
     except Exception as e:
         print(f"(3D viewer export skipped: {e})")
@@ -350,7 +397,7 @@ def cmd_check(a):
                 kd = sd / str(k); kd.mkdir(parents=True, exist_ok=True)
                 its = run_build(m, k); pk = params(part, k)
                 export_step(Compound(children=[it["shape"] for it in its]), str(kd / "model.step"))
-                export_viewer(its, mos, pk, kd, budget=1_500_000)
+                export_viewer(its, mos, pk, kd, budget=1_500_000, dims=dims_of(m, pk))
             except Exception as e:
                 print(f"(size {k} export skipped: {e})")
         print(f"Exported STEP + 3D view for all {len(sizes)} sizes to {sd}")
@@ -384,7 +431,7 @@ def cmd_submit(a):
            "mounting": part.get("facts", {}).get("mounting", ""), "doubts": part.get("doubts", []), "build": "build123d / OpenCASCADE (partkit)"}
     fixes = [int(x) for x in str(a.fixes or "").replace("#", "").split(",") if x.strip().isdigit()]
     meta = {"family": fam["family"], "contributor": a.contributor, "model": a.model or part.get("model", "unknown"), "agent": a.agent,
-            "skill_version": "partkit-0.6", "source_url": fam["source_url"], "verification": "all checks passed" if rep.get("ok") else "problems found",
+            "skill_version": "partkit-0.7", "source_url": fam["source_url"], "verification": "all checks passed" if rep.get("ok") else "problems found",
             "note": a.note, "addresses": fixes, "submitted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:

@@ -36,6 +36,18 @@ def pose(p, motion, v):
     return {}
 
 
+def dims(p):
+    """Catalog dimensions to draw on the 3D view, in the rest pose: two points per symbol in the size table.
+    partkit check measures each one and flags it if it doesn't match the table, so pick points on real edges/faces."""
+    L, W, t, d = p["L"], p["W"], p["t"], p["d"]
+    return [
+        {"symbol": "L", "p1": (W / 2, t / 2, 0), "p2": (W / 2, t / 2, L)},                    # leaf length, along the pin
+        {"symbol": "W", "p1": (-W / 2, t / 2, 0), "p2": (W / 2, t / 2, 0)},                   # open width, both leaves
+        {"symbol": "d", "kind": "diameter", "p1": (-d / 2, 0, L / 2), "p2": (d / 2, 0, L / 2)},  # knuckle diameter, middle knuckle
+        {"symbol": "t", "p1": (W / 2, -t / 2, L), "p2": (W / 2, t / 2, L)},                   # leaf thickness
+    ]
+
+
 def build(p):
     L, W, t, d, n, g = p["L"], p["W"], p["t"], p["d"], p["knuckles"], p["gap"]
     kh = L / n
