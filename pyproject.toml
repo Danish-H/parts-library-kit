@@ -17,5 +17,8 @@ partkit = "partkit.cli:main"
 [project.urls]
 Library = "https://www.danishhumair.com/parts"
 
+[tool.setuptools]
+packages = ["partkit"]   # core/ holds data files fetched at run time, not a package
+
 [tool.setuptools.package-data]
 partkit = ["example_part.py"]
