@@ -1,0 +1,2280 @@
+{
+ "kind": "model",
+ "src": "gn-615.4__r1_claude_opus__model.FCStd",
+ "parts": [
+  {
+   "name": "Housing",
+   "label": "Housing",
+   "v0": 0,
+   "nv": 444,
+   "i0": 0,
+   "ni": 2652,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "NosePin",
+   "label": "NosePin",
+   "v0": 444,
+   "nv": 518,
+   "i0": 2652,
+   "ni": 3096,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "PinSlider",
+   "label": "PinSlider",
+   "type": "Slider",
+   "suppressed": false,
+   "part1": "Housing",
+   "part2": "NosePin",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": true,
+     "value": -2.5
+    },
+    "LengthMax": {
+     "enabled": true,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    2.220446049250313e-16,
+    0.0,
+    1.0,
+    21.1,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    2.220446049250313e-16,
+    0.0
+   ],
+   "frame2": [
+    2.220446049250313e-16,
+    0.0,
+    1.0,
+    21.1,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    2.220446049250313e-16,
+    0.0
+   ],
+   "saved_value": 0.0,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "warnings": [],
+ "motions": [
+  {
+   "joint": "PinSlider",
+   "label": "PinSlider",
+   "type": "Slider",
+   "unit": "mm",
+   "range_note": "stored limits",
+   "dof": "lin",
+   "lo": -2.5,
+   "hi": 0.0,
+   "solver_up": {},
+   "solver_down": {
+    "rc": 0,
+    "frames_returned": 25,
+    "seconds": 0.01,
+    "worst_residual": [
+     0.0,
+     0.0
+    ]
+   },
+   "method": "solved",
+   "reached": [
+    -2.5,
+    0.0
+   ],
+   "frames": [
+    {
+     "v": -2.5,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -2.5,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -5.551115123125781e-16
+      ]
+     ]
+    },
+    {
+     "v": -2.395833333333332,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -2.395833333333332,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -5.319818659662206e-16
+      ]
+     ]
+    },
+    {
+     "v": -2.2916666666666643,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -2.2916666666666643,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -5.088522196198632e-16
+      ]
+     ]
+    },
+    {
+     "v": -2.1875,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -2.1875,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -4.857225732735058e-16
+      ]
+     ]
+    },
+    {
+     "v": -2.083333333333332,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -2.083333333333332,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -4.625929269271484e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.9791666666666643,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.9791666666666643,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -4.39463280580791e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.875,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.875,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -4.163336342344336e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.7708333333333321,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.7708333333333321,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -3.9320398788807616e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.6666666666666679,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.6666666666666679,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -3.7007434154171876e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.5625,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.5625,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -3.4694469519536137e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.4583333333333321,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.4583333333333321,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -3.2381504884900393e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.3541666666666679,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.3541666666666679,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -3.0068540250264653e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.25,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.25,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -2.7755575615628914e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.1458333333333321,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.1458333333333321,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -2.5442610980993174e-16
+      ]
+     ]
+    },
+    {
+     "v": -1.0416666666666679,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -1.0416666666666679,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -2.312964634635743e-16
+      ]
+     ]
+    },
+    {
+     "v": -0.9375,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.9375,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -2.0816681711721685e-16
+      ]
+     ]
+    },
+    {
+     "v": -0.8333333333333321,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.8333333333333321,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -1.850371707708594e-16
+      ]
+     ]
+    },
+    {
+     "v": -0.7291666666666679,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.7291666666666679,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -1.6190752442450196e-16
+      ]
+     ]
+    },
+    {
+     "v": -0.625,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.625,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -1.3877787807814454e-16
+      ]
+     ]
+    },
+    {
+     "v": -0.5208333333333321,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.5208333333333321,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -1.1564823173178712e-16
+      ]
+     ]
+    },
+    {
+     "v": -0.41666666666666785,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.41666666666666785,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -9.25185853854297e-17
+      ]
+     ]
+    },
+    {
+     "v": -0.3125,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.3125,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -6.938893903907228e-17
+      ]
+     ]
+    },
+    {
+     "v": -0.20833333333333215,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.20833333333333215,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -4.625929269271485e-17
+      ]
+     ]
+    },
+    {
+     "v": -0.10416666666666785,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.10416666666666785,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       -2.3129646346357426e-17
+      ]
+     ]
+    },
+    {
+     "v": 0.0,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "set": {
+  "size_d1": "10"
+ },
+ "recompute_errors": [],
+ "assembly": "Assembly",
+ "grounded": [
+  "Housing"
+ ],
+ "spreadsheets": {
+  "Spreadsheet": {
+   "A1": [
+    "'CATALOG TABLE GN 615.4 (mm, manufacturer.pdf p.1)",
+    null,
+    "CATALOG TABLE GN 615.4 (mm, manufacturer"
+   ],
+   "A2": [
+    "'d1 (thread, nominal mm)",
+    null,
+    "d1 (thread, nominal mm)"
+   ],
+   "B2": [
+    "'designation",
+    null,
+    "designation"
+   ],
+   "C2": [
+    "'d2 (-0.1)",
+    null,
+    "d2 (-0.1)"
+   ],
+   "D2": [
+    "'l",
+    null,
+    "l"
+   ],
+   "E2": [
+    "'w (Compression)",
+    null,
+    "w (Compression)"
+   ],
+   "F2": [
+    "'w tolerance",
+    null,
+    "w tolerance"
+   ],
+   "G2": [
+    "'A/F",
+    null,
+    "A/F"
+   ],
+   "H2": [
+    "'pitch (ASSUMED coarse)",
+    null,
+    "pitch (ASSUMED coarse)"
+   ],
+   "I2": [
+    "'Load std initial N",
+    null,
+    "Load std initial N"
+   ],
+   "J2": [
+    "'Load std end N",
+    null,
+    "Load std end N"
+   ],
+   "K2": [
+    "'Load high initial N",
+    null,
+    "Load high initial N"
+   ],
+   "L2": [
+    "'Load high end N",
+    null,
+    "Load high end N"
+   ],
+   "M2": [
+    "'Types available",
+    null,
+    "Types available"
+   ],
+   "A3": [
+    "4",
+    null,
+    "4"
+   ],
+   "B3": [
+    "'M 4",
+    null,
+    "M 4"
+   ],
+   "C3": [
+    "1.8",
+    null,
+    "1.8"
+   ],
+   "D3": [
+    "12",
+    null,
+    "12"
+   ],
+   "E3": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "F3": [
+    "'+0.3/-0.4",
+    null,
+    "+0.3/-0.4"
+   ],
+   "G3": [
+    "2",
+    null,
+    "2"
+   ],
+   "H3": [
+    "0.7",
+    null,
+    "0.7"
+   ],
+   "I3": [
+    "4.5",
+    null,
+    "4.5"
+   ],
+   "J3": [
+    "12.5",
+    null,
+    "12.5"
+   ],
+   "K3": [
+    "'-",
+    null,
+    "-"
+   ],
+   "L3": [
+    "'-",
+    null,
+    "-"
+   ],
+   "M3": [
+    "'B, BN",
+    null,
+    "B, BN"
+   ],
+   "A4": [
+    "5",
+    null,
+    "5"
+   ],
+   "B4": [
+    "'M 5",
+    null,
+    "M 5"
+   ],
+   "C4": [
+    "2.4",
+    null,
+    "2.4"
+   ],
+   "D4": [
+    "14",
+    null,
+    "14"
+   ],
+   "E4": [
+    "2",
+    null,
+    "2"
+   ],
+   "F4": [
+    "'-",
+    null,
+    "-"
+   ],
+   "G4": [
+    "2.5",
+    null,
+    "2.5"
+   ],
+   "H4": [
+    "0.8",
+    null,
+    "0.8"
+   ],
+   "I4": [
+    "5",
+    null,
+    "5"
+   ],
+   "J4": [
+    "13",
+    null,
+    "13"
+   ],
+   "K4": [
+    "'-",
+    null,
+    "-"
+   ],
+   "L4": [
+    "'-",
+    null,
+    "-"
+   ],
+   "M4": [
+    "'B, BN",
+    null,
+    "B, BN"
+   ],
+   "A5": [
+    "6",
+    null,
+    "6"
+   ],
+   "B5": [
+    "'M 6",
+    null,
+    "M 6"
+   ],
+   "C5": [
+    "2.7",
+    null,
+    "2.7"
+   ],
+   "D5": [
+    "15",
+    null,
+    "15"
+   ],
+   "E5": [
+    "2",
+    null,
+    "2"
+   ],
+   "F5": [
+    "'-",
+    null,
+    "-"
+   ],
+   "G5": [
+    "3",
+    null,
+    "3"
+   ],
+   "H5": [
+    "1",
+    null,
+    "1"
+   ],
+   "I5": [
+    "6",
+    null,
+    "6"
+   ],
+   "J5": [
+    "17",
+    null,
+    "17"
+   ],
+   "K5": [
+    "11",
+    null,
+    "11"
+   ],
+   "L5": [
+    "25",
+    null,
+    "25"
+   ],
+   "M5": [
+    "'B, BS, BN, BSN",
+    null,
+    "B, BS, BN, BSN"
+   ],
+   "A6": [
+    "8",
+    null,
+    "8"
+   ],
+   "B6": [
+    "'M 8",
+    null,
+    "M 8"
+   ],
+   "C6": [
+    "3.8",
+    null,
+    "3.8"
+   ],
+   "D6": [
+    "18",
+    null,
+    "18"
+   ],
+   "E6": [
+    "2",
+    null,
+    "2"
+   ],
+   "F6": [
+    "'-",
+    null,
+    "-"
+   ],
+   "G6": [
+    "4",
+    null,
+    "4"
+   ],
+   "H6": [
+    "1.25",
+    null,
+    "1.25"
+   ],
+   "I6": [
+    "16",
+    null,
+    "16"
+   ],
+   "J6": [
+    "33",
+    null,
+    "33"
+   ],
+   "K6": [
+    "23",
+    null,
+    "23"
+   ],
+   "L6": [
+    "59",
+    null,
+    "59"
+   ],
+   "M6": [
+    "'B, BS, BN, BSN",
+    null,
+    "B, BS, BN, BSN"
+   ],
+   "A7": [
+    "10",
+    null,
+    "10"
+   ],
+   "B7": [
+    "'M 10",
+    null,
+    "M 10"
+   ],
+   "C7": [
+    "4.5",
+    null,
+    "4.5"
+   ],
+   "D7": [
+    "23",
+    null,
+    "23"
+   ],
+   "E7": [
+    "2.5",
+    null,
+    "2.5"
+   ],
+   "F7": [
+    "'-",
+    null,
+    "-"
+   ],
+   "G7": [
+    "5",
+    null,
+    "5"
+   ],
+   "H7": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "I7": [
+    "19",
+    null,
+    "19"
+   ],
+   "J7": [
+    "42",
+    null,
+    "42"
+   ],
+   "K7": [
+    "20",
+    null,
+    "20"
+   ],
+   "L7": [
+    "54",
+    null,
+    "54"
+   ],
+   "M7": [
+    "'B, BS, BN, BSN",
+    null,
+    "B, BS, BN, BSN"
+   ],
+   "A8": [
+    "12",
+    null,
+    "12"
+   ],
+   "B8": [
+    "'M 12",
+    null,
+    "M 12"
+   ],
+   "C8": [
+    "6.2",
+    null,
+    "6.2"
+   ],
+   "D8": [
+    "26",
+    null,
+    "26"
+   ],
+   "E8": [
+    "3.5",
+    null,
+    "3.5"
+   ],
+   "F8": [
+    "'-",
+    null,
+    "-"
+   ],
+   "G8": [
+    "6",
+    null,
+    "6"
+   ],
+   "H8": [
+    "1.75",
+    null,
+    "1.75"
+   ],
+   "I8": [
+    "22",
+    null,
+    "22"
+   ],
+   "J8": [
+    "57",
+    null,
+    "57"
+   ],
+   "K8": [
+    "38",
+    null,
+    "38"
+   ],
+   "L8": [
+    "96",
+    null,
+    "96"
+   ],
+   "M8": [
+    "'B, BS, BN, BSN",
+    null,
+    "B, BS, BN, BSN"
+   ],
+   "A9": [
+    "16",
+    null,
+    "16"
+   ],
+   "B9": [
+    "'M 16",
+    null,
+    "M 16"
+   ],
+   "C9": [
+    "8.5",
+    null,
+    "8.5"
+   ],
+   "D9": [
+    "33",
+    null,
+    "33"
+   ],
+   "E9": [
+    "4.5",
+    null,
+    "4.5"
+   ],
+   "F9": [
+    "'+-0.3",
+    null,
+    "+-0.3"
+   ],
+   "G9": [
+    "8",
+    null,
+    "8"
+   ],
+   "H9": [
+    "2",
+    null,
+    "2"
+   ],
+   "I9": [
+    "38",
+    null,
+    "38"
+   ],
+   "J9": [
+    "78",
+    null,
+    "78"
+   ],
+   "K9": [
+    "50",
+    null,
+    "50"
+   ],
+   "L9": [
+    "100",
+    null,
+    "100"
+   ],
+   "M9": [
+    "'B, BS, BN, BSN",
+    null,
+    "B, BS, BN, BSN"
+   ],
+   "A10": [
+    "20",
+    null,
+    "20"
+   ],
+   "B10": [
+    "'M 20",
+    null,
+    "M 20"
+   ],
+   "C10": [
+    "10",
+    null,
+    "10"
+   ],
+   "D10": [
+    "43",
+    null,
+    "43"
+   ],
+   "E10": [
+    "6.5",
+    null,
+    "6.5"
+   ],
+   "F10": [
+    "'-",
+    null,
+    "-"
+   ],
+   "G10": [
+    "10",
+    null,
+    "10"
+   ],
+   "H10": [
+    "2.5",
+    null,
+    "2.5"
+   ],
+   "I10": [
+    "39",
+    null,
+    "39"
+   ],
+   "J10": [
+    "81",
+    null,
+    "81"
+   ],
+   "K10": [
+    "52",
+    null,
+    "52"
+   ],
+   "L10": [
+    "133",
+    null,
+    "133"
+   ],
+   "M10": [
+    "'B, BS, BN, BSN",
+    null,
+    "B, BS, BN, BSN"
+   ],
+   "A11": [
+    "24",
+    null,
+    "24"
+   ],
+   "B11": [
+    "'M 24",
+    null,
+    "M 24"
+   ],
+   "C11": [
+    "13",
+    null,
+    "13"
+   ],
+   "D11": [
+    "48",
+    null,
+    "48"
+   ],
+   "E11": [
+    "8",
+    null,
+    "8"
+   ],
+   "F11": [
+    "'-",
+    null,
+    "-"
+   ],
+   "G11": [
+    "12",
+    null,
+    "12"
+   ],
+   "H11": [
+    "3",
+    null,
+    "3"
+   ],
+   "I11": [
+    "72",
+    null,
+    "72"
+   ],
+   "J11": [
+    "155",
+    null,
+    "155"
+   ],
+   "K11": [
+    "91",
+    null,
+    "91"
+   ],
+   "L11": [
+    "223",
+    null,
+    "223"
+   ],
+   "M11": [
+    "'B, BS, BN, BSN",
+    null,
+    "B, BS, BN, BSN"
+   ],
+   "A14": [
+    "'SELECTORS",
+    null,
+    "SELECTORS"
+   ],
+   "A15": [
+    "'size_d1 (thread nominal: 4,5,6,8,10,12,16,20,24)",
+    null,
+    "size_d1 (thread nominal: 4,5,6,8,10,12,1"
+   ],
+   "B15": [
+    "10",
+    "size_d1",
+    "10"
+   ],
+   "A16": [
+    "'type (B / BS / BN / BSN) - data only, no geometric effect",
+    null,
+    "type (B / BS / BN / BSN) - data only, no"
+   ],
+   "B16": [
+    "'B",
+    "type",
+    "B"
+   ],
+   "A18": [
+    "'CURRENT SELECTION - catalog dimensions",
+    null,
+    "CURRENT SELECTION - catalog dimensions"
+   ],
+   "A19": [
+    "'d1",
+    null,
+    "d1"
+   ],
+   "B19": [
+    "=size_d1 == 4 ? A3 : (size_d1 == 5 ? A4 : (size_d1 == 6 ? A5 : (size_d1 == 8 ? A",
+    "d1",
+    "10"
+   ],
+   "C19": [
+    "'thread nominal (major) diameter",
+    null,
+    "thread nominal (major) diameter"
+   ],
+   "A20": [
+    "'d2",
+    null,
+    "d2"
+   ],
+   "B20": [
+    "=size_d1 == 4 ? C3 : (size_d1 == 5 ? C4 : (size_d1 == 6 ? C5 : (size_d1 == 8 ? C",
+    "d2",
+    "4.5"
+   ],
+   "C20": [
+    "'nose pin diameter",
+    null,
+    "nose pin diameter"
+   ],
+   "A21": [
+    "'l_",
+    null,
+    "l_"
+   ],
+   "B21": [
+    "=size_d1 == 4 ? D3 : (size_d1 == 5 ? D4 : (size_d1 == 6 ? D5 : (size_d1 == 8 ? D",
+    "l_",
+    "23"
+   ],
+   "C21": [
+    "'housing length (catalog symbol l; alias l is rejected by FreeCAD: litre unit)",
+    null,
+    "housing length (catalog symbol l; alias "
+   ],
+   "A22": [
+    "'w",
+    null,
+    "w"
+   ],
+   "B22": [
+    "=size_d1 == 4 ? E3 : (size_d1 == 5 ? E4 : (size_d1 == 6 ? E5 : (size_d1 == 8 ? E",
+    "w",
+    "2.5"
+   ],
+   "C22": [
+    "'pin protrusion = compression stroke",
+    null,
+    "pin protrusion = compression stroke"
+   ],
+   "A23": [
+    "'AF",
+    null,
+    "AF"
+   ],
+   "B23": [
+    "=size_d1 == 4 ? G3 : (size_d1 == 5 ? G4 : (size_d1 == 6 ? G5 : (size_d1 == 8 ? G",
+    "AF",
+    "5"
+   ],
+   "C23": [
+    "'hex socket across flats (catalog symbol A/F)",
+    null,
+    "hex socket across flats (catalog symbol "
+   ],
+   "A24": [
+    "'thread_pitch",
+    null,
+    "thread_pitch"
+   ],
+   "B24": [
+    "=size_d1 == 4 ? H3 : (size_d1 == 5 ? H4 : (size_d1 == 6 ? H5 : (size_d1 == 8 ? H",
+    "thread_pitch",
+    "1.5"
+   ],
+   "C24": [
+    "'ASSUMED ISO coarse pitch",
+    null,
+    "ASSUMED ISO coarse pitch"
+   ],
+   "A25": [
+    "'thread_designation",
+    null,
+    "thread_designation"
+   ],
+   "B25": [
+    "=size_d1 == 4 ? B3 : (size_d1 == 5 ? B4 : (size_d1 == 6 ? B5 : (size_d1 == 8 ? B",
+    "thread_designation",
+    "M 10"
+   ],
+   "A26": [
+    "'spring_load_initial_N (std types; high: see table)",
+    null,
+    "spring_load_initial_N (std types; high: "
+   ],
+   "B26": [
+    "=size_d1 == 4 ? I3 : (size_d1 == 5 ? I4 : (size_d1 == 6 ? I5 : (size_d1 == 8 ? I",
+    "load_std_initial",
+    "19"
+   ],
+   "A27": [
+    "'spring_load_end_N (std types)",
+    null,
+    "spring_load_end_N (std types)"
+   ],
+   "B27": [
+    "=size_d1 == 4 ? J3 : (size_d1 == 5 ? J4 : (size_d1 == 6 ? J5 : (size_d1 == 8 ? J",
+    "load_std_end",
+    "42"
+   ],
+   "A29": [
+    "'ASSUMPTIONS (not given by the documents)",
+    null,
+    "ASSUMPTIONS (not given by the documents)"
+   ],
+   "A30": [
+    "'a_rear_chamfer",
+    null,
+    "a_rear_chamfer"
+   ],
+   "B30": [
+    "=0.1 * d1",
+    "a_rear_chamfer",
+    "1"
+   ],
+   "C30": [
+    "'rear 45 deg chamfer leg (drawing: ~0.1 d1)",
+    null,
+    "rear 45 deg chamfer leg (drawing: ~0.1 d"
+   ],
+   "A31": [
+    "'a_front_face_dia",
+    null,
+    "a_front_face_dia"
+   ],
+   "B31": [
+    "=d2 + 0.5 * (d1 - d2)",
+    "a_front_face_dia",
+    "7.25"
+   ],
+   "C31": [
+    "'diameter of flat front face at end of front cone (drawing: ~0.73 d1)",
+    null,
+    "diameter of flat front face at end of fr"
+   ],
+   "A32": [
+    "'a_front_cone_len",
+    null,
+    "a_front_cone_len"
+   ],
+   "B32": [
+    "=0.25 * d1",
+    "a_front_cone_len",
+    "2.5"
+   ],
+   "C32": [
+    "'axial length of front cone chamfer (drawing: ~0.25 d1)",
+    null,
+    "axial length of front cone chamfer (draw"
+   ],
+   "A33": [
+    "'a_lip_thk",
+    null,
+    "a_lip_thk"
+   ],
+   "B33": [
+    "=0.19 * d1",
+    "a_lip_thk",
+    "1.9"
+   ],
+   "C33": [
+    "'thickness of housing front lip retaining the pin collar (drawing: ~0.19 d1)",
+    null,
+    "thickness of housing front lip retaining"
+   ],
+   "A34": [
+    "'a_lip_hole_dia",
+    null,
+    "a_lip_hole_dia"
+   ],
+   "B34": [
+    "=d2 + 0.1",
+    "a_lip_hole_dia",
+    "4.6"
+   ],
+   "C34": [
+    "'pin hole in lip: d2 + 0.1 mm running clearance (d2 tolerance is -0.1)",
+    null,
+    "pin hole in lip: d2 + 0.1 mm running cle"
+   ],
+   "A35": [
+    "'a_bore_dia",
+    null,
+    "a_bore_dia"
+   ],
+   "B35": [
+    "=d2 + 0.3 * (d1 - d2)",
+    "a_bore_dia",
+    "6.15"
+   ],
+   "C35": [
+    "'spring/pin bore diameter (drawing: ~0.63 d1)",
+    null,
+    "spring/pin bore diameter (drawing: ~0.63"
+   ],
+   "A36": [
+    "'a_collar_dia",
+    null,
+    "a_collar_dia"
+   ],
+   "B36": [
+    "=d2 + 0.15 * (d1 - d2)",
+    "a_collar_dia",
+    "5.325"
+   ],
+   "C36": [
+    "'pin collar diameter (drawing: ~0.54 d1)",
+    null,
+    "pin collar diameter (drawing: ~0.54 d1)"
+   ],
+   "A37": [
+    "'a_collar_len",
+    null,
+    "a_collar_len"
+   ],
+   "B37": [
+    "=0.25 * d1",
+    "a_collar_len",
+    "2.5"
+   ],
+   "C37": [
+    "'pin collar length (drawing: ~0.25 d1)",
+    null,
+    "pin collar length (drawing: ~0.25 d1)"
+   ],
+   "A38": [
+    "'a_dome_r",
+    null,
+    "a_dome_r"
+   ],
+   "B38": [
+    "=d2 / 2",
+    "a_dome_r",
+    "2.25"
+   ],
+   "C38": [
+    "'pin tip dome radius: full hemisphere as drawn",
+    null,
+    "pin tip dome radius: full hemisphere as "
+   ],
+   "A39": [
+    "'a_socket_depth",
+    null,
+    "a_socket_depth"
+   ],
+   "B39": [
+    "=0.9 * AF",
+    "a_socket_depth",
+    "4.5"
+   ],
+   "C39": [
+    "'depth of the hex flats of the socket (drawing: ~0.9 A/F)",
+    null,
+    "depth of the hex flats of the socket (dr"
+   ],
+   "A40": [
+    "'a_socket_cone_h",
+    null,
+    "a_socket_cone_h"
+   ],
+   "B40": [
+    "=AF / sqrt(3) / tan(59 deg)",
+    "a_socket_cone_h",
+    "1.7345352007050356"
+   ],
+   "C40": [
+    "'drill-point cone below socket, 118 deg on hex circumcircle",
+    null,
+    "drill-point cone below socket, 118 deg o"
+   ],
+   "A41": [
+    "'a_web",
+    null,
+    "a_web"
+   ],
+   "B41": [
+    "=0.25 * d1",
+    "a_web",
+    "2.5"
+   ],
+   "C41": [
+    "'solid web between socket cone tip and bore bottom (drawing: ~0.28 d1)",
+    null,
+    "solid web between socket cone tip and bo"
+   ],
+   "A43": [
+    "'DERIVED / INTERFACE",
+    null,
+    "DERIVED / INTERFACE"
+   ],
+   "A44": [
+    "'AF_corner",
+    null,
+    "AF_corner"
+   ],
+   "B44": [
+    "=AF / cos(30 deg)",
+    "AF_corner",
+    "5.773502691896257"
+   ],
+   "C44": [
+    "'hex socket across corners (follows from A/F)",
+    null,
+    "hex socket across corners (follows from "
+   ],
+   "A45": [
+    "'x_bore0",
+    null,
+    "x_bore0"
+   ],
+   "B45": [
+    "=a_socket_depth + a_socket_cone_h + a_web",
+    "x_bore0",
+    "8.734535200705036"
+   ],
+   "C45": [
+    "'axial position of bore bottom",
+    null,
+    "axial position of bore bottom"
+   ],
+   "A46": [
+    "'x_lip",
+    null,
+    "x_lip"
+   ],
+   "B46": [
+    "=l_ - a_lip_thk",
+    "x_lip",
+    "21.1"
+   ],
+   "C46": [
+    "'axial position of lip inner face (slider joint origin)",
+    null,
+    "axial position of lip inner face (slider"
+   ],
+   "A47": [
+    "'x_dome",
+    null,
+    "x_dome"
+   ],
+   "B47": [
+    "=l_ + w - a_dome_r",
+    "x_dome",
+    "23.25"
+   ],
+   "C47": [
+    "'axial position of dome centre (pin extended)",
+    null,
+    "axial position of dome centre (pin exten"
+   ],
+   "A48": [
+    "'L_overall",
+    null,
+    "L_overall"
+   ],
+   "B48": [
+    "=l_ + w",
+    "L_overall",
+    "25.5"
+   ],
+   "C48": [
+    "'overall length, pin extended (implied, not printed)",
+    null,
+    "overall length, pin extended (implied, n"
+   ],
+   "A49": [
+    "'thread_len",
+    null,
+    "thread_len"
+   ],
+   "B49": [
+    "=l_",
+    "thread_len",
+    "23"
+   ],
+   "C49": [
+    "'thread length (cosmetic, plain cylinder at nominal d1)",
+    null,
+    "thread length (cosmetic, plain cylinder "
+   ],
+   "A50": [
+    "'travel_min",
+    null,
+    "travel_min"
+   ],
+   "B50": [
+    "0",
+    "travel_min",
+    "0"
+   ],
+   "C50": [
+    "'pin travel lower limit (extended)",
+    null,
+    "pin travel lower limit (extended)"
+   ],
+   "A51": [
+    "'travel_max",
+    null,
+    "travel_max"
+   ],
+   "B51": [
+    "=w",
+    "travel_max",
+    "2.5"
+   ],
+   "C51": [
+    "'pin travel upper limit = w (Compression)",
+    null,
+    "pin travel upper limit = w (Compression)"
+   ],
+   "A53": [
+    "'NOTES",
+    null,
+    "NOTES"
+   ],
+   "A54": [
+    "'Symbol mapping: catalog \"A/F\" -> cell AF; catalog \"l\" -> cell l_ (\"l\" is reject",
+    null,
+    "Symbol mapping: catalog \"A/F\" -> cell AF"
+   ],
+   "A55": [
+    "'Interface: thread d1 x pitch over full length l; hex socket AF in rear face (x=",
+    null,
+    "Interface: thread d1 x pitch over full l"
+   ],
+   "A56": [
+    "'Slider joint origin at x_lip on the axis; travel 0 (extended) .. w (pushed in).",
+    null,
+    "Slider joint origin at x_lip on the axis"
+   ],
+   "A57": [
+    "'Compression spring (AISI 631) is a delivered component but is not modelled as g",
+    null,
+    "Compression spring (AISI 631) is a deliv"
+   ],
+   "A58": [
+    "'Type B/BS steel (blackened housing, hardened pin); BN/BSN stainless AISI 303 (n",
+    null,
+    "Type B/BS steel (blackened housing, hard"
+   ]
+  }
+ },
+ "bodies": [
+  {
+   "name": "Housing",
+   "label": "Housing",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Touched"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "SocketDrillPoint",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "HousingProfile",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 16
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "HousingRevolution",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "PartDesign::SubtractivePrism",
+     "label": "HexSocket",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 2
+    },
+    {
+     "type": "PartDesign::SubtractiveCone",
+     "label": "SocketDrillPoint",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::CoordinateSystem",
+     "label": "LCS_HousingAxis",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    }
+   ]
+  },
+  {
+   "name": "NosePin",
+   "label": "NosePin",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Touched"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "PinDome",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "PinProfile",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 10
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "PinRevolution",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "PartDesign::AdditiveSphere",
+     "label": "PinDome",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 2
+    },
+    {
+     "type": "PartDesign::CoordinateSystem",
+     "label": "LCS_PinAxis",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    }
+   ]
+  }
+ ],
+ "expressions": 36,
+ "selectors": [
+  {
+   "object": "Spreadsheet",
+   "cell": "B15",
+   "alias": "size_d1",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "10"
+  },
+  {
+   "object": "Spreadsheet",
+   "cell": "B25",
+   "alias": "thread_designation",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "=size_d1 == 4 ? B3 : (size_d1 == 5 ? B4 : (size_d1 == 6 ? B5 : (size_d1 == 8 ? B"
+  },
+  {
+   "object": "HousingRevolution",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "PinRevolution",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  }
+ ],
+ "part_names": [
+  "Housing",
+  "NosePin"
+ ],
+ "nv": 962,
+ "ni": 5748
+}

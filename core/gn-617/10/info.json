@@ -1,0 +1,2034 @@
+{
+ "kind": "model",
+ "src": "gn-617__r1_gemini_rig__model.FCStd",
+ "parts": [
+  {
+   "name": "GuideBody",
+   "label": "GuideBody",
+   "v0": 0,
+   "nv": 588,
+   "i0": 0,
+   "ni": 3528,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PlungerAssembly",
+   "label": "PlungerAssembly",
+   "v0": 588,
+   "nv": 639,
+   "i0": 3528,
+   "ni": 3822,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "PlungerAxialSlider",
+   "label": "PlungerAxialSlider",
+   "type": "Slider",
+   "suppressed": false,
+   "part1": "GuideBody",
+   "part2": "PlungerAssembly",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": true,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": true,
+     "value": 10.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": 0.0,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "warnings": [],
+ "motions": [
+  {
+   "joint": "PlungerAxialSlider",
+   "label": "PlungerAxialSlider",
+   "type": "Slider",
+   "unit": "mm",
+   "range_note": "stored limits",
+   "dof": "lin",
+   "lo": 0.0,
+   "hi": 10.0,
+   "solver_up": {
+    "rc": 0,
+    "frames_returned": 25,
+    "seconds": 0.01,
+    "worst_residual": [
+     0.0,
+     0.0
+    ]
+   },
+   "solver_down": {},
+   "method": "solved",
+   "reached": [
+    0.0,
+    9.999999999999996
+   ],
+   "frames": [
+    {
+     "v": 0.0,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 0.41666666666666663,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.41666666666666663
+      ]
+     ]
+    },
+    {
+     "v": 0.8333333333333333,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.8333333333333333
+      ]
+     ]
+    },
+    {
+     "v": 1.25,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.25
+      ]
+     ]
+    },
+    {
+     "v": 1.6666666666666665,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.6666666666666665
+      ]
+     ]
+    },
+    {
+     "v": 2.083333333333333,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       2.083333333333333
+      ]
+     ]
+    },
+    {
+     "v": 2.4999999999999996,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       2.4999999999999996
+      ]
+     ]
+    },
+    {
+     "v": 2.916666666666666,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       2.916666666666666
+      ]
+     ]
+    },
+    {
+     "v": 3.333333333333333,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       3.333333333333333
+      ]
+     ]
+    },
+    {
+     "v": 3.75,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       3.75
+      ]
+     ]
+    },
+    {
+     "v": 4.166666666666667,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       4.166666666666667
+      ]
+     ]
+    },
+    {
+     "v": 4.583333333333334,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       4.583333333333334
+      ]
+     ]
+    },
+    {
+     "v": 5.0,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       5.0
+      ]
+     ]
+    },
+    {
+     "v": 5.416666666666666,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       5.416666666666666
+      ]
+     ]
+    },
+    {
+     "v": 5.833333333333332,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       5.833333333333332
+      ]
+     ]
+    },
+    {
+     "v": 6.249999999999999,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       6.249999999999999
+      ]
+     ]
+    },
+    {
+     "v": 6.666666666666665,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       6.666666666666665
+      ]
+     ]
+    },
+    {
+     "v": 7.083333333333331,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       7.083333333333331
+      ]
+     ]
+    },
+    {
+     "v": 7.499999999999998,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       7.499999999999998
+      ]
+     ]
+    },
+    {
+     "v": 7.916666666666664,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       7.916666666666664
+      ]
+     ]
+    },
+    {
+     "v": 8.33333333333333,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       8.33333333333333
+      ]
+     ]
+    },
+    {
+     "v": 8.749999999999996,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       8.749999999999996
+      ]
+     ]
+    },
+    {
+     "v": 9.166666666666663,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       9.166666666666663
+      ]
+     ]
+    },
+    {
+     "v": 9.583333333333329,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       9.583333333333329
+      ]
+     ]
+    },
+    {
+     "v": 9.999999999999996,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       9.999999999999996
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "set": {
+  "Size": 10
+ },
+ "recompute_errors": [],
+ "assembly": "Assembly",
+ "grounded": [
+  "GuideBody"
+ ],
+ "spreadsheets": {
+  "Spreadsheet": {
+   "A1": [
+    "'=== SELECTORS ===",
+    null,
+    "=== SELECTORS ==="
+   ],
+   "A2": [
+    "'Size",
+    null,
+    "Size"
+   ],
+   "B2": [
+    "10",
+    "Size",
+    "10"
+   ],
+   "A4": [
+    "'=== ACTIVE DIMENSIONS ===",
+    null,
+    "=== ACTIVE DIMENSIONS ==="
+   ],
+   "A5": [
+    "'d1",
+    null,
+    "d1"
+   ],
+   "B5": [
+    "=abs(Size - 5) < 0.0001 ? B36 : (abs(Size - 6) < 0.0001 ? B37 : (abs(Size - 8) <",
+    "d_1",
+    "10"
+   ],
+   "A6": [
+    "'d2_str",
+    null,
+    "d2_str"
+   ],
+   "B6": [
+    "=C36",
+    "d2_str",
+    "M10x1"
+   ],
+   "A7": [
+    "'d2",
+    null,
+    "d2"
+   ],
+   "B7": [
+    "=abs(Size - 5) < 0.0001 ? D36 : (abs(Size - 6) < 0.0001 ? D37 : (abs(Size - 8) <",
+    "d_2",
+    "20"
+   ],
+   "A8": [
+    "'d2_pitch",
+    null,
+    "d2_pitch"
+   ],
+   "B8": [
+    "=abs(Size - 5) < 0.0001 ? E36 : (abs(Size - 6) < 0.0001 ? E37 : (abs(Size - 8) <",
+    "d2_pitch",
+    "1.5"
+   ],
+   "A9": [
+    "'d3",
+    null,
+    "d3"
+   ],
+   "B9": [
+    "=abs(Size - 5) < 0.0001 ? F36 : (abs(Size - 6) < 0.0001 ? F37 : (abs(Size - 8) <",
+    "d_3",
+    "31"
+   ],
+   "A10": [
+    "'d4_str",
+    null,
+    "d4_str"
+   ],
+   "B10": [
+    "=G36",
+    "d4_str",
+    "M5"
+   ],
+   "A11": [
+    "'d4",
+    null,
+    "d4"
+   ],
+   "B11": [
+    "=abs(Size - 5) < 0.0001 ? H36 : (abs(Size - 6) < 0.0001 ? H37 : (abs(Size - 8) <",
+    "d_4",
+    "8"
+   ],
+   "A12": [
+    "'e",
+    null,
+    "e"
+   ],
+   "B12": [
+    "=abs(Size - 5) < 0.0001 ? I36 : (abs(Size - 6) < 0.0001 ? I37 : (abs(Size - 8) <",
+    "e_val",
+    "25.4"
+   ],
+   "A13": [
+    "'l1",
+    null,
+    "l1"
+   ],
+   "B13": [
+    "=abs(Size - 5) < 0.0001 ? J36 : (abs(Size - 6) < 0.0001 ? J37 : (abs(Size - 8) <",
+    "l_1",
+    "80"
+   ],
+   "A14": [
+    "'l2",
+    null,
+    "l2"
+   ],
+   "B14": [
+    "=abs(Size - 5) < 0.0001 ? K36 : (abs(Size - 6) < 0.0001 ? K37 : (abs(Size - 8) <",
+    "l_2",
+    "10"
+   ],
+   "A15": [
+    "'l3",
+    null,
+    "l3"
+   ],
+   "B15": [
+    "=abs(Size - 5) < 0.0001 ? L36 : (abs(Size - 6) < 0.0001 ? L37 : (abs(Size - 8) <",
+    "l_3",
+    "33"
+   ],
+   "A16": [
+    "'l4",
+    null,
+    "l4"
+   ],
+   "B16": [
+    "=abs(Size - 5) < 0.0001 ? M36 : (abs(Size - 6) < 0.0001 ? M37 : (abs(Size - 8) <",
+    "l_4",
+    "10"
+   ],
+   "A17": [
+    "'l5",
+    null,
+    "l5"
+   ],
+   "B17": [
+    "=abs(Size - 5) < 0.0001 ? N36 : (abs(Size - 6) < 0.0001 ? N37 : (abs(Size - 8) <",
+    "l_5",
+    "30"
+   ],
+   "A18": [
+    "'l6",
+    null,
+    "l6"
+   ],
+   "B18": [
+    "=abs(Size - 5) < 0.0001 ? O36 : (abs(Size - 6) < 0.0001 ? O37 : (abs(Size - 8) <",
+    "l_6",
+    "12"
+   ],
+   "A19": [
+    "'l7",
+    null,
+    "l7"
+   ],
+   "B19": [
+    "=abs(Size - 5) < 0.0001 ? P36 : (abs(Size - 6) < 0.0001 ? P37 : (abs(Size - 8) <",
+    "l_7",
+    "12"
+   ],
+   "A20": [
+    "'af",
+    null,
+    "af"
+   ],
+   "B20": [
+    "=abs(Size - 5) < 0.0001 ? Q36 : (abs(Size - 6) < 0.0001 ? Q37 : (abs(Size - 8) <",
+    "af",
+    "22"
+   ],
+   "A21": [
+    "'af_nut",
+    null,
+    "af_nut"
+   ],
+   "B21": [
+    "=abs(Size - 5) < 0.0001 ? R36 : (abs(Size - 6) < 0.0001 ? R37 : (abs(Size - 8) <",
+    "af_nut",
+    "30"
+   ],
+   "A22": [
+    "'F_init_steel",
+    null,
+    "F_init_steel"
+   ],
+   "B22": [
+    "=abs(Size - 5) < 0.0001 ? S36 : (abs(Size - 6) < 0.0001 ? S37 : (abs(Size - 8) <",
+    "F_init_steel",
+    "19"
+   ],
+   "A23": [
+    "'F_end_steel",
+    null,
+    "F_end_steel"
+   ],
+   "B23": [
+    "=abs(Size - 5) < 0.0001 ? T36 : (abs(Size - 6) < 0.0001 ? T37 : (abs(Size - 8) <",
+    "F_end_steel",
+    "45"
+   ],
+   "A24": [
+    "'F_init_ni",
+    null,
+    "F_init_ni"
+   ],
+   "B24": [
+    "=abs(Size - 5) < 0.0001 ? U36 : (abs(Size - 6) < 0.0001 ? U37 : (abs(Size - 8) <",
+    "F_init_ni",
+    "17"
+   ],
+   "A25": [
+    "'F_end_ni",
+    null,
+    "F_end_ni"
+   ],
+   "B25": [
+    "=abs(Size - 5) < 0.0001 ? V36 : (abs(Size - 6) < 0.0001 ? V37 : (abs(Size - 8) <",
+    "F_end_ni",
+    "40"
+   ],
+   "A27": [
+    "'=== PROPORTIONAL ASSUMPTIONS ===",
+    null,
+    "=== PROPORTIONAL ASSUMPTIONS ==="
+   ],
+   "A28": [
+    "'bore_clr",
+    null,
+    "bore_clr"
+   ],
+   "B28": [
+    "0.05",
+    "bore_clr",
+    "0.05"
+   ],
+   "C28": [
+    "'Radial sliding clearance (mm) between plunger shaft and guide bores",
+    null,
+    "Radial sliding clearance (mm) between pl"
+   ],
+   "A29": [
+    "'chamber_ratio",
+    null,
+    "chamber_ratio"
+   ],
+   "B29": [
+    "0.72",
+    "chamber_ratio",
+    "0.72"
+   ],
+   "C29": [
+    "'Internal spring chamber diameter as fraction of d2 nominal diameter",
+    null,
+    "Internal spring chamber diameter as frac"
+   ],
+   "A30": [
+    "'guide_land_ratio",
+    null,
+    "guide_land_ratio"
+   ],
+   "B30": [
+    "0.38",
+    "guide_land_ratio",
+    "0.38"
+   ],
+   "C30": [
+    "'Lower d1 pin guide land length as fraction of l3 sleeve length",
+    null,
+    "Lower d1 pin guide land length as fracti"
+   ],
+   "A31": [
+    "'knob_gap",
+    null,
+    "knob_gap"
+   ],
+   "B31": [
+    "0.1",
+    "knob_gap",
+    "0.1"
+   ],
+   "C31": [
+    "'Rest-state axial gap (mm) between knob skirt bottom and hex collar top",
+    null,
+    "Rest-state axial gap (mm) between knob s"
+   ],
+   "A32": [
+    "'nut_pos_ratio",
+    null,
+    "nut_pos_ratio"
+   ],
+   "B32": [
+    "0.4",
+    "nut_pos_ratio",
+    "0.4"
+   ],
+   "C32": [
+    "'Default axial position of lock nut bottom face as fraction of l5",
+    null,
+    "Default axial position of lock nut botto"
+   ],
+   "A35": [
+    "'Size",
+    null,
+    "Size"
+   ],
+   "B35": [
+    "'d1",
+    null,
+    "d1"
+   ],
+   "C35": [
+    "'d2_str",
+    null,
+    "d2_str"
+   ],
+   "D35": [
+    "'d2",
+    null,
+    "d2"
+   ],
+   "E35": [
+    "'d2_pitch",
+    null,
+    "d2_pitch"
+   ],
+   "F35": [
+    "'d3",
+    null,
+    "d3"
+   ],
+   "G35": [
+    "'d4_str",
+    null,
+    "d4_str"
+   ],
+   "H35": [
+    "'d4",
+    null,
+    "d4"
+   ],
+   "I35": [
+    "'e",
+    null,
+    "e"
+   ],
+   "J35": [
+    "'l1",
+    null,
+    "l1"
+   ],
+   "K35": [
+    "'l2",
+    null,
+    "l2"
+   ],
+   "L35": [
+    "'l3",
+    null,
+    "l3"
+   ],
+   "M35": [
+    "'l4",
+    null,
+    "l4"
+   ],
+   "N35": [
+    "'l5",
+    null,
+    "l5"
+   ],
+   "O35": [
+    "'l6",
+    null,
+    "l6"
+   ],
+   "P35": [
+    "'l7",
+    null,
+    "l7"
+   ],
+   "Q35": [
+    "'af",
+    null,
+    "af"
+   ],
+   "R35": [
+    "'af_nut",
+    null,
+    "af_nut"
+   ],
+   "S35": [
+    "'F_init_steel",
+    null,
+    "F_init_steel"
+   ],
+   "T35": [
+    "'F_end_steel",
+    null,
+    "F_end_steel"
+   ],
+   "U35": [
+    "'F_init_ni",
+    null,
+    "F_init_ni"
+   ],
+   "V35": [
+    "'F_end_ni",
+    null,
+    "F_end_ni"
+   ],
+   "A36": [
+    "5",
+    null,
+    "5"
+   ],
+   "B36": [
+    "5",
+    null,
+    "5"
+   ],
+   "C36": [
+    "'M10x1",
+    null,
+    "M10x1"
+   ],
+   "D36": [
+    "10",
+    null,
+    "10"
+   ],
+   "E36": [
+    "1",
+    null,
+    "1"
+   ],
+   "F36": [
+    "21",
+    null,
+    "21"
+   ],
+   "G36": [
+    "'M5",
+    null,
+    "M5"
+   ],
+   "H36": [
+    "5",
+    null,
+    "5"
+   ],
+   "I36": [
+    "13.8",
+    null,
+    "13.8"
+   ],
+   "J36": [
+    "45",
+    null,
+    "45"
+   ],
+   "K36": [
+    "5",
+    null,
+    "5"
+   ],
+   "L36": [
+    "17",
+    null,
+    "17"
+   ],
+   "M36": [
+    "5",
+    null,
+    "5"
+   ],
+   "N36": [
+    "15",
+    null,
+    "15"
+   ],
+   "O36": [
+    "6",
+    null,
+    "6"
+   ],
+   "P36": [
+    "4.5",
+    null,
+    "4.5"
+   ],
+   "Q36": [
+    "12",
+    null,
+    "12"
+   ],
+   "R36": [
+    "16",
+    null,
+    "16"
+   ],
+   "S36": [
+    "7",
+    null,
+    "7"
+   ],
+   "T36": [
+    "17",
+    null,
+    "17"
+   ],
+   "U36": [
+    "6",
+    null,
+    "6"
+   ],
+   "V36": [
+    "15",
+    null,
+    "15"
+   ],
+   "A37": [
+    "6",
+    null,
+    "6"
+   ],
+   "B37": [
+    "6",
+    null,
+    "6"
+   ],
+   "C37": [
+    "'M12x1.5",
+    null,
+    "M12x1.5"
+   ],
+   "D37": [
+    "12",
+    null,
+    "12"
+   ],
+   "E37": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "F37": [
+    "25",
+    null,
+    "25"
+   ],
+   "G37": [
+    "'M6",
+    null,
+    "M6"
+   ],
+   "H37": [
+    "6",
+    null,
+    "6"
+   ],
+   "I37": [
+    "16.2",
+    null,
+    "16.2"
+   ],
+   "J37": [
+    "54.5",
+    null,
+    "54.5"
+   ],
+   "K37": [
+    "6",
+    null,
+    "6"
+   ],
+   "L37": [
+    "20",
+    null,
+    "20"
+   ],
+   "M37": [
+    "6",
+    null,
+    "6"
+   ],
+   "N37": [
+    "17",
+    null,
+    "17"
+   ],
+   "O37": [
+    "10",
+    null,
+    "10"
+   ],
+   "P37": [
+    "8",
+    null,
+    "8"
+   ],
+   "Q37": [
+    "14",
+    null,
+    "14"
+   ],
+   "R37": [
+    "18",
+    null,
+    "18"
+   ],
+   "S37": [
+    "9",
+    null,
+    "9"
+   ],
+   "T37": [
+    "24",
+    null,
+    "24"
+   ],
+   "U37": [
+    "8",
+    null,
+    "8"
+   ],
+   "V37": [
+    "21",
+    null,
+    "21"
+   ],
+   "A38": [
+    "8",
+    null,
+    "8"
+   ],
+   "B38": [
+    "8",
+    null,
+    "8"
+   ],
+   "C38": [
+    "'M16x1.5",
+    null,
+    "M16x1.5"
+   ],
+   "D38": [
+    "16",
+    null,
+    "16"
+   ],
+   "E38": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "F38": [
+    "31",
+    null,
+    "31"
+   ],
+   "G38": [
+    "'M8",
+    null,
+    "M8"
+   ],
+   "H38": [
+    "8",
+    null,
+    "8"
+   ],
+   "I38": [
+    "21.9",
+    null,
+    "21.9"
+   ],
+   "J38": [
+    "69",
+    null,
+    "69"
+   ],
+   "K38": [
+    "8",
+    null,
+    "8"
+   ],
+   "L38": [
+    "26",
+    null,
+    "26"
+   ],
+   "M38": [
+    "8",
+    null,
+    "8"
+   ],
+   "N38": [
+    "23",
+    null,
+    "23"
+   ],
+   "O38": [
+    "12",
+    null,
+    "12"
+   ],
+   "P38": [
+    "10",
+    null,
+    "10"
+   ],
+   "Q38": [
+    "19",
+    null,
+    "19"
+   ],
+   "R38": [
+    "24",
+    null,
+    "24"
+   ],
+   "S38": [
+    "11",
+    null,
+    "11"
+   ],
+   "T38": [
+    "30",
+    null,
+    "30"
+   ],
+   "U38": [
+    "9",
+    null,
+    "9"
+   ],
+   "V38": [
+    "26",
+    null,
+    "26"
+   ],
+   "A39": [
+    "10",
+    null,
+    "10"
+   ],
+   "B39": [
+    "10",
+    null,
+    "10"
+   ],
+   "C39": [
+    "'M20x1.5",
+    null,
+    "M20x1.5"
+   ],
+   "D39": [
+    "20",
+    null,
+    "20"
+   ],
+   "E39": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "F39": [
+    "31",
+    null,
+    "31"
+   ],
+   "G39": [
+    "'M8",
+    null,
+    "M8"
+   ],
+   "H39": [
+    "8",
+    null,
+    "8"
+   ],
+   "I39": [
+    "25.4",
+    null,
+    "25.4"
+   ],
+   "J39": [
+    "80",
+    null,
+    "80"
+   ],
+   "K39": [
+    "10",
+    null,
+    "10"
+   ],
+   "L39": [
+    "33",
+    null,
+    "33"
+   ],
+   "M39": [
+    "10",
+    null,
+    "10"
+   ],
+   "N39": [
+    "30",
+    null,
+    "30"
+   ],
+   "O39": [
+    "12",
+    null,
+    "12"
+   ],
+   "P39": [
+    "12",
+    null,
+    "12"
+   ],
+   "Q39": [
+    "22",
+    null,
+    "22"
+   ],
+   "R39": [
+    "30",
+    null,
+    "30"
+   ],
+   "S39": [
+    "19",
+    null,
+    "19"
+   ],
+   "T39": [
+    "45",
+    null,
+    "45"
+   ],
+   "U39": [
+    "17",
+    null,
+    "17"
+   ],
+   "V39": [
+    "40",
+    null,
+    "40"
+   ]
+  }
+ },
+ "bodies": [
+  {
+   "name": "GuideBody",
+   "label": "GuideBody",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Touched"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "SteppedInternalBore",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "Sk_Sleeve",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 8
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "SleeveRevolution",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "Sk_HexCollar",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 9
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "HexCollarPad",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "Sk_HexChamfers",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 11
+    },
+    {
+     "type": "PartDesign::Groove",
+     "label": "HexWasherChamfers",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "Sk_SteppedBore",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 7
+    },
+    {
+     "type": "PartDesign::Groove",
+     "label": "SteppedInternalBore",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  },
+  {
+   "name": "PlungerAssembly",
+   "label": "PlungerAssembly",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Touched"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "KnobGripFlutePocket",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "Sk_Plunger",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 21
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "PlungerRevolution",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "Sk_KnobFlute",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "KnobGripFlutePocket",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "PartDesign::PolarPattern",
+     "label": "KnobGripFlutes",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  }
+ ],
+ "expressions": 62,
+ "selectors": [
+  {
+   "object": "Spreadsheet",
+   "cell": "B2",
+   "alias": "Size",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "10"
+  },
+  {
+   "object": "SleeveRevolution",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "PlungerRevolution",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "KnobGripFlutes",
+   "property": "TransformMode",
+   "kind": "enumeration",
+   "value": "Features",
+   "options": [
+    "Features",
+    "Whole shape"
+   ]
+  }
+ ],
+ "part_names": [
+  "GuideBody",
+  "PlungerAssembly"
+ ],
+ "nv": 1227,
+ "ni": 7350
+}

@@ -1,0 +1,42 @@
+{
+ "slug": "gn-237",
+ "title": "Hinges GN 237",
+ "family": "GN 237",
+ "revision": "r3_claude_opus_rig",
+ "source": "gn-237__r3_claude_opus_rig__model.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "30",
+   "value": "30",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "40",
+   "value": "40",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "50",
+   "value": "50",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "60",
+   "value": "60",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

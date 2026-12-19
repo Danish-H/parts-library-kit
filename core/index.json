@@ -1,0 +1,574 @@
+{
+ "note": "Core-library parts exported per catalogue size from their parametric FreeCAD models. Load with partkit.core.part(slug, size).",
+ "parts": [
+  {
+   "slug": "en-157",
+   "title": "Hinges EN 157",
+   "family": "EN 157",
+   "sizes": [
+    "70-50",
+    "80-102"
+   ],
+   "pieces": [
+    "HingeLeaf1",
+    "HingeLeaf2",
+    "HingePin"
+   ],
+   "grounded": [
+    "HingeLeaf1"
+   ],
+   "motions": [
+    {
+     "name": "Revolute_Hinge",
+     "type": "Revolute",
+     "lo": -95.0,
+     "hi": 180.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=en-157"
+  },
+  {
+   "slug": "gn-133.1",
+   "title": "Two-Way Linear Actuator Connectors GN 133.1",
+   "family": "GN 133.1",
+   "sizes": [
+    "1",
+    "2"
+   ],
+   "pieces": [
+    "Body",
+    "ScrewZ1",
+    "NutZ1",
+    "ScrewZ2",
+    "NutZ2",
+    "ScrewD3_1",
+    "ScrewD3_2"
+   ],
+   "grounded": [
+    "Body"
+   ],
+   "motions": [],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-133.1"
+  },
+  {
+   "slug": "gn-2295",
+   "title": "Triple Leaf Hinges GN 2295",
+   "family": "GN 2295",
+   "sizes": [
+    "125",
+    "165",
+    "335",
+    "485"
+   ],
+   "pieces": [
+    "OuterLeaf_Upper",
+    "OuterLeaf_Lower",
+    "MiddleLeaf",
+    "Bushing_Upper",
+    "Bushing_Lower",
+    "Pin_Upper",
+    "Pin_Lower",
+    "Cap_Upper",
+    "Cap_Lower"
+   ],
+   "grounded": [
+    "OuterLeaf_Upper"
+   ],
+   "motions": [
+    {
+     "name": "Revolute_MiddleLeaf",
+     "type": "Revolute",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-2295"
+  },
+  {
+   "slug": "gn-237",
+   "title": "Hinges GN 237",
+   "family": "GN 237",
+   "sizes": [
+    "30",
+    "40",
+    "50",
+    "60"
+   ],
+   "pieces": [
+    "FixedLeaf",
+    "MovingLeaf"
+   ],
+   "grounded": [
+    "FixedLeaf"
+   ],
+   "motions": [
+    {
+     "name": "HingeRevolute",
+     "type": "Revolute",
+     "lo": -180.0,
+     "hi": 90.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-237"
+  },
+  {
+   "slug": "gn-291",
+   "title": "Linear Actuators GN 291",
+   "family": "GN 291",
+   "sizes": [
+    "18",
+    "30",
+    "40",
+    "50",
+    "60"
+   ],
+   "pieces": [
+    "GuideTube",
+    "EndPlug_Right",
+    "EndPlug_Left",
+    "LeadScrew",
+    "ParallelKey_Right",
+    "Carriage"
+   ],
+   "grounded": [
+    "GuideTube"
+   ],
+   "motions": [
+    {
+     "name": "Revolute_LeadScrew",
+     "type": "Revolute",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    },
+    {
+     "name": "Slider_Carriage_Stroke",
+     "type": "Slider",
+     "lo": -100.0,
+     "hi": 100.0,
+     "unit": "mm"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-291"
+  },
+  {
+   "slug": "gn-300.5",
+   "title": "Adjustable Levers GN 300.5",
+   "family": "GN 300.5",
+   "sizes": [
+    "30",
+    "45",
+    "63",
+    "78",
+    "92"
+   ],
+   "pieces": [
+    "Insert",
+    "LeverBody",
+    "RetainingScrew",
+    "PressureSpring"
+   ],
+   "grounded": [
+    "Insert"
+   ],
+   "motions": [
+    {
+     "name": "Cylindrical_Lift_h4",
+     "type": "Cylindrical",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    },
+    {
+     "name": "Cylindrical_Lift_h4",
+     "type": "Cylindrical",
+     "lo": 0.0,
+     "hi": 3.5,
+     "unit": "mm"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-300.5"
+  },
+  {
+   "slug": "gn-437.3",
+   "title": "Hinges GN 437.3",
+   "family": "GN 437.3",
+   "sizes": [
+    "60-60"
+   ],
+   "pieces": [
+    "DoubleKnuckleLeaf",
+    "SingleKnuckleLeaf",
+    "SpringGuideCoverCap",
+    "TorsionSpring"
+   ],
+   "grounded": [
+    "DoubleKnuckleLeaf"
+   ],
+   "motions": [
+    {
+     "name": "Revolute_Hinge",
+     "type": "Revolute",
+     "lo": -90.0,
+     "hi": 180.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-437.3"
+  },
+  {
+   "slug": "gn-509.5",
+   "title": "Ball Transfer Units GN 509.5",
+   "family": "GN 509.5",
+   "sizes": [
+    "8",
+    "12",
+    "15"
+   ],
+   "pieces": [
+    "Housing",
+    "LoadBall"
+   ],
+   "grounded": [
+    "Housing"
+   ],
+   "motions": [],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-509.5"
+  },
+  {
+   "slug": "gn-607.1",
+   "title": "Short Indexing Plungers GN 607.1",
+   "family": "GN 607.1",
+   "sizes": [
+    "6",
+    "8"
+   ],
+   "pieces": [
+    "GuideBody",
+    "PlungerPin",
+    "Knob"
+   ],
+   "grounded": [
+    "GuideBody"
+   ],
+   "motions": [
+    {
+     "name": "Cylindrical_Retract_LockOut",
+     "type": "Cylindrical",
+     "lo": 0.0,
+     "hi": 90.0,
+     "unit": "deg"
+    },
+    {
+     "name": "Cylindrical_Retract_LockOut",
+     "type": "Cylindrical",
+     "lo": 0.0,
+     "hi": 6.0,
+     "unit": "mm"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-607.1"
+  },
+  {
+   "slug": "gn-615.4",
+   "title": "Spring Plungers GN 615.4",
+   "family": "GN 615.4",
+   "sizes": [
+    "4",
+    "5",
+    "6",
+    "8",
+    "10",
+    "12",
+    "16",
+    "20",
+    "24"
+   ],
+   "pieces": [
+    "Housing",
+    "NosePin"
+   ],
+   "grounded": [
+    "Housing"
+   ],
+   "motions": [
+    {
+     "name": "PinSlider",
+     "type": "Slider",
+     "lo": -1.5,
+     "hi": 0.0,
+     "unit": "mm"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-615.4"
+  },
+  {
+   "slug": "gn-617",
+   "title": "Indexing Plungers GN 617",
+   "family": "GN 617",
+   "sizes": [
+    "5",
+    "6",
+    "8",
+    "10"
+   ],
+   "pieces": [
+    "GuideBody",
+    "PlungerAssembly"
+   ],
+   "grounded": [
+    "GuideBody"
+   ],
+   "motions": [
+    {
+     "name": "PlungerAxialSlider",
+     "type": "Slider",
+     "lo": 0.0,
+     "hi": 5.0,
+     "unit": "mm"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-617"
+  },
+  {
+   "slug": "gn-648.1",
+   "title": "Rod End Bearings GN 648.1",
+   "family": "GN 648.1",
+   "sizes": [
+    "5",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18",
+    "20",
+    "22",
+    "25",
+    "30"
+   ],
+   "pieces": [
+    "Housing",
+    "BearingSocket",
+    "InternalRing",
+    "LubricationNipple"
+   ],
+   "grounded": [
+    "Housing"
+   ],
+   "motions": [
+    {
+     "name": "Revolute_Tilt_w",
+     "type": "Revolute",
+     "lo": -13.0,
+     "hi": 13.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-648.1"
+  },
+  {
+   "slug": "gn-648.5",
+   "title": "Rod End Bearings GN 648.5",
+   "family": "GN 648.5",
+   "sizes": [
+    "5",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18",
+    "20",
+    "22",
+    "25",
+    "30"
+   ],
+   "pieces": [
+    "Housing",
+    "BearingSocket",
+    "InternalRing",
+    "LubricationNipple"
+   ],
+   "grounded": [
+    "Housing"
+   ],
+   "motions": [],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-648.5"
+  },
+  {
+   "slug": "gn-702",
+   "title": "Stop Latches GN 702",
+   "family": "GN 702",
+   "sizes": [
+    "40",
+    "55"
+   ],
+   "pieces": [
+    "Base",
+    "StopLatch"
+   ],
+   "grounded": [
+    "Base"
+   ],
+   "motions": [
+    {
+     "name": "Revolute_Latch",
+     "type": "Revolute",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-702"
+  },
+  {
+   "slug": "gn-810",
+   "title": "Vertical Acting Toggle Clamps GN 810",
+   "family": "GN 810",
+   "sizes": [
+    "75",
+    "130",
+    "230",
+    "330",
+    "430",
+    "530"
+   ],
+   "pieces": [
+    "Base",
+    "OperatingLever",
+    "CouplerLink",
+    "ClampingBar"
+   ],
+   "grounded": [
+    "Base"
+   ],
+   "motions": [
+    {
+     "name": "BaseToLeverRevolute",
+     "type": "Revolute",
+     "lo": 0.0,
+     "hi": 68.5,
+     "unit": "deg"
+    },
+    {
+     "name": "LeverToCouplerCylindrical",
+     "type": "Cylindrical",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    },
+    {
+     "name": "BarToCouplerCylindrical",
+     "type": "Cylindrical",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-810"
+  },
+  {
+   "slug": "gn-820",
+   "title": "Horizontal Acting Toggle Clamps GN 820",
+   "family": "GN 820",
+   "sizes": [
+    "25",
+    "75",
+    "130",
+    "230",
+    "355",
+    "455"
+   ],
+   "pieces": [
+    "MountingBase",
+    "ClampingBar_U",
+    "ClampingBar_Solid",
+    "OperatingLever",
+    "HandleGrip",
+    "CouplingLink",
+    "PivotPins_Base",
+    "PivotPin_C",
+    "PivotPin_D",
+    "FlangedWashers",
+    "SpindleAssembly",
+    "WeldableClasp"
+   ],
+   "grounded": [
+    "MountingBase"
+   ],
+   "motions": [
+    {
+     "name": "Revolute_PivotA",
+     "type": "Revolute",
+     "lo": 0.0,
+     "hi": 95.0,
+     "unit": "deg"
+    },
+    {
+     "name": "Revolute_PivotB",
+     "type": "Revolute",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    },
+    {
+     "name": "Revolute_PivotC",
+     "type": "Revolute",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    },
+    {
+     "name": "Revolute_PivotD",
+     "type": "Revolute",
+     "lo": -180.0,
+     "hi": 180.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-820"
+  },
+  {
+   "slug": "gn-851.2",
+   "title": "Horizontal Latch Type Toggle Clamps GN 851.2",
+   "family": "GN 851.2",
+   "sizes": [
+    "160",
+    "320",
+    "700"
+   ],
+   "pieces": [
+    "Base",
+    "Lever",
+    "UBolt",
+    "Catch"
+   ],
+   "grounded": [
+    "Base"
+   ],
+   "motions": [
+    {
+     "name": "LeverPivot",
+     "type": "Revolute",
+     "lo": 0.0,
+     "hi": 161.25,
+     "unit": "deg"
+    },
+    {
+     "name": "LatchPivot",
+     "type": "Revolute",
+     "lo": -148.4877,
+     "hi": 0.0,
+     "unit": "deg"
+    }
+   ],
+   "page": "https://www.danishhumair.com/parts/part.html?part=gn-851.2"
+  }
+ ]
+}

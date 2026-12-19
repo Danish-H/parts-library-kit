@@ -1,0 +1,892 @@
+{
+ "kind": "model",
+ "src": "gn-509.5__r1_gemini__model_A.FCStd",
+ "parts": [
+  {
+   "name": "Housing",
+   "label": "Housing",
+   "v0": 0,
+   "nv": 698,
+   "i0": 0,
+   "ni": 4176,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "LoadBall",
+   "label": "LoadBall",
+   "v0": 698,
+   "nv": 992,
+   "i0": 4176,
+   "ni": 5940,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint",
+   "label": "Ball_LoadBall_in_Housing",
+   "type": "Ball",
+   "suppressed": false,
+   "part1": "Housing",
+   "part2": "LoadBall",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    13.1
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    13.1
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "warnings": [],
+ "motions": [
+  {
+   "joint": "Joint",
+   "label": "Ball_LoadBall_in_Housing",
+   "type": "Ball",
+   "unit": null,
+   "range_note": "Ball joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  }
+ ],
+ "set": {
+  "Size": 15
+ },
+ "recompute_errors": [],
+ "assembly": "Assembly",
+ "grounded": [
+  "Housing"
+ ],
+ "spreadsheets": {
+  "Sheet": {
+   "A1": [
+    "'SELECTORS (change these, then Recompute; assembly re-solves on recompute)",
+    null,
+    "SELECTORS (change these, then Recompute;"
+   ],
+   "A2": [
+    "'Size (8,12,15)",
+    null,
+    "Size (8,12,15)"
+   ],
+   "B2": [
+    "15",
+    "Size",
+    "15"
+   ],
+   "A3": [
+    "'Material (SBL/SNI/SKU/NNI; Size 8 excludes NNI) - non-geometric data only",
+    null,
+    "Material (SBL/SNI/SKU/NNI; Size 8 exclud"
+   ],
+   "B3": [
+    "'SBL",
+    "Material",
+    "SBL"
+   ],
+   "A4": [
+    "'Type (fixed for this document: A = Cylindrical)",
+    null,
+    "Type (fixed for this document: A = Cylin"
+   ],
+   "B4": [
+    "'A",
+    "Type",
+    "A"
+   ],
+   "A6": [
+    "'CURRENT DIMENSIONS (catalog symbol -> cell alias; mm)",
+    null,
+    "CURRENT DIMENSIONS (catalog symbol -> ce"
+   ],
+   "A7": [
+    "'d1 (load ball diameter)",
+    null,
+    "d1 (load ball diameter)"
+   ],
+   "B7": [
+    "=Size == 8 ? F52 : (Size == 12 ? F53 : F54)",
+    "d_1",
+    "15.8"
+   ],
+   "A8": [
+    "'d2 (nominal thread diameter, mm)",
+    null,
+    "d2 (nominal thread diameter, mm)"
+   ],
+   "B8": [
+    "=Size == 8 ? C52 : (Size == 12 ? C53 : C54)",
+    "d_2",
+    "8"
+   ],
+   "A9": [
+    "'P (ISO coarse thread pitch, mm)",
+    null,
+    "P (ISO coarse thread pitch, mm)"
+   ],
+   "B9": [
+    "=Size == 8 ? D52 : (Size == 12 ? D53 : D54)",
+    "P_",
+    "1.25"
+   ],
+   "A10": [
+    "'l (bottom threaded stud length)",
+    null,
+    "l (bottom threaded stud length)"
+   ],
+   "B10": [
+    "=Size == 8 ? E52 : (Size == 12 ? E53 : E54)",
+    "l_",
+    "15"
+   ],
+   "A11": [
+    "'d3 (cylindrical housing outer diameter)",
+    null,
+    "d3 (cylindrical housing outer diameter)"
+   ],
+   "B11": [
+    "=Size == 8 ? G52 : (Size == 12 ? G53 : G54)",
+    "d_3",
+    "24"
+   ],
+   "A12": [
+    "'h1 (housing height, +-0.3)",
+    null,
+    "h1 (housing height, +-0.3)"
+   ],
+   "B12": [
+    "=Size == 8 ? H52 : (Size == 12 ? H53 : H54)",
+    "h_1",
+    "16"
+   ],
+   "A13": [
+    "'h2 (ball protrusion above top rim, +-0.3)",
+    null,
+    "h2 (ball protrusion above top rim, +-0.3"
+   ],
+   "B13": [
+    "=Size == 8 ? I52 : (Size == 12 ? I53 : I54)",
+    "h_2",
+    "5"
+   ],
+   "A14": [
+    "'d2 thread designation",
+    null,
+    "d2 thread designation"
+   ],
+   "B14": [
+    "=Size == 8 ? B52 : (Size == 12 ? B53 : B54)",
+    "d2_designation",
+    "M8"
+   ],
+   "A16": [
+    "'INTERFACE (design-around mounting & rolling datums)",
+    null,
+    "INTERFACE (design-around mounting & roll"
+   ],
+   "A17": [
+    "'load ball diameter d1",
+    null,
+    "load ball diameter d1"
+   ],
+   "B17": [
+    "=d_1",
+    "iface_ball_d",
+    "15.8"
+   ],
+   "A18": [
+    "'ball center Z above housing base (z=0)",
+    null,
+    "ball center Z above housing base (z=0)"
+   ],
+   "B18": [
+    "=z_ball",
+    "iface_ball_center_z",
+    "13.1"
+   ],
+   "A19": [
+    "'ball apex Z above housing base (z=0)",
+    null,
+    "ball apex Z above housing base (z=0)"
+   ],
+   "B19": [
+    "=H_total",
+    "iface_ball_apex_z",
+    "21"
+   ],
+   "A20": [
+    "'housing outer body diameter d3",
+    null,
+    "housing outer body diameter d3"
+   ],
+   "B20": [
+    "=d_3",
+    "iface_body_d",
+    "24"
+   ],
+   "A21": [
+    "'seating plane Z (Type A: base z=0; Type B: flange underside z=h1)",
+    null,
+    "seating plane Z (Type A: base z=0; Type "
+   ],
+   "B21": [
+    "0",
+    "iface_seating_z",
+    "0"
+   ],
+   "A22": [
+    "'threaded stud nominal diameter d2",
+    null,
+    "threaded stud nominal diameter d2"
+   ],
+   "B22": [
+    "=d_2",
+    "iface_stud_d",
+    "8"
+   ],
+   "A23": [
+    "'threaded stud length l (extends along -Z from z=0 to z=-l)",
+    null,
+    "threaded stud length l (extends along -Z"
+   ],
+   "B23": [
+    "=l_",
+    "iface_stud_l",
+    "15"
+   ],
+   "A25": [
+    "'DERIVED (exact from catalog dimensions)",
+    null,
+    "DERIVED (exact from catalog dimensions)"
+   ],
+   "A26": [
+    "'load ball radius (d1 / 2)",
+    null,
+    "load ball radius (d1 / 2)"
+   ],
+   "B26": [
+    "=d_1 / 2",
+    "R_ball",
+    "7.9"
+   ],
+   "A27": [
+    "'total height from flat housing base (z=0) to load ball apex",
+    null,
+    "total height from flat housing base (z=0"
+   ],
+   "B27": [
+    "=h_1 + h_2",
+    "H_total",
+    "21"
+   ],
+   "A28": [
+    "'load ball center height above housing base (z=0)",
+    null,
+    "load ball center height above housing ba"
+   ],
+   "B28": [
+    "=h_1 + h_2 - d_1 / 2",
+    "z_ball",
+    "13.1"
+   ],
+   "A29": [
+    "'height of top flat housing rim above housing base (z=0)",
+    null,
+    "height of top flat housing rim above hou"
+   ],
+   "B29": [
+    "=h_1",
+    "z_top",
+    "16"
+   ],
+   "A30": [
+    "'ball protrusion above top flat housing rim",
+    null,
+    "ball protrusion above top flat housing r"
+   ],
+   "B30": [
+    "=h_2",
+    "h_prot",
+    "5"
+   ],
+   "A31": [
+    "'load ball cross-section radius at top housing plane z_top",
+    null,
+    "load ball cross-section radius at top ho"
+   ],
+   "B31": [
+    "=sqrt(R_ball ^ 2 - (z_top - z_ball) ^ 2)",
+    "r_chord",
+    "7.3484692283495345"
+   ],
+   "A33": [
+    "'ASSUMPTIONS (undimensioned features estimated from drawing.png & photo.jpg)",
+    null,
+    "ASSUMPTIONS (undimensioned features esti"
+   ],
+   "A34": [
+    "'45-deg tip chamfer on bottom threaded stud d2 (ISO standard ~0.8*pitch; not dim",
+    null,
+    "45-deg tip chamfer on bottom threaded st"
+   ],
+   "B34": [
+    "=0.8 * P_",
+    "ch_stud",
+    "1"
+   ],
+   "A35": [
+    "'45-deg outer chamfer on flat bottom housing base d3 (estimated from drawing.png",
+    null,
+    "45-deg outer chamfer on flat bottom hous"
+   ],
+   "B35": [
+    "=0.05 * d_3",
+    "ch_base",
+    "1.2000000000000002"
+   ],
+   "A36": [
+    "'radial clearance between ball chord at z_top and retaining aperture edge (estim",
+    null,
+    "radial clearance between ball chord at z"
+   ],
+   "B36": [
+    "0.25",
+    "clr_ball",
+    "0.25"
+   ],
+   "A37": [
+    "'top ball-retaining aperture radius (r_chord < r_open < R_ball)",
+    null,
+    "top ball-retaining aperture radius (r_ch"
+   ],
+   "B37": [
+    "=r_chord + clr_ball",
+    "r_open",
+    "7.5984692283495345"
+   ],
+   "A38": [
+    "'radial space for internal bearing balls in hemispherical cup (estimated from dr",
+    null,
+    "radial space for internal bearing balls "
+   ],
+   "B38": [
+    "=0.2 * R_ball",
+    "t_bearing",
+    "1.58"
+   ],
+   "A39": [
+    "'internal hemispherical raceway cup radius centered at (0, z_ball)",
+    null,
+    "internal hemispherical raceway cup radiu"
+   ],
+   "B39": [
+    "=R_ball + t_bearing",
+    "R_cup",
+    "9.48"
+   ],
+   "A50": [
+    "'CATALOG TABLE GN 509.5 Type A (mm, Load C in N)",
+    null,
+    "CATALOG TABLE GN 509.5 Type A (mm, Load "
+   ],
+   "A51": [
+    "'Size",
+    null,
+    "Size"
+   ],
+   "B51": [
+    "'d2 thread",
+    null,
+    "d2 thread"
+   ],
+   "C51": [
+    "'d2 mm",
+    null,
+    "d2 mm"
+   ],
+   "D51": [
+    "'P mm",
+    null,
+    "P mm"
+   ],
+   "E51": [
+    "'l",
+    null,
+    "l"
+   ],
+   "F51": [
+    "'d1",
+    null,
+    "d1"
+   ],
+   "G51": [
+    "'d3",
+    null,
+    "d3"
+   ],
+   "H51": [
+    "'h1 (+-0.3)",
+    null,
+    "h1 (+-0.3)"
+   ],
+   "I51": [
+    "'h2 (+-0.3)",
+    null,
+    "h2 (+-0.3)"
+   ],
+   "J51": [
+    "'Load C SBL (N)",
+    null,
+    "Load C SBL (N)"
+   ],
+   "K51": [
+    "'Load C SNI (N)",
+    null,
+    "Load C SNI (N)"
+   ],
+   "L51": [
+    "'Load C SKU (N)",
+    null,
+    "Load C SKU (N)"
+   ],
+   "M51": [
+    "'Load C NNI (N)",
+    null,
+    "Load C NNI (N)"
+   ],
+   "A52": [
+    "8",
+    null,
+    "8"
+   ],
+   "B52": [
+    "'M6",
+    null,
+    "M6"
+   ],
+   "C52": [
+    "6",
+    null,
+    "6"
+   ],
+   "D52": [
+    "1",
+    null,
+    "1"
+   ],
+   "E52": [
+    "15",
+    null,
+    "15"
+   ],
+   "F52": [
+    "7.9",
+    null,
+    "7.9"
+   ],
+   "G52": [
+    "18",
+    null,
+    "18"
+   ],
+   "H52": [
+    "10",
+    null,
+    "10"
+   ],
+   "I52": [
+    "2",
+    null,
+    "2"
+   ],
+   "J52": [
+    "120",
+    null,
+    "120"
+   ],
+   "K52": [
+    "100",
+    null,
+    "100"
+   ],
+   "L52": [
+    "30",
+    null,
+    "30"
+   ],
+   "M52": [
+    "'N/A",
+    null,
+    "N/A"
+   ],
+   "A53": [
+    "12",
+    null,
+    "12"
+   ],
+   "B53": [
+    "'M8",
+    null,
+    "M8"
+   ],
+   "C53": [
+    "8",
+    null,
+    "8"
+   ],
+   "D53": [
+    "1.25",
+    null,
+    "1.25"
+   ],
+   "E53": [
+    "15",
+    null,
+    "15"
+   ],
+   "F53": [
+    "12.7",
+    null,
+    "12.7"
+   ],
+   "G53": [
+    "22",
+    null,
+    "22"
+   ],
+   "H53": [
+    "13.7",
+    null,
+    "13.7"
+   ],
+   "I53": [
+    "3.8",
+    null,
+    "3.8"
+   ],
+   "J53": [
+    "250",
+    null,
+    "250"
+   ],
+   "K53": [
+    "250",
+    null,
+    "250"
+   ],
+   "L53": [
+    "50",
+    null,
+    "50"
+   ],
+   "M53": [
+    "200",
+    null,
+    "200"
+   ],
+   "A54": [
+    "15",
+    null,
+    "15"
+   ],
+   "B54": [
+    "'M8",
+    null,
+    "M8"
+   ],
+   "C54": [
+    "8",
+    null,
+    "8"
+   ],
+   "D54": [
+    "1.25",
+    null,
+    "1.25"
+   ],
+   "E54": [
+    "15",
+    null,
+    "15"
+   ],
+   "F54": [
+    "15.8",
+    null,
+    "15.8"
+   ],
+   "G54": [
+    "24",
+    null,
+    "24"
+   ],
+   "H54": [
+    "16",
+    null,
+    "16"
+   ],
+   "I54": [
+    "5",
+    null,
+    "5"
+   ],
+   "J54": [
+    "600",
+    null,
+    "600"
+   ],
+   "K54": [
+    "600",
+    null,
+    "600"
+   ],
+   "L54": [
+    "130",
+    null,
+    "130"
+   ],
+   "M54": [
+    "400",
+    null,
+    "400"
+   ],
+   "A57": [
+    "'MATERIALS (data only; do not drive geometry)",
+    null,
+    "MATERIALS (data only; do not drive geome"
+   ],
+   "A58": [
+    "'SBL",
+    null,
+    "SBL"
+   ],
+   "B58": [
+    "'Housing: Steel, turned, zinc plated, blue passivated finish | Ball: Steel, plai",
+    null,
+    "Housing: Steel, turned, zinc plated, blu"
+   ],
+   "A59": [
+    "'SNI",
+    null,
+    "SNI"
+   ],
+   "B59": [
+    "'Housing: Steel, turned, zinc plated, blue passivated finish | Ball: Stainless s",
+    null,
+    "Housing: Steel, turned, zinc plated, blu"
+   ],
+   "A60": [
+    "'SKU",
+    null,
+    "SKU"
+   ],
+   "B60": [
+    "'Housing: Steel, turned, zinc plated, blue passivated finish | Ball: Plastic, po",
+    null,
+    "Housing: Steel, turned, zinc plated, blu"
+   ],
+   "A61": [
+    "'NNI",
+    null,
+    "NNI"
+   ],
+   "B61": [
+    "'Housing: Stainless steel AISI 420C, turned | Ball: Stainless steel AISI 420C | ",
+    null,
+    "Housing: Stainless steel AISI 420C, turn"
+   ],
+   "A62": [
+    "'Symbol to alias mapping",
+    null,
+    "Symbol to alias mapping"
+   ],
+   "B62": [
+    "'d1->d_1; d2->d_2; d3->d_3; h1->h_1; h2->h_2; l->l_",
+    null,
+    "d1->d_1; d2->d_2; d3->d_3; h1->h_1; h2->"
+   ]
+  }
+ },
+ "bodies": [
+  {
+   "name": "Housing",
+   "label": "Housing",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "Housing_TypeA",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkHousing",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 16
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "Housing_TypeA",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  },
+  {
+   "name": "LoadBall",
+   "label": "LoadBall",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Touched"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "LoadBall001",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkLoadBall",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 2
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "LoadBall001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  }
+ ],
+ "expressions": 20,
+ "selectors": [
+  {
+   "object": "Sheet",
+   "cell": "B2",
+   "alias": "Size",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "15"
+  },
+  {
+   "object": "Sheet",
+   "cell": "B14",
+   "alias": "d2_designation",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "=Size == 8 ? B52 : (Size == 12 ? B53 : B54)"
+  },
+  {
+   "object": "Housing_TypeA",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "LoadBall001",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  }
+ ],
+ "part_names": [
+  "Housing",
+  "LoadBall"
+ ],
+ "nv": 1690,
+ "ni": 10116
+}

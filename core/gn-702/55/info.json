@@ -1,0 +1,2008 @@
+{
+ "kind": "model",
+ "src": "gn-702__r1_gemini__model.FCStd",
+ "parts": [
+  {
+   "name": "Base",
+   "label": "ScrewOnFlange_A",
+   "v0": 0,
+   "nv": 334,
+   "i0": 0,
+   "ni": 2016,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "StopLatch",
+   "label": "StopLatch",
+   "v0": 334,
+   "nv": 219,
+   "i0": 2016,
+   "ni": 1302,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint",
+   "label": "Revolute_Latch",
+   "type": "Revolute",
+   "suppressed": false,
+   "part1": "Base",
+   "part2": "StopLatch",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": 0.0,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "warnings": [],
+ "motions": [
+  {
+   "joint": "Joint",
+   "label": "Revolute_Latch",
+   "type": "Revolute",
+   "unit": "deg",
+   "range_note": "no angle limits stored: a full turn is shown",
+   "dof": "rot",
+   "lo": -180.0,
+   "hi": 180.0,
+   "solver_up": {
+    "rc": 0,
+    "frames_returned": 13,
+    "seconds": 0.01,
+    "worst_residual": [
+     0.0,
+     0.0
+    ]
+   },
+   "solver_down": {
+    "rc": 0,
+    "frames_returned": 13,
+    "seconds": 0.01,
+    "worst_residual": [
+     0.0,
+     0.0
+    ]
+   },
+   "method": "solved",
+   "reached": [
+    -179.99999979432002,
+    179.99999979432002
+   ],
+   "frames": [
+    {
+     "v": -179.99999979432002,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       3.5897930298416118e-09,
+       0.0,
+       0.0,
+       -3.5897930298416118e-09,
+       -1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -164.99999981146001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.965925825437387,
+       0.25881904828103836,
+       0.0,
+       0.0,
+       -0.25881904828103836,
+       -0.965925825437387,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -149.9999998286,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.866025402288692,
+       0.5000000025907099,
+       0.0,
+       0.0,
+       -0.5000000025907099,
+       -0.866025402288692,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -134.99999984574,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.7071067792827725,
+       0.7071067830903227,
+       0.0,
+       0.0,
+       -0.7071067830903227,
+       -0.7071067792827725,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -119.99999986287999,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.4999999979274319,
+       0.8660254049810365,
+       0.0,
+       0.0,
+       -0.8660254049810365,
+       -0.4999999979274319,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -104.99999988002001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.2588190430798276,
+       0.9659258268310473,
+       0.0,
+       0.0,
+       -0.9659258268310473,
+       -0.2588190430798276,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -89.99999989716001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.7948965647107684e-09,
+       1.0,
+       0.0,
+       0.0,
+       -1.0,
+       1.7948965647107684e-09,
+       -0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -74.99999991429999,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.2588190465473017,
+       0.9659258259019404,
+       0.0,
+       0.0,
+       -0.9659258259019404,
+       0.2588190465473017,
+       -0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -59.99999993144001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.500000001036284,
+       0.8660254031861399,
+       0.0,
+       0.0,
+       -0.8660254031861399,
+       0.500000001036284,
+       -0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -44.99999994858001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.7071067818211392,
+       0.7071067805519559,
+       0.0,
+       0.0,
+       -0.7071067805519559,
+       0.7071067818211392,
+       -0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -29.99999996572001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.866025404083588,
+       0.4999999994818581,
+       0.0,
+       0.0,
+       -0.4999999994818581,
+       0.866025404083588,
+       -0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": -14.999999982859999,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.9659258263664938,
+       0.2588190448135646,
+       0.0,
+       0.0,
+       -0.2588190448135646,
+       0.9659258263664938,
+       -0.0,
+       0.0,
+       -0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 0.0,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 14.999999982859999,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.9659258263664938,
+       -0.2588190448135646,
+       0.0,
+       0.0,
+       0.2588190448135646,
+       0.9659258263664938,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 29.99999996572001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.866025404083588,
+       -0.4999999994818581,
+       0.0,
+       0.0,
+       0.4999999994818581,
+       0.866025404083588,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 44.99999994858001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.7071067818211392,
+       -0.7071067805519559,
+       0.0,
+       0.0,
+       0.7071067805519559,
+       0.7071067818211392,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 59.99999993144001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.500000001036284,
+       -0.8660254031861399,
+       0.0,
+       0.0,
+       0.8660254031861399,
+       0.500000001036284,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 74.99999991429999,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.2588190465473017,
+       -0.9659258259019404,
+       0.0,
+       0.0,
+       0.9659258259019404,
+       0.2588190465473017,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 89.99999989716001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       1.7948965647107684e-09,
+       -1.0,
+       0.0,
+       0.0,
+       1.0,
+       1.7948965647107684e-09,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 104.99999988002001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.2588190430798276,
+       -0.9659258268310473,
+       0.0,
+       0.0,
+       0.9659258268310473,
+       -0.2588190430798276,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 119.99999986287999,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.4999999979274319,
+       -0.8660254049810365,
+       0.0,
+       0.0,
+       0.8660254049810365,
+       -0.4999999979274319,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 134.99999984574,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.7071067792827725,
+       -0.7071067830903227,
+       0.0,
+       0.0,
+       0.7071067830903227,
+       -0.7071067792827725,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 149.9999998286,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.866025402288692,
+       -0.5000000025907099,
+       0.0,
+       0.0,
+       0.5000000025907099,
+       -0.866025402288692,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 164.99999981146001,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -0.965925825437387,
+       -0.25881904828103836,
+       0.0,
+       0.0,
+       0.25881904828103836,
+       -0.965925825437387,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "v": 179.99999979432002,
+     "poses": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       -3.5897930298416118e-09,
+       0.0,
+       0.0,
+       3.5897930298416118e-09,
+       -1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "set": {
+  "Size": 55
+ },
+ "recompute_errors": [],
+ "assembly": "Assembly",
+ "grounded": [
+  "Base"
+ ],
+ "spreadsheets": {
+  "Sheet": {
+   "A1": [
+    "'SELECTORS (change Size/Color, then Recompute; Assembly re-solves on recompute o",
+    null,
+    "SELECTORS (change Size/Color, then Recom"
+   ],
+   "A2": [
+    "'Size (lever radius r: 40 or 55 mm; hub diameter d is fixed at 17 mm)",
+    null,
+    "Size (lever radius r: 40 or 55 mm; hub d"
+   ],
+   "B2": [
+    "55",
+    "Size",
+    "55"
+   ],
+   "A3": [
+    "'Type (fixed per document: A = screw-on flange, B = tapped hole, C = external th",
+    null,
+    "Type (fixed per document: A = screw-on f"
+   ],
+   "B3": [
+    "'A",
+    "Type",
+    "A"
+   ],
+   "A4": [
+    "'Color (SW = Black RAL 9005, RS = Red RAL 3000, OS = Orange RAL 2004; non-geomet",
+    null,
+    "Color (SW = Black RAL 9005, RS = Red RAL"
+   ],
+   "B4": [
+    "'SW",
+    "Color",
+    "SW"
+   ],
+   "A6": [
+    "'CURRENT DIMENSIONS (catalog symbol -> cell alias; mm)",
+    null,
+    "CURRENT DIMENSIONS (catalog symbol -> ce"
+   ],
+   "A7": [
+    "'d (stop latch hub outer diameter)",
+    null,
+    "d (stop latch hub outer diameter)"
+   ],
+   "B7": [
+    "=Size == 40 ? A74 : A75",
+    "d_",
+    "17"
+   ],
+   "A8": [
+    "'r (lever radius from rotation axis to outer tip edge)",
+    null,
+    "r (lever radius from rotation axis to ou"
+   ],
+   "B8": [
+    "=Size == 40 ? B74 : B75",
+    "r_",
+    "55"
+   ],
+   "A9": [
+    "'b (lever arm width)",
+    null,
+    "b (lever arm width)"
+   ],
+   "B9": [
+    "=Size == 40 ? C74 : C75",
+    "b_",
+    "10"
+   ],
+   "A10": [
+    "'l1 (stationary base/flange/collar thickness, approx.)",
+    null,
+    "l1 (stationary base/flange/collar thickn"
+   ],
+   "B10": [
+    "=Size == 40 ? D74 : D75",
+    "l_1",
+    "5.5"
+   ],
+   "A11": [
+    "'l2 (stop latch hub height from base parting face to front face)",
+    null,
+    "l2 (stop latch hub height from base part"
+   ],
+   "B11": [
+    "=Size == 40 ? E74 : E75",
+    "l_2",
+    "16.5"
+   ],
+   "A12": [
+    "'l3 (stop latch height at raised grip tip, min.)",
+    null,
+    "l3 (stop latch height at raised grip tip"
+   ],
+   "B12": [
+    "=Size == 40 ? F74 : F75",
+    "l_3",
+    "21.5"
+   ],
+   "A13": [
+    "'l4 (stop latch raised grip tip radial length)",
+    null,
+    "l4 (stop latch raised grip tip radial le"
+   ],
+   "B13": [
+    "=Size == 40 ? G74 : G75",
+    "l_4",
+    "11"
+   ],
+   "A15": [
+    "'FIXED CATALOG DIMENSIONS (mm, deg; constant across r=40 and r=55)",
+    null,
+    "FIXED CATALOG DIMENSIONS (mm, deg; const"
+   ],
+   "A16": [
+    "'Rear clearance between raised lever tip and mounting plane Z=0 (l1+l2-l3)",
+    null,
+    "Rear clearance between raised lever tip "
+   ],
+   "B16": [
+    "0.5",
+    "clear_tip",
+    "0.5"
+   ],
+   "A17": [
+    "'Indexing step angle (deg, 4x90 deg over 360 deg continuous rotation)",
+    null,
+    "Indexing step angle (deg, 4x90 deg over "
+   ],
+   "B17": [
+    "90",
+    "index_angle",
+    "90"
+   ],
+   "A18": [
+    "'Type A screw-on flange length (along Y, perpendicular to 0 deg lever)",
+    null,
+    "Type A screw-on flange length (along Y, "
+   ],
+   "B18": [
+    "45",
+    "flange_L",
+    "45"
+   ],
+   "A19": [
+    "'Type A screw-on flange width (along X)",
+    null,
+    "Type A screw-on flange width (along X)"
+   ],
+   "B19": [
+    "20",
+    "flange_W",
+    "20"
+   ],
+   "A20": [
+    "'Type A mounting hole center-to-center spacing (along Y, symmetric +/-16)",
+    null,
+    "Type A mounting hole center-to-center sp"
+   ],
+   "B20": [
+    "32",
+    "flange_pitch",
+    "32"
+   ],
+   "A21": [
+    "'Type A mounting through-hole diameter (2x, countersunk for DIN 7991-M5)",
+    null,
+    "Type A mounting through-hole diameter (2"
+   ],
+   "B21": [
+    "5.3",
+    "flange_bore_d",
+    "5.3"
+   ],
+   "A22": [
+    "'Type B hex base across flats (A/F 17)",
+    null,
+    "Type B hex base across flats (A/F 17)"
+   ],
+   "B22": [
+    "17",
+    "hex_AF_B",
+    "17"
+   ],
+   "A23": [
+    "'Type B central tapped hole nominal thread diameter (M8)",
+    null,
+    "Type B central tapped hole nominal threa"
+   ],
+   "B23": [
+    "8",
+    "tap_d_B",
+    "8"
+   ],
+   "A24": [
+    "'Type B central M8 tapped hole depth from rear mounting face Z=0",
+    null,
+    "Type B central M8 tapped hole depth from"
+   ],
+   "B24": [
+    "9",
+    "tap_depth_B",
+    "9"
+   ],
+   "A25": [
+    "'Type B anti-rotation pin bore diameter (2 H11)",
+    null,
+    "Type B anti-rotation pin bore diameter ("
+   ],
+   "B25": [
+    "2",
+    "pin_d_B",
+    "2"
+   ],
+   "A26": [
+    "'Type B anti-rotation pin bore depth from rear mounting face Z=0",
+    null,
+    "Type B anti-rotation pin bore depth from"
+   ],
+   "B26": [
+    "4",
+    "pin_depth_B",
+    "4"
+   ],
+   "A27": [
+    "'Type B anti-rotation pin bore radial offset from rotation axis (-X vertex)",
+    null,
+    "Type B anti-rotation pin bore radial off"
+   ],
+   "B27": [
+    "7",
+    "pin_offset_B",
+    "7"
+   ],
+   "A28": [
+    "'Type C external thread major diameter (M16x1)",
+    null,
+    "Type C external thread major diameter (M"
+   ],
+   "B28": [
+    "16",
+    "stud_d_C",
+    "16"
+   ],
+   "A29": [
+    "'Type C external thread pitch (M16x1 fine thread)",
+    null,
+    "Type C external thread pitch (M16x1 fine"
+   ],
+   "B29": [
+    "1",
+    "stud_pitch_C",
+    "1"
+   ],
+   "A30": [
+    "'Type C external threaded stud length below rear mounting face Z=0",
+    null,
+    "Type C external threaded stud length bel"
+   ],
+   "B30": [
+    "9",
+    "stud_len_C",
+    "9"
+   ],
+   "A31": [
+    "'Type C anti-rotation flats across opposite flats (square 14)",
+    null,
+    "Type C anti-rotation flats across opposi"
+   ],
+   "B31": [
+    "14",
+    "stud_flat_C",
+    "14"
+   ],
+   "A32": [
+    "'Type C thin hex nut across flats (A/F 19)",
+    null,
+    "Type C thin hex nut across flats (A/F 19"
+   ],
+   "B32": [
+    "19",
+    "nut_AF_C",
+    "19"
+   ],
+   "A33": [
+    "'Type C thin hex nut thickness",
+    null,
+    "Type C thin hex nut thickness"
+   ],
+   "B33": [
+    "3",
+    "nut_h_C",
+    "3"
+   ],
+   "A35": [
+    "'INTERFACE (design-around values; Z=0 is rear mounting plane, +Z is lever front)",
+    null,
+    "INTERFACE (design-around values; Z=0 is "
+   ],
+   "A36": [
+    "'hub outer diameter d",
+    null,
+    "hub outer diameter d"
+   ],
+   "B36": [
+    "=d_",
+    "iface_hub_d",
+    "17"
+   ],
+   "A37": [
+    "'lever radius r (40 or 55 mm)",
+    null,
+    "lever radius r (40 or 55 mm)"
+   ],
+   "B37": [
+    "=r_",
+    "iface_lever_r",
+    "55"
+   ],
+   "A38": [
+    "'lever arm width b",
+    null,
+    "lever arm width b"
+   ],
+   "B38": [
+    "=b_",
+    "iface_lever_b",
+    "10"
+   ],
+   "A39": [
+    "'base thickness l1 (Z=0 to parting face)",
+    null,
+    "base thickness l1 (Z=0 to parting face)"
+   ],
+   "B39": [
+    "=l_1",
+    "iface_base_l1",
+    "5.5"
+   ],
+   "A40": [
+    "'overall axial height l1 + l2 (Z=0 to lever front)",
+    null,
+    "overall axial height l1 + l2 (Z=0 to lev"
+   ],
+   "B40": [
+    "=z_front",
+    "iface_overall_h",
+    "22"
+   ],
+   "A41": [
+    "'raised tip rear clearance to mounting plane Z=0",
+    null,
+    "raised tip rear clearance to mounting pl"
+   ],
+   "B41": [
+    "=z_tip_rear",
+    "iface_tip_clear",
+    "0.5"
+   ],
+   "A42": [
+    "'indexing step angle (4x90 deg over 360 deg)",
+    null,
+    "indexing step angle (4x90 deg over 360 d"
+   ],
+   "B42": [
+    "=index_angle",
+    "iface_index_angle",
+    "90"
+   ],
+   "A44": [
+    "'DERIVED (implied by documented dimensions)",
+    null,
+    "DERIVED (implied by documented dimension"
+   ],
+   "A45": [
+    "'frontmost face Z of stop latch hub and lever arm",
+    null,
+    "frontmost face Z of stop latch hub and l"
+   ],
+   "B45": [
+    "=l_1 + l_2",
+    "z_front",
+    "22"
+   ],
+   "A46": [
+    "'rear face Z of raised lever tip (equals 0.5 mm clearance to Z=0)",
+    null,
+    "rear face Z of raised lever tip (equals "
+   ],
+   "B46": [
+    "=l_1 + l_2 - l_3",
+    "z_tip_rear",
+    "0.5"
+   ],
+   "A47": [
+    "'radial X start of flat raised grip tip",
+    null,
+    "radial X start of flat raised grip tip"
+   ],
+   "B47": [
+    "=r_ - l_4",
+    "x_tip_start",
+    "44"
+   ],
+   "A48": [
+    "'circumradius of Type B A/F 17 hex base",
+    null,
+    "circumradius of Type B A/F 17 hex base"
+   ],
+   "B48": [
+    "=hex_AF_B / (2 * cos(30))",
+    "R_hex_B",
+    "9.814954576223638"
+   ],
+   "A49": [
+    "'circumradius of Type C A/F 19 hex nut",
+    null,
+    "circumradius of Type C A/F 19 hex nut"
+   ],
+   "B49": [
+    "=nut_AF_C / (2 * cos(30))",
+    "R_hex_C",
+    "10.969655114602888"
+   ],
+   "A50": [
+    "'30 deg washer-face corner chamfer depth on Type B hex base",
+    null,
+    "30 deg washer-face corner chamfer depth "
+   ],
+   "B50": [
+    "=(R_hex_B - hex_AF_B / 2) * tan(30)",
+    "ch_hex_B",
+    "0.7591893785548474"
+   ],
+   "A51": [
+    "'30 deg washer-face corner chamfer depth on Type C hex nut",
+    null,
+    "30 deg washer-face corner chamfer depth "
+   ],
+   "B51": [
+    "=(R_hex_C - nut_AF_C / 2) * tan(30)",
+    "ch_hex_C",
+    "0.8485057760318877"
+   ],
+   "A52": [
+    "'available axial clamping travel of Type C hex nut along M16x1 stud",
+    null,
+    "available axial clamping travel of Type "
+   ],
+   "B52": [
+    "=stud_len_C - nut_h_C",
+    "l_nut_travel_C",
+    "6"
+   ],
+   "A54": [
+    "'ASSUMPTIONS (undimensioned features estimated proportionally from drawing & pho",
+    null,
+    "ASSUMPTIONS (undimensioned features esti"
+   ],
+   "A55": [
+    "'Type A 45x20 flange corner fillet radius (undimensioned)",
+    null,
+    "Type A 45x20 flange corner fillet radius"
+   ],
+   "B55": [
+    "4",
+    "r_flange_corner",
+    "4"
+   ],
+   "A56": [
+    "'Type A DIN 7991-M5 countersink outer diameter on front face Z=l1",
+    null,
+    "Type A DIN 7991-M5 countersink outer dia"
+   ],
+   "B56": [
+    "10",
+    "d_csk_A",
+    "10"
+   ],
+   "A57": [
+    "'Type A 90 deg countersink axial depth from front face Z=l1",
+    null,
+    "Type A 90 deg countersink axial depth fr"
+   ],
+   "B57": [
+    "=(d_csk_A - flange_bore_d) / 2",
+    "h_csk_A",
+    "2.35"
+   ],
+   "A58": [
+    "'Type B ISO M8x1.25 tap drill diameter for central tapped hole",
+    null,
+    "Type B ISO M8x1.25 tap drill diameter fo"
+   ],
+   "B58": [
+    "6.8",
+    "d_tap_drill_B",
+    "6.8"
+   ],
+   "A59": [
+    "'Type B internal stationary indexing spindle OD housing 9 mm M8 tapped hole",
+    null,
+    "Type B internal stationary indexing spin"
+   ],
+   "B59": [
+    "11.8",
+    "d_spindle_B",
+    "11.8"
+   ],
+   "A60": [
+    "'Type B internal stationary spindle top Z (2.5 mm solid cap above 9 mm hole)",
+    null,
+    "Type B internal stationary spindle top Z"
+   ],
+   "B60": [
+    "11.5",
+    "h_spindle_B",
+    "11.5"
+   ],
+   "A61": [
+    "'Stop latch hub internal bore diameter (clears Type B spindle with 0.2 mm radial",
+    null,
+    "Stop latch hub internal bore diameter (c"
+   ],
+   "B61": [
+    "12.2",
+    "d_hub_bore",
+    "12.2"
+   ],
+   "A62": [
+    "'Stop latch hub internal bore top Z (clears Type B spindle with 0.5 mm axial gap",
+    null,
+    "Stop latch hub internal bore top Z (clea"
+   ],
+   "B62": [
+    "12",
+    "z_hub_bore_top",
+    "12"
+   ],
+   "A63": [
+    "'Type C l1 cylindrical collar outer diameter (visually matches hub d=17)",
+    null,
+    "Type C l1 cylindrical collar outer diame"
+   ],
+   "B63": [
+    "=d_",
+    "d_collar_C",
+    "17"
+   ],
+   "A64": [
+    "'Type C M16x1 external stud bottom lead-in chamfer",
+    null,
+    "Type C M16x1 external stud bottom lead-i"
+   ],
+   "B64": [
+    "0.8",
+    "ch_stud_C",
+    "0.8"
+   ],
+   "A65": [
+    "'Type C nominal Z center of hex nut along M16x1 stud",
+    null,
+    "Type C nominal Z center of hex nut along"
+   ],
+   "B65": [
+    "=-stud_len_C / 2",
+    "z_nut_mid_C",
+    "-4.5"
+   ],
+   "A66": [
+    "'Stop latch thinned middle arm axial thickness (recessed forward from Z=0)",
+    null,
+    "Stop latch thinned middle arm axial thic"
+   ],
+   "B66": [
+    "7.5",
+    "t_arm",
+    "7.5"
+   ],
+   "A67": [
+    "'Stop latch ramp horizontal length transitioning from middle arm to raised tip",
+    null,
+    "Stop latch ramp horizontal length transi"
+   ],
+   "B67": [
+    "8",
+    "l_ramp",
+    "8"
+   ],
+   "A68": [
+    "'Pitch of the 4 lateral grip grooves on each side of the raised lever tip",
+    null,
+    "Pitch of the 4 lateral grip grooves on e"
+   ],
+   "B68": [
+    "2",
+    "p_rib",
+    "2"
+   ],
+   "A69": [
+    "'Width of each lateral grip groove on the raised lever tip",
+    null,
+    "Width of each lateral grip groove on the"
+   ],
+   "B69": [
+    "0.8",
+    "w_rib",
+    "0.8"
+   ],
+   "A70": [
+    "'Depth of each lateral grip groove on each lateral face of the raised tip",
+    null,
+    "Depth of each lateral grip groove on eac"
+   ],
+   "B70": [
+    "0.4",
+    "d_rib",
+    "0.4"
+   ],
+   "A72": [
+    "'CATALOG TABLE GN 702 (mm) - valid for Types A/B/C and Colors SW/RS/OS",
+    null,
+    "CATALOG TABLE GN 702 (mm) - valid for Ty"
+   ],
+   "A73": [
+    "'d",
+    null,
+    "d"
+   ],
+   "B73": [
+    "'r",
+    null,
+    "r"
+   ],
+   "C73": [
+    "'b",
+    null,
+    "b"
+   ],
+   "D73": [
+    "'l1",
+    null,
+    "l1"
+   ],
+   "E73": [
+    "'l2",
+    null,
+    "l2"
+   ],
+   "F73": [
+    "'l3",
+    null,
+    "l3"
+   ],
+   "G73": [
+    "'l4",
+    null,
+    "l4"
+   ],
+   "A74": [
+    "17",
+    null,
+    "17"
+   ],
+   "B74": [
+    "40",
+    null,
+    "40"
+   ],
+   "C74": [
+    "10",
+    null,
+    "10"
+   ],
+   "D74": [
+    "5.5",
+    null,
+    "5.5"
+   ],
+   "E74": [
+    "16.5",
+    null,
+    "16.5"
+   ],
+   "F74": [
+    "21.5",
+    null,
+    "21.5"
+   ],
+   "G74": [
+    "11",
+    null,
+    "11"
+   ],
+   "A75": [
+    "17",
+    null,
+    "17"
+   ],
+   "B75": [
+    "55",
+    null,
+    "55"
+   ],
+   "C75": [
+    "10",
+    null,
+    "10"
+   ],
+   "D75": [
+    "5.5",
+    null,
+    "5.5"
+   ],
+   "E75": [
+    "16.5",
+    null,
+    "16.5"
+   ],
+   "F75": [
+    "21.5",
+    null,
+    "21.5"
+   ],
+   "G75": [
+    "11",
+    null,
+    "11"
+   ],
+   "A78": [
+    "'MATERIALS & METADATA (data only, drive no geometry)",
+    null,
+    "MATERIALS & METADATA (data only, drive n"
+   ],
+   "A79": [
+    "'Stop latch (lever/handle)",
+    null,
+    "Stop latch (lever/handle)"
+   ],
+   "B79": [
+    "'Zinc die-cast, powder coated textured finish (SW/RS/OS)",
+    null,
+    "Zinc die-cast, powder coated textured fi"
+   ],
+   "A80": [
+    "'Screw-on flange (Type A)",
+    null,
+    "Screw-on flange (Type A)"
+   ],
+   "B80": [
+    "'Zinc die-cast, powder coated black, matte finish",
+    null,
+    "Zinc die-cast, powder coated black, matt"
+   ],
+   "A81": [
+    "'Hex base / Indexing mechanism (Type B)",
+    null,
+    "Hex base / Indexing mechanism (Type B)"
+   ],
+   "B81": [
+    "'Steel zinc plated blue passivated / Plastic",
+    null,
+    "Steel zinc plated blue passivated / Plas"
+   ],
+   "A82": [
+    "'Externally threaded base (Type C)",
+    null,
+    "Externally threaded base (Type C)"
+   ],
+   "B82": [
+    "'Steel zinc plated blue passivated / Plastic",
+    null,
+    "Steel zinc plated blue passivated / Plas"
+   ],
+   "A83": [
+    "'Hex nut (Type C, included)",
+    null,
+    "Hex nut (Type C, included)"
+   ],
+   "B83": [
+    "'M16x1, A/F 19, thickness 3 mm, Steel zinc plated",
+    null,
+    "M16x1, A/F 19, thickness 3 mm, Steel zin"
+   ],
+   "A84": [
+    "'Indexing mechanism (internal)",
+    null,
+    "Indexing mechanism (internal)"
+   ],
+   "B84": [
+    "'4x90 deg detent/spring mechanism (internal, non-rigid, omitted)",
+    null,
+    "4x90 deg detent/spring mechanism (intern"
+   ],
+   "A85": [
+    "'Symbol to alias mapping",
+    null,
+    "Symbol to alias mapping"
+   ],
+   "B85": [
+    "'d->d_; r->r_; b->b_; l1->l_1; l2->l_2; l3->l_3; l4->l_4",
+    null,
+    "d->d_; r->r_; b->b_; l1->l_1; l2->l_2; l"
+   ]
+  }
+ },
+ "bodies": [
+  {
+   "name": "Base",
+   "label": "ScrewOnFlange_A",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Touched"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "Countersink_Neg",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkFlangeA",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 20
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "FlangePadA",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkMountingBoresA",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "MountingBoresA",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkCskTop_Pos",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkCskBot_Pos",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::SubtractiveLoft",
+     "label": "Countersink_Pos",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkCskTop_Neg",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkCskBot_Neg",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::SubtractiveLoft",
+     "label": "Countersink_Neg",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  },
+  {
+   "name": "StopLatch",
+   "label": "StopLatch",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Touched"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "GripGrooves",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkLatchHub",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 10
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "LatchHub",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkLeverArm",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 10
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "LeverArm",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkGripGrooves",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 64
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "GripGrooves",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  }
+ ],
+ "expressions": 122,
+ "selectors": [
+  {
+   "object": "Sheet",
+   "cell": "B2",
+   "alias": "Size",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "55"
+  },
+  {
+   "object": "Sheet",
+   "cell": "B17",
+   "alias": "index_angle",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "90"
+  },
+  {
+   "object": "Sheet",
+   "cell": "B42",
+   "alias": "iface_index_angle",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "=index_angle"
+  },
+  {
+   "object": "LatchHub",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  }
+ ],
+ "part_names": [
+  "Base",
+  "StopLatch"
+ ],
+ "nv": 553,
+ "ni": 3318
+}

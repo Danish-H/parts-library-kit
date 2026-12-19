@@ -1,0 +1,26 @@
+{
+ "slug": "gn-133.1",
+ "title": "Two-Way Linear Actuator Connectors GN 133.1",
+ "family": "GN 133.1",
+ "revision": "r1_claude_opus",
+ "source": "gn-133.1__r1_claude_opus__model_B.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "1",
+   "value": "1",
+   "ok": true,
+   "pieces": 7,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "2",
+   "value": "2",
+   "ok": true,
+   "pieces": 7,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

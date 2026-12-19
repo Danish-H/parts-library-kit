@@ -28,3 +28,17 @@ What gets submitted: your part script, the STEP/STL files, model-only pictures, 
 motion file for the website's 3D viewer. Vendor drawings, PDFs and the drawing/model pair image are never uploaded.
 
 MIT licence.
+
+## Core-library parts as real geometry
+
+`partkit core` lists the core library (GN/EN hinges, plungers, clamps, actuators…) with every catalogue size.
+Each size was exported from the part's parametric FreeCAD model: one STEP solid per piece, its joints and its
+motion as solved by FreeCAD's assembly solver (files in `core/`). Use them in an assembly instead of re-modelling:
+
+```python
+from partkit.core import part
+h = part("gn-237", "40", at=Pos(0, 0, 50) * Rot(0, 0, 90), prefix="hinge_l_")
+pieces += h.pieces                       # in build()
+out.update(h.pose("HingeRevolute", 45))  # in pose()
+h.joints, h.holes()                      # axes and mounting holes in your coordinates, to line it up
+```

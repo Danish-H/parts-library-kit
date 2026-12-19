@@ -1,0 +1,42 @@
+{
+ "slug": "gn-617",
+ "title": "Indexing Plungers GN 617",
+ "family": "GN 617",
+ "revision": "r1_gemini_rig",
+ "source": "gn-617__r1_gemini_rig__model.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "5",
+   "value": "5",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "6",
+   "value": "6",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "8",
+   "value": "8",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "10",
+   "value": "10",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

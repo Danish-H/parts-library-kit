@@ -1,0 +1,42 @@
+{
+ "slug": "gn-2295",
+ "title": "Triple Leaf Hinges GN 2295",
+ "family": "GN 2295",
+ "revision": "r1_claude_opus",
+ "source": "gn-2295__r1_claude_opus__model.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "125",
+   "value": "125",
+   "ok": true,
+   "pieces": 9,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "165",
+   "value": "165",
+   "ok": true,
+   "pieces": 9,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "335",
+   "value": "335",
+   "ok": true,
+   "pieces": 9,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "485",
+   "value": "485",
+   "ok": true,
+   "pieces": 9,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "gn-810",
+ "title": "Vertical Acting Toggle Clamps GN 810",
+ "family": "GN 810",
+ "revision": "r1_gemini_rig",
+ "source": "gn-810__r1_gemini_rig__model.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "75",
+   "value": "75",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "130",
+   "value": "130",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "230",
+   "value": "230",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "330",
+   "value": "330",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "430",
+   "value": "430",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "530",
+   "value": "530",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

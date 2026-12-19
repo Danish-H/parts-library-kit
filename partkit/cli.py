@@ -12,6 +12,7 @@ Instructions for the AI: https://www.danishhumair.com/parts/chat.md
   partkit pair part.py --drawing drawing.png # vendor drawing next to the model views (local only, never uploaded)
   partkit submit part.py --model "AI name" [--contributor "Name"] [--note "what changed"] [--fixes 3,5] [--token pct_...]
   partkit status part.py                     # the part's versions and comments
+  partkit core [gn-237 --size 40 --holes]    # core-library parts as real STEP geometry + joints, every catalogue size
 
 (`python partkit.py ...` works the same if you only have this file.)
 
@@ -705,6 +706,21 @@ def cmd_pair(a):
     print(f"Drawing (left) next to model views (right): {p}\nLook at it yourself, then show it to the person. It is never uploaded.")
 
 
+def cmd_core(a):
+    """Core-library parts as real geometry at every catalogue size (STEP per piece, joints, solved motion)."""
+    from partkit import core as C
+    if not a.slug:
+        for p in C.catalog():
+            print(f"{p['slug']:10s} {p['title'][:48]:48s} sizes: {', '.join(p['sizes'])}   motions: {', '.join(m['name'] for m in p['motions']) or '-'}")
+        print("\nIn assembly.py:  from partkit.core import part;  h = part('gn-237', '40', at=Pos(...)*Rot(...), prefix='hinge_l_')"
+              "\n  build(): pieces += h.pieces    pose(): out.update(h.pose('<motion>', v))    h.joints / h.holes() to line it up")
+        return
+    h = C.part(a.slug, a.size)
+    print(h.describe())
+    if a.holes:
+        for x in h.holes(): print(f"  hole {x['piece']}: d={x['diameter']} at {x['center']} axis {x['axis']} depth {x['depth']}")
+
+
 def cmd_example(a):
     sys.stdout.write((Path(__file__).parent / "example_part.py").read_text() if (Path(__file__).parent / "example_part.py").exists()
                      else urllib.request.urlopen("https://raw.githubusercontent.com/Danish-H/parts-library-kit/main/partkit/example_part.py").read().decode())
@@ -730,8 +746,9 @@ def main():
     sp.add_parser("next")
     pr = sp.add_parser("pair"); pr.add_argument("script"); pr.add_argument("--drawing", required=True); pr.add_argument("--page", type=int, default=0)
     sp.add_parser("example")
+    co = sp.add_parser("core", help="core-library parts as real geometry: list them, or show one size"); co.add_argument("slug", nargs="?"); co.add_argument("--size"); co.add_argument("--holes", action="store_true")
     a = ap.parse_args()
-    {"check": cmd_check, "submit": cmd_submit, "pair": cmd_pair, "example": cmd_example, "status": cmd_status, "get": cmd_get, "next": cmd_next}[a.cmd](a)
+    {"check": cmd_check, "submit": cmd_submit, "pair": cmd_pair, "example": cmd_example, "status": cmd_status, "get": cmd_get, "next": cmd_next, "core": cmd_core}[a.cmd](a)
 
 
 if __name__ == "__main__":

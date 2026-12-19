@@ -1,0 +1,2735 @@
+{
+ "kind": "model",
+ "src": "gn-133.1__r1_claude_opus__model_B.FCStd",
+ "parts": [
+  {
+   "name": "Body",
+   "label": "Body_connector_clamp",
+   "v0": 0,
+   "nv": 1096,
+   "i0": 0,
+   "ni": 6636,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "ScrewZ1",
+   "label": "Screw_z1_DIN912",
+   "v0": 1096,
+   "nv": 156,
+   "i0": 6636,
+   "ni": 924,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "NutZ1",
+   "label": "Nut_z1_DIN985",
+   "v0": 1252,
+   "nv": 84,
+   "i0": 7560,
+   "ni": 504,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "ScrewZ2",
+   "label": "Screw_z2_DIN912",
+   "v0": 1336,
+   "nv": 156,
+   "i0": 8064,
+   "ni": 924,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "NutZ2",
+   "label": "Nut_z2_DIN985",
+   "v0": 1492,
+   "nv": 84,
+   "i0": 8988,
+   "ni": 504,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "ScrewD3_1",
+   "label": "Screw_d3_drive_key_1",
+   "v0": 1576,
+   "nv": 160,
+   "i0": 9492,
+   "ni": 948,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "ScrewD3_2",
+   "label": "Screw_d3_drive_key_2",
+   "v0": 1736,
+   "nv": 160,
+   "i0": 10440,
+   "ni": 948,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "Fixed_ScrewZ1",
+   "label": "Fixed_Body_ScrewZ1",
+   "type": "Fixed",
+   "suppressed": false,
+   "part1": "Body",
+   "part2": "ScrewZ1",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fixed_NutZ1",
+   "label": "Fixed_Body_NutZ1",
+   "type": "Fixed",
+   "suppressed": false,
+   "part1": "Body",
+   "part2": "NutZ1",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fixed_ScrewZ2",
+   "label": "Fixed_Body_ScrewZ2",
+   "type": "Fixed",
+   "suppressed": false,
+   "part1": "Body",
+   "part2": "ScrewZ2",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fixed_NutZ2",
+   "label": "Fixed_Body_NutZ2",
+   "type": "Fixed",
+   "suppressed": false,
+   "part1": "Body",
+   "part2": "NutZ2",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fixed_ScrewD3_1",
+   "label": "Fixed_Body_ScrewD3_1",
+   "type": "Fixed",
+   "suppressed": false,
+   "part1": "Body",
+   "part2": "ScrewD3_1",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fixed_ScrewD3_2",
+   "label": "Fixed_Body_ScrewD3_2",
+   "type": "Fixed",
+   "suppressed": false,
+   "part1": "Body",
+   "part2": "ScrewD3_2",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "warnings": [],
+ "motions": [
+  {
+   "joint": "Fixed_ScrewZ1",
+   "label": "Fixed_Body_ScrewZ1",
+   "type": "Fixed",
+   "unit": null,
+   "range_note": "Fixed joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  },
+  {
+   "joint": "Fixed_NutZ1",
+   "label": "Fixed_Body_NutZ1",
+   "type": "Fixed",
+   "unit": null,
+   "range_note": "Fixed joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  },
+  {
+   "joint": "Fixed_ScrewZ2",
+   "label": "Fixed_Body_ScrewZ2",
+   "type": "Fixed",
+   "unit": null,
+   "range_note": "Fixed joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  },
+  {
+   "joint": "Fixed_NutZ2",
+   "label": "Fixed_Body_NutZ2",
+   "type": "Fixed",
+   "unit": null,
+   "range_note": "Fixed joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  },
+  {
+   "joint": "Fixed_ScrewD3_1",
+   "label": "Fixed_Body_ScrewD3_1",
+   "type": "Fixed",
+   "unit": null,
+   "range_note": "Fixed joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  },
+  {
+   "joint": "Fixed_ScrewD3_2",
+   "label": "Fixed_Body_ScrewD3_2",
+   "type": "Fixed",
+   "unit": null,
+   "range_note": "Fixed joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  }
+ ],
+ "set": {
+  "Size": 2
+ },
+ "recompute_errors": [],
+ "assembly": "Assembly",
+ "grounded": [
+  "Body"
+ ],
+ "spreadsheets": {
+  "Table": {
+   "A1": [
+    "'GN 133.1 Two-Way Linear Actuator Connector - option B (without sleeve bearing i",
+    null,
+    "GN 133.1 Two-Way Linear Actuator Connect"
+   ],
+   "A3": [
+    "'SELECTOR Size (1 = row d1-d2 30-18, 2 = row d1-d2 50-30)",
+    null,
+    "SELECTOR Size (1 = row d1-d2 30-18, 2 = "
+   ],
+   "D3": [
+    "2",
+    "Size",
+    "2"
+   ],
+   "A4": [
+    "'Option d1 bearing (document-level option, data only)",
+    null,
+    "Option d1 bearing (document-level option"
+   ],
+   "D4": [
+    "'B",
+    "Bearing",
+    "B"
+   ],
+   "A5": [
+    "'Identification no. (data)",
+    null,
+    "Identification no. (data)"
+   ],
+   "D5": [
+    "'2 - with 2 stainless socket cap screws DIN 912",
+    "IdentNo",
+    "2 - with 2 stainless socket cap screws D"
+   ],
+   "A6": [
+    "'Finish (data)",
+    null,
+    "Finish (data)"
+   ],
+   "D6": [
+    "'SW - black RAL 9005 textured",
+    "Finish",
+    "SW - black RAL 9005 textured"
+   ],
+   "A8": [
+    "'CATALOG TABLE (mm)",
+    null,
+    "CATALOG TABLE (mm)"
+   ],
+   "B8": [
+    "'row 1",
+    null,
+    "row 1"
+   ],
+   "C8": [
+    "'row 2",
+    null,
+    "row 2"
+   ],
+   "D8": [
+    "'current",
+    null,
+    "current"
+   ],
+   "E8": [
+    "'catalog symbol",
+    null,
+    "catalog symbol"
+   ],
+   "A9": [
+    "'d_1",
+    null,
+    "d_1"
+   ],
+   "B9": [
+    "30",
+    null,
+    "30"
+   ],
+   "C9": [
+    "50",
+    null,
+    "50"
+   ],
+   "D9": [
+    "=Size == 1 ? B9 : C9",
+    "d_1",
+    "50"
+   ],
+   "E9": [
+    "'d1",
+    null,
+    "d1"
+   ],
+   "A10": [
+    "'d_2",
+    null,
+    "d_2"
+   ],
+   "B10": [
+    "18",
+    null,
+    "18"
+   ],
+   "C10": [
+    "30",
+    null,
+    "30"
+   ],
+   "D10": [
+    "=Size == 1 ? B10 : C10",
+    "d_2",
+    "30"
+   ],
+   "E10": [
+    "'d2",
+    null,
+    "d2"
+   ],
+   "A11": [
+    "'k_1",
+    null,
+    "k_1"
+   ],
+   "B11": [
+    "40",
+    null,
+    "40"
+   ],
+   "C11": [
+    "65",
+    null,
+    "65"
+   ],
+   "D11": [
+    "=Size == 1 ? B11 : C11",
+    "k_1",
+    "65"
+   ],
+   "E11": [
+    "'k1",
+    null,
+    "k1"
+   ],
+   "A12": [
+    "'k_2",
+    null,
+    "k_2"
+   ],
+   "B12": [
+    "36",
+    null,
+    "36"
+   ],
+   "C12": [
+    "59",
+    null,
+    "59"
+   ],
+   "D12": [
+    "=Size == 1 ? B12 : C12",
+    "k_2",
+    "59"
+   ],
+   "E12": [
+    "'k2",
+    null,
+    "k2"
+   ],
+   "A13": [
+    "'l_1",
+    null,
+    "l_1"
+   ],
+   "B13": [
+    "81.5",
+    null,
+    "81.5"
+   ],
+   "C13": [
+    "122",
+    null,
+    "122"
+   ],
+   "D13": [
+    "=Size == 1 ? B13 : C13",
+    "l_1",
+    "122"
+   ],
+   "E13": [
+    "'l1",
+    null,
+    "l1"
+   ],
+   "A14": [
+    "'l_2",
+    null,
+    "l_2"
+   ],
+   "B14": [
+    "40",
+    null,
+    "40"
+   ],
+   "C14": [
+    "65",
+    null,
+    "65"
+   ],
+   "D14": [
+    "=Size == 1 ? B14 : C14",
+    "l_2",
+    "65"
+   ],
+   "E14": [
+    "'l2",
+    null,
+    "l2"
+   ],
+   "A15": [
+    "'l_3",
+    null,
+    "l_3"
+   ],
+   "B15": [
+    "26",
+    null,
+    "26"
+   ],
+   "C15": [
+    "40",
+    null,
+    "40"
+   ],
+   "D15": [
+    "=Size == 1 ? B15 : C15",
+    "l_3",
+    "40"
+   ],
+   "E15": [
+    "'l3",
+    null,
+    "l3"
+   ],
+   "A16": [
+    "'m_",
+    null,
+    "m_"
+   ],
+   "B16": [
+    "27",
+    null,
+    "27"
+   ],
+   "C16": [
+    "45",
+    null,
+    "45"
+   ],
+   "D16": [
+    "=Size == 1 ? B16 : C16",
+    "m_",
+    "45"
+   ],
+   "E16": [
+    "'m",
+    null,
+    "m"
+   ],
+   "A17": [
+    "'d_3",
+    null,
+    "d_3"
+   ],
+   "B17": [
+    "'M4",
+    null,
+    "M4"
+   ],
+   "C17": [
+    "'M6",
+    null,
+    "M6"
+   ],
+   "D17": [
+    "=Size == 1 ? B17 : C17",
+    "d_3",
+    "M6"
+   ],
+   "E17": [
+    "'d3",
+    null,
+    "d3"
+   ],
+   "A18": [
+    "'z_1",
+    null,
+    "z_1"
+   ],
+   "B18": [
+    "'M8-25",
+    null,
+    "M8-25"
+   ],
+   "C18": [
+    "'M10-50",
+    null,
+    "M10-50"
+   ],
+   "D18": [
+    "=Size == 1 ? B18 : C18",
+    "z_1",
+    "M10-50"
+   ],
+   "E18": [
+    "'z1",
+    null,
+    "z1"
+   ],
+   "A19": [
+    "'z_2",
+    null,
+    "z_2"
+   ],
+   "B19": [
+    "'M6-20",
+    null,
+    "M6-20"
+   ],
+   "C19": [
+    "'M8-25",
+    null,
+    "M8-25"
+   ],
+   "D19": [
+    "=Size == 1 ? B19 : C19",
+    "z_2",
+    "M8-25"
+   ],
+   "E19": [
+    "'z2",
+    null,
+    "z2"
+   ],
+   "A20": [
+    "'designation",
+    null,
+    "designation"
+   ],
+   "B20": [
+    "'GN 133.1-B30-B18-2-SW",
+    null,
+    "GN 133.1-B30-B18-2-SW"
+   ],
+   "C20": [
+    "'GN 133.1-B50-B30-2-SW",
+    null,
+    "GN 133.1-B50-B30-2-SW"
+   ],
+   "D20": [
+    "=Size == 1 ? B20 : C20",
+    "Designation",
+    "GN 133.1-B50-B30-2-SW"
+   ],
+   "A22": [
+    "'TABLE COLUMNS KEPT AS DATA (drive nothing)",
+    null,
+    "TABLE COLUMNS KEPT AS DATA (drive nothin"
+   ],
+   "A23": [
+    "'code_B",
+    null,
+    "code_B"
+   ],
+   "B23": [
+    "'B30 - B18",
+    null,
+    "B30 - B18"
+   ],
+   "C23": [
+    "'B50 - B30",
+    null,
+    "B50 - B30"
+   ],
+   "A24": [
+    "'code_G",
+    null,
+    "code_G"
+   ],
+   "B24": [
+    "'G30 - B18",
+    null,
+    "G30 - B18"
+   ],
+   "C24": [
+    "'G50 - B30",
+    null,
+    "G50 - B30"
+   ],
+   "A25": [
+    "'code_GN1332",
+    null,
+    "code_GN1332"
+   ],
+   "B25": [
+    "'G30 - G18",
+    null,
+    "G30 - G18"
+   ],
+   "C25": [
+    "'G50 - G30",
+    null,
+    "G50 - G30"
+   ],
+   "A26": [
+    "'d_4",
+    null,
+    "d_4"
+   ],
+   "B26": [
+    "'M3",
+    null,
+    "M3"
+   ],
+   "C26": [
+    "'M4",
+    null,
+    "M4"
+   ],
+   "A27": [
+    "'l4_z1a",
+    null,
+    "l4_z1a"
+   ],
+   "B27": [
+    "63",
+    null,
+    "63"
+   ],
+   "C27": [
+    "78",
+    null,
+    "78"
+   ],
+   "A28": [
+    "'l4_z1b",
+    null,
+    "l4_z1b"
+   ],
+   "B28": [
+    "78",
+    null,
+    "78"
+   ],
+   "C28": [
+    "92",
+    null,
+    "92"
+   ],
+   "A29": [
+    "'l4_z2a",
+    null,
+    "l4_z2a"
+   ],
+   "B29": [
+    "45",
+    null,
+    "45"
+   ],
+   "C29": [
+    "63",
+    null,
+    "63"
+   ],
+   "A30": [
+    "'l4_z2b",
+    null,
+    "l4_z2b"
+   ],
+   "B30": [
+    "63",
+    null,
+    "63"
+   ],
+   "C30": [
+    "78",
+    null,
+    "78"
+   ],
+   "A32": [
+    "'ASSUMPTIONS (not given by the documents; see report.md)",
+    null,
+    "ASSUMPTIONS (not given by the documents;"
+   ],
+   "A33": [
+    "'a_lug1",
+    null,
+    "a_lug1"
+   ],
+   "B33": [
+    "32",
+    null,
+    "32"
+   ],
+   "C33": [
+    "47.9",
+    null,
+    "47.9"
+   ],
+   "D33": [
+    "=Size == 1 ? B33 : C33",
+    "a_lug1",
+    "47.9"
+   ],
+   "A34": [
+    "'w_lug1",
+    null,
+    "w_lug1"
+   ],
+   "B34": [
+    "12",
+    null,
+    "12"
+   ],
+   "C34": [
+    "19.5",
+    null,
+    "19.5"
+   ],
+   "D34": [
+    "=Size == 1 ? B34 : C34",
+    "w_lug1",
+    "19.5"
+   ],
+   "A35": [
+    "'w_lug1e",
+    null,
+    "w_lug1e"
+   ],
+   "B35": [
+    "7.8",
+    null,
+    "7.8"
+   ],
+   "C35": [
+    "12.7",
+    null,
+    "12.7"
+   ],
+   "D35": [
+    "=Size == 1 ? B35 : C35",
+    "w_lug1e",
+    "12.7"
+   ],
+   "A36": [
+    "'w_lug2",
+    null,
+    "w_lug2"
+   ],
+   "B36": [
+    "9.4",
+    null,
+    "9.4"
+   ],
+   "C36": [
+    "15.3",
+    null,
+    "15.3"
+   ],
+   "D36": [
+    "=Size == 1 ? B36 : C36",
+    "w_lug2",
+    "15.3"
+   ],
+   "A37": [
+    "'w_lug2e",
+    null,
+    "w_lug2e"
+   ],
+   "B37": [
+    "6.5",
+    null,
+    "6.5"
+   ],
+   "C37": [
+    "10.6",
+    null,
+    "10.6"
+   ],
+   "D37": [
+    "=Size == 1 ? B37 : C37",
+    "w_lug2e",
+    "10.6"
+   ],
+   "A38": [
+    "'s_slit",
+    null,
+    "s_slit"
+   ],
+   "B38": [
+    "2.4",
+    null,
+    "2.4"
+   ],
+   "C38": [
+    "3.9",
+    null,
+    "3.9"
+   ],
+   "D38": [
+    "=Size == 1 ? B38 : C38",
+    "s_slit",
+    "3.9"
+   ],
+   "A39": [
+    "'z1_x",
+    null,
+    "z1_x"
+   ],
+   "B39": [
+    "-21.4",
+    null,
+    "-21.4"
+   ],
+   "C39": [
+    "-34.3",
+    null,
+    "-34.3"
+   ],
+   "D39": [
+    "=Size == 1 ? B39 : C39",
+    "z1_x",
+    "-34.3"
+   ],
+   "A40": [
+    "'z2_x",
+    null,
+    "z2_x"
+   ],
+   "B40": [
+    "41.3",
+    null,
+    "41.3"
+   ],
+   "C40": [
+    "63.5",
+    null,
+    "63.5"
+   ],
+   "D40": [
+    "=Size == 1 ? B40 : C40",
+    "z2_x",
+    "63.5"
+   ],
+   "A41": [
+    "'p_3",
+    null,
+    "p_3"
+   ],
+   "B41": [
+    "25.3",
+    null,
+    "25.3"
+   ],
+   "C41": [
+    "41.1",
+    null,
+    "41.1"
+   ],
+   "D41": [
+    "=Size == 1 ? B41 : C41",
+    "p_3",
+    "41.1"
+   ],
+   "A42": [
+    "'d3_hole",
+    null,
+    "d3_hole"
+   ],
+   "B42": [
+    "4.5",
+    null,
+    "4.5"
+   ],
+   "C42": [
+    "6.5",
+    null,
+    "6.5"
+   ],
+   "D42": [
+    "=Size == 1 ? B42 : C42",
+    "d3_hole",
+    "6.5"
+   ],
+   "A43": [
+    "'d3_sf",
+    null,
+    "d3_sf"
+   ],
+   "B43": [
+    "10",
+    null,
+    "10"
+   ],
+   "C43": [
+    "15",
+    null,
+    "15"
+   ],
+   "D43": [
+    "=Size == 1 ? B43 : C43",
+    "d3_sf",
+    "15"
+   ],
+   "A44": [
+    "'d3_L",
+    null,
+    "d3_L"
+   ],
+   "B44": [
+    "10",
+    null,
+    "10"
+   ],
+   "C44": [
+    "12",
+    null,
+    "12"
+   ],
+   "D44": [
+    "=Size == 1 ? B44 : C44",
+    "d3_L",
+    "12"
+   ],
+   "A45": [
+    "'t_sleeve",
+    null,
+    "t_sleeve"
+   ],
+   "B45": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "C45": [
+    "2",
+    null,
+    "2"
+   ],
+   "D45": [
+    "=Size == 1 ? B45 : C45",
+    "t_sleeve",
+    "2"
+   ],
+   "A46": [
+    "'z1_d",
+    null,
+    "z1_d"
+   ],
+   "B46": [
+    "8",
+    null,
+    "8"
+   ],
+   "C46": [
+    "10",
+    null,
+    "10"
+   ],
+   "D46": [
+    "=Size == 1 ? B46 : C46",
+    "z1_d",
+    "10"
+   ],
+   "A47": [
+    "'z1_L",
+    null,
+    "z1_L"
+   ],
+   "B47": [
+    "25",
+    null,
+    "25"
+   ],
+   "C47": [
+    "50",
+    null,
+    "50"
+   ],
+   "D47": [
+    "=Size == 1 ? B47 : C47",
+    "z1_L",
+    "50"
+   ],
+   "A48": [
+    "'z1_dk",
+    null,
+    "z1_dk"
+   ],
+   "B48": [
+    "13",
+    null,
+    "13"
+   ],
+   "C48": [
+    "16",
+    null,
+    "16"
+   ],
+   "D48": [
+    "=Size == 1 ? B48 : C48",
+    "z1_dk",
+    "16"
+   ],
+   "A49": [
+    "'z1_k",
+    null,
+    "z1_k"
+   ],
+   "B49": [
+    "8",
+    null,
+    "8"
+   ],
+   "C49": [
+    "10",
+    null,
+    "10"
+   ],
+   "D49": [
+    "=Size == 1 ? B49 : C49",
+    "z1_k",
+    "10"
+   ],
+   "A50": [
+    "'z1_s",
+    null,
+    "z1_s"
+   ],
+   "B50": [
+    "6",
+    null,
+    "6"
+   ],
+   "C50": [
+    "8",
+    null,
+    "8"
+   ],
+   "D50": [
+    "=Size == 1 ? B50 : C50",
+    "z1_s",
+    "8"
+   ],
+   "A51": [
+    "'z1_P",
+    null,
+    "z1_P"
+   ],
+   "B51": [
+    "1.25",
+    null,
+    "1.25"
+   ],
+   "C51": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "D51": [
+    "=Size == 1 ? B51 : C51",
+    "z1_P",
+    "1.5"
+   ],
+   "A52": [
+    "'z2_d",
+    null,
+    "z2_d"
+   ],
+   "B52": [
+    "6",
+    null,
+    "6"
+   ],
+   "C52": [
+    "8",
+    null,
+    "8"
+   ],
+   "D52": [
+    "=Size == 1 ? B52 : C52",
+    "z2_d",
+    "8"
+   ],
+   "A53": [
+    "'z2_L",
+    null,
+    "z2_L"
+   ],
+   "B53": [
+    "20",
+    null,
+    "20"
+   ],
+   "C53": [
+    "25",
+    null,
+    "25"
+   ],
+   "D53": [
+    "=Size == 1 ? B53 : C53",
+    "z2_L",
+    "25"
+   ],
+   "A54": [
+    "'z2_dk",
+    null,
+    "z2_dk"
+   ],
+   "B54": [
+    "10",
+    null,
+    "10"
+   ],
+   "C54": [
+    "13",
+    null,
+    "13"
+   ],
+   "D54": [
+    "=Size == 1 ? B54 : C54",
+    "z2_dk",
+    "13"
+   ],
+   "A55": [
+    "'z2_k",
+    null,
+    "z2_k"
+   ],
+   "B55": [
+    "6",
+    null,
+    "6"
+   ],
+   "C55": [
+    "8",
+    null,
+    "8"
+   ],
+   "D55": [
+    "=Size == 1 ? B55 : C55",
+    "z2_k",
+    "8"
+   ],
+   "A56": [
+    "'z2_s",
+    null,
+    "z2_s"
+   ],
+   "B56": [
+    "5",
+    null,
+    "5"
+   ],
+   "C56": [
+    "6",
+    null,
+    "6"
+   ],
+   "D56": [
+    "=Size == 1 ? B56 : C56",
+    "z2_s",
+    "6"
+   ],
+   "A57": [
+    "'z2_P",
+    null,
+    "z2_P"
+   ],
+   "B57": [
+    "1",
+    null,
+    "1"
+   ],
+   "C57": [
+    "1.25",
+    null,
+    "1.25"
+   ],
+   "D57": [
+    "=Size == 1 ? B57 : C57",
+    "z2_P",
+    "1.25"
+   ],
+   "A58": [
+    "'n1_s",
+    null,
+    "n1_s"
+   ],
+   "B58": [
+    "13",
+    null,
+    "13"
+   ],
+   "C58": [
+    "17",
+    null,
+    "17"
+   ],
+   "D58": [
+    "=Size == 1 ? B58 : C58",
+    "n1_s",
+    "17"
+   ],
+   "A59": [
+    "'n1_m",
+    null,
+    "n1_m"
+   ],
+   "B59": [
+    "8",
+    null,
+    "8"
+   ],
+   "C59": [
+    "10",
+    null,
+    "10"
+   ],
+   "D59": [
+    "=Size == 1 ? B59 : C59",
+    "n1_m",
+    "10"
+   ],
+   "A60": [
+    "'n2_s",
+    null,
+    "n2_s"
+   ],
+   "B60": [
+    "10",
+    null,
+    "10"
+   ],
+   "C60": [
+    "13",
+    null,
+    "13"
+   ],
+   "D60": [
+    "=Size == 1 ? B60 : C60",
+    "n2_s",
+    "13"
+   ],
+   "A61": [
+    "'n2_m",
+    null,
+    "n2_m"
+   ],
+   "B61": [
+    "6",
+    null,
+    "6"
+   ],
+   "C61": [
+    "8",
+    null,
+    "8"
+   ],
+   "D61": [
+    "=Size == 1 ? B61 : C61",
+    "n2_m",
+    "8"
+   ],
+   "A62": [
+    "'d3_d",
+    null,
+    "d3_d"
+   ],
+   "B62": [
+    "4",
+    null,
+    "4"
+   ],
+   "C62": [
+    "6",
+    null,
+    "6"
+   ],
+   "D62": [
+    "=Size == 1 ? B62 : C62",
+    "d3_d",
+    "6"
+   ],
+   "A63": [
+    "'d3_dk",
+    null,
+    "d3_dk"
+   ],
+   "B63": [
+    "7",
+    null,
+    "7"
+   ],
+   "C63": [
+    "10",
+    null,
+    "10"
+   ],
+   "D63": [
+    "=Size == 1 ? B63 : C63",
+    "d3_dk",
+    "10"
+   ],
+   "A64": [
+    "'d3_k",
+    null,
+    "d3_k"
+   ],
+   "B64": [
+    "4",
+    null,
+    "4"
+   ],
+   "C64": [
+    "6",
+    null,
+    "6"
+   ],
+   "D64": [
+    "=Size == 1 ? B64 : C64",
+    "d3_k",
+    "6"
+   ],
+   "A65": [
+    "'d3_s",
+    null,
+    "d3_s"
+   ],
+   "B65": [
+    "3",
+    null,
+    "3"
+   ],
+   "C65": [
+    "5",
+    null,
+    "5"
+   ],
+   "D65": [
+    "=Size == 1 ? B65 : C65",
+    "d3_s",
+    "5"
+   ],
+   "A66": [
+    "'d3_P",
+    null,
+    "d3_P"
+   ],
+   "B66": [
+    "0.7",
+    null,
+    "0.7"
+   ],
+   "C66": [
+    "1",
+    null,
+    "1"
+   ],
+   "D66": [
+    "=Size == 1 ? B66 : C66",
+    "d3_P",
+    "1"
+   ],
+   "A67": [
+    "'t_sl (sleeve wall used in this document)",
+    null,
+    "t_sl (sleeve wall used in this document)"
+   ],
+   "D67": [
+    "0",
+    "t_sl",
+    "0"
+   ],
+   "A69": [
+    "'DERIVED / INTERFACE CELLS",
+    null,
+    "DERIVED / INTERFACE CELLS"
+   ],
+   "A70": [
+    "'b_lug2",
+    null,
+    "b_lug2"
+   ],
+   "D70": [
+    "=l_1 - m_ - a_lug1",
+    "b_lug2",
+    "29.1"
+   ],
+   "A71": [
+    "'bore1",
+    null,
+    "bore1"
+   ],
+   "D71": [
+    "=d_1 + 2 * t_sl",
+    "bore1",
+    "50"
+   ],
+   "A72": [
+    "'z1_hole",
+    null,
+    "z1_hole"
+   ],
+   "D72": [
+    "=z1_d + 1",
+    "z1_hole",
+    "11"
+   ],
+   "A73": [
+    "'z2_hole",
+    null,
+    "z2_hole"
+   ],
+   "D73": [
+    "=z2_d + 1",
+    "z2_hole",
+    "9"
+   ],
+   "A74": [
+    "'z1_cb",
+    null,
+    "z1_cb"
+   ],
+   "D74": [
+    "=z1_dk + 1",
+    "z1_cb",
+    "17"
+   ],
+   "A75": [
+    "'z2_cb",
+    null,
+    "z2_cb"
+   ],
+   "D75": [
+    "=z2_dk + 1",
+    "z2_cb",
+    "14"
+   ],
+   "A76": [
+    "'n1_pk",
+    null,
+    "n1_pk"
+   ],
+   "D76": [
+    "=n1_s + 0.4",
+    "n1_pk",
+    "17.4"
+   ],
+   "A77": [
+    "'n2_pk",
+    null,
+    "n2_pk"
+   ],
+   "D77": [
+    "=n2_s + 0.4",
+    "n2_pk",
+    "13.4"
+   ],
+   "A78": [
+    "'z1_end",
+    null,
+    "z1_end"
+   ],
+   "D78": [
+    "=k_2 / 2 - z1_k - z1_L",
+    "z1_end",
+    "-30.5"
+   ],
+   "A79": [
+    "'n1_bot",
+    null,
+    "n1_bot"
+   ],
+   "D79": [
+    "=-k_2 / 2 + 0",
+    "n1_bot",
+    "-29.5"
+   ],
+   "A80": [
+    "'n1_top",
+    null,
+    "n1_top"
+   ],
+   "D80": [
+    "=n1_bot + n1_m",
+    "n1_top",
+    "-19.5"
+   ],
+   "A81": [
+    "'z2_end",
+    null,
+    "z2_end"
+   ],
+   "D81": [
+    "=-l_3 / 2 + z2_k + z2_L",
+    "z2_end",
+    "13"
+   ],
+   "A82": [
+    "'n2_out",
+    null,
+    "n2_out"
+   ],
+   "D82": [
+    "=z2_end < l_3 / 2 ? z2_end : l_3 / 2",
+    "n2_out",
+    "13"
+   ],
+   "A83": [
+    "'n2_in",
+    null,
+    "n2_in"
+   ],
+   "D83": [
+    "=n2_out - n2_m",
+    "n2_in",
+    "5"
+   ],
+   "A84": [
+    "'d3_sfd",
+    null,
+    "d3_sfd"
+   ],
+   "D84": [
+    "=l_2 / 2 - sqrt((l_2 / 2) ^ 2 - (d3_sf / 2) ^ 2) + 0.3",
+    "d3_sfd",
+    "1.1772233983162075"
+   ],
+   "A85": [
+    "'d3_zh",
+    null,
+    "d3_zh"
+   ],
+   "D85": [
+    "=l_2 / 2 - d3_sfd",
+    "d3_zh",
+    "31.322776601683792"
+   ],
+   "A86": [
+    "'lug1_xt",
+    null,
+    "lug1_xt"
+   ],
+   "D86": [
+    "=-l_2 / 2",
+    "lug1_xt",
+    "-32.5"
+   ],
+   "A87": [
+    "'lug2_xt",
+    null,
+    "lug2_xt"
+   ],
+   "D87": [
+    "=m_ + l_3 / 2",
+    "lug2_xt",
+    "65"
+   ],
+   "A88": [
+    "'IF_d1_axis",
+    null,
+    "IF_d1_axis"
+   ],
+   "D88": [
+    "'axis Y through origin (d1 guide bore, slides on tube)",
+    null,
+    "axis Y through origin (d1 guide bore, sl"
+   ],
+   "A89": [
+    "'IF_d2_axis",
+    null,
+    "IF_d2_axis"
+   ],
+   "D89": [
+    "'axis Z through (m_, 0) (d2 clamp bore)",
+    null,
+    "axis Z through (m_, 0) (d2 clamp bore)"
+   ],
+   "A90": [
+    "'IF_d3_holes",
+    null,
+    "IF_d3_holes"
+   ],
+   "D90": [
+    "'2 x d3 on +Z face, at X=0, Y=+-p_3/2, axis Z, into d1 bore",
+    null,
+    "2 x d3 on +Z face, at X=0, Y=+-p_3/2, ax"
+   ],
+   "A91": [
+    "'IF_motion",
+    null,
+    "IF_motion"
+   ],
+   "D91": [
+    "'no internal motion; product travels with actuator along d1 axis, range not docu",
+    null,
+    "no internal motion; product travels with"
+   ]
+  }
+ },
+ "bodies": [
+  {
+   "name": "Body",
+   "label": "Body_connector_clamp",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "D3SpotFaces",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkRingD1",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "RingD1_l2_k1",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkClampD1",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 12
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "ClampLugZ1_k2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkWeb",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 8
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Web_l3_k2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkRingD2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "RingD2_l3_k2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkLugZ2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 12
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "ClampLugZ2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkBoreD1",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "BoreD1",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkSlitD1",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 8
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "SlitD1",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkBoreD2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "BoreD2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkSlitD2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 8
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "SlitD2",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkZ1Hole",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "Z1ClearanceHole",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkZ1Cb",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "Z1HeadHexRecess",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkZ1Nut",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "Z1NutPocket",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkZ2Hole",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 3
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "Z2ClearanceHole",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkZ2Cb",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "Z2HeadHexRecess",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkZ2Nut",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "Z2NutPocket",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkD3Holes",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 7
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "D3Holes",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkD3Spot",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 7
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "D3SpotFaces",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    }
+   ]
+  },
+  {
+   "name": "ScrewZ1",
+   "label": "Screw_z1_DIN912",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "HexSocket",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkHead",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Head",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkShank",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Shank_nominal",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkSocket",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "HexSocket",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    }
+   ]
+  },
+  {
+   "name": "NutZ1",
+   "label": "Nut_z1_DIN985",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "NutThreadBore",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkNut",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "NutHex",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkNutBore",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "NutThreadBore",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  },
+  {
+   "name": "ScrewZ2",
+   "label": "Screw_z2_DIN912",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "HexSocket001",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkHead001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Head001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkShank001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Shank_nominal001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkSocket001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "HexSocket001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    }
+   ]
+  },
+  {
+   "name": "NutZ2",
+   "label": "Nut_z2_DIN985",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "NutThreadBore001",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkNut001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "NutHex001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkNutBore001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "NutThreadBore001",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  },
+  {
+   "name": "ScrewD3_1",
+   "label": "Screw_d3_drive_key_1",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "HexSocket002",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkHead002",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Head002",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkShank002",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Shank_nominal002",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkSocket002",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "HexSocket002",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    }
+   ]
+  },
+  {
+   "name": "ScrewD3_2",
+   "label": "Screw_d3_drive_key_2",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "HexSocket003",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkHead003",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Head003",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkShank003",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Pad",
+     "label": "Shank_nominal003",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkSocket003",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 13
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "HexSocket003",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 1
+    }
+   ]
+  }
+ ],
+ "expressions": 275,
+ "selectors": [
+  {
+   "object": "Table",
+   "cell": "D3",
+   "alias": "Size",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "2"
+  },
+  {
+   "object": "Table",
+   "cell": "D20",
+   "alias": "Designation",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "=Size == 1 ? B20 : C20"
+  }
+ ],
+ "part_names": [
+  "Body",
+  "ScrewZ1",
+  "NutZ1",
+  "ScrewZ2",
+  "NutZ2",
+  "ScrewD3_1",
+  "ScrewD3_2"
+ ],
+ "nv": 1896,
+ "ni": 11388
+}

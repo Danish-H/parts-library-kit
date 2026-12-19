@@ -1,0 +1,50 @@
+{
+ "slug": "gn-291",
+ "title": "Linear Actuators GN 291",
+ "family": "GN 291",
+ "revision": "r1_gemini",
+ "source": "gn-291__r1_gemini__model_1end.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "18",
+   "value": "18",
+   "ok": true,
+   "pieces": 6,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "30",
+   "value": "30",
+   "ok": true,
+   "pieces": 6,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "40",
+   "value": "40",
+   "ok": true,
+   "pieces": 6,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "50",
+   "value": "50",
+   "ok": true,
+   "pieces": 6,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "60",
+   "value": "60",
+   "ok": true,
+   "pieces": 6,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

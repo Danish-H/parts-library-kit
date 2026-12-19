@@ -1,0 +1,26 @@
+{
+ "slug": "en-157",
+ "title": "Hinges EN 157",
+ "family": "EN 157",
+ "revision": "r1_gemini",
+ "source": "en-157__r1_gemini__model.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "70-50",
+   "value": "'70-50",
+   "ok": true,
+   "pieces": 3,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "80-102",
+   "value": "'80-102",
+   "ok": true,
+   "pieces": 3,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

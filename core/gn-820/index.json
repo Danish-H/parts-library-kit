@@ -1,0 +1,58 @@
+{
+ "slug": "gn-820",
+ "title": "Horizontal Acting Toggle Clamps GN 820",
+ "family": "GN 820",
+ "revision": "r1_gemini",
+ "source": "gn-820__r1_gemini__model.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "25",
+   "value": "25",
+   "ok": true,
+   "pieces": 12,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "75",
+   "value": "75",
+   "ok": true,
+   "pieces": 12,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "130",
+   "value": "130",
+   "ok": true,
+   "pieces": 12,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "230",
+   "value": "230",
+   "ok": true,
+   "pieces": 12,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "355",
+   "value": "355",
+   "ok": true,
+   "pieces": 12,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "455",
+   "value": "455",
+   "ok": true,
+   "pieces": 12,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

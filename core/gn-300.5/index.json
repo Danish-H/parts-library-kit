@@ -1,0 +1,50 @@
+{
+ "slug": "gn-300.5",
+ "title": "Adjustable Levers GN 300.5",
+ "family": "GN 300.5",
+ "revision": "r1_gemini",
+ "source": "gn-300.5__r1_gemini__model_AS.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "30",
+   "value": "30",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "45",
+   "value": "45",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "63",
+   "value": "63",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "78",
+   "value": "78",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "92",
+   "value": "92",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

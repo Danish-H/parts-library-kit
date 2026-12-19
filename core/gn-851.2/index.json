@@ -1,0 +1,34 @@
+{
+ "slug": "gn-851.2",
+ "title": "Horizontal Latch Type Toggle Clamps GN 851.2",
+ "family": "GN 851.2",
+ "revision": "r3_claude_opus_rig",
+ "source": "gn-851.2__r3_claude_opus_rig__model.FCStd",
+ "selector": "Size",
+ "sizes": [
+  {
+   "label": "160",
+   "value": "160",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "320",
+   "value": "320",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "700",
+   "value": "700",
+   "ok": true,
+   "pieces": 4,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

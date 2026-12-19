@@ -1,0 +1,82 @@
+{
+ "slug": "gn-615.4",
+ "title": "Spring Plungers GN 615.4",
+ "family": "GN 615.4",
+ "revision": "r1_claude_opus",
+ "source": "gn-615.4__r1_claude_opus__model.FCStd",
+ "selector": "size_d1",
+ "sizes": [
+  {
+   "label": "4",
+   "value": "4",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "5",
+   "value": "5",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "6",
+   "value": "6",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "8",
+   "value": "8",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "10",
+   "value": "10",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "12",
+   "value": "12",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "16",
+   "value": "16",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "20",
+   "value": "20",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  },
+  {
+   "label": "24",
+   "value": "24",
+   "ok": true,
+   "pieces": 2,
+   "warnings": [],
+   "error": ""
+  }
+ ]
+}

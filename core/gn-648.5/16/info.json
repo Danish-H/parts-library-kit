@@ -1,0 +1,2217 @@
+{
+ "kind": "model",
+ "src": "gn-648.5__r1_gemini__model_NH.FCStd",
+ "parts": [
+  {
+   "name": "Housing",
+   "label": "Housing",
+   "v0": 0,
+   "nv": 812,
+   "i0": 0,
+   "ni": 4896,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "BearingSocket",
+   "label": "BearingSocket",
+   "v0": 812,
+   "nv": 497,
+   "i0": 4896,
+   "ni": 2982,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "InternalRing",
+   "label": "InternalRing",
+   "v0": 1309,
+   "nv": 705,
+   "i0": 7878,
+   "ni": 4230,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "LubricationNipple",
+   "label": "LubricationNipple",
+   "v0": 2014,
+   "nv": 326,
+   "i0": 12108,
+   "ni": 1956,
+   "pose": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint",
+   "label": "Fixed_Socket_in_Housing",
+   "type": "Fixed",
+   "suppressed": false,
+   "part1": "Housing",
+   "part2": "BearingSocket",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Joint001",
+   "label": "Fixed_Nipple_in_Housing",
+   "type": "Fixed",
+   "suppressed": false,
+   "part1": "Housing",
+   "part2": "LubricationNipple",
+   "limits": {
+    "AngleMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "AngleMax": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Joint002",
+   "label": "Ball_InternalRing",
+   "type": "Ball",
+   "suppressed": false,
+   "part1": "Housing",
+   "part2": "InternalRing",
+   "limits": {
+    "AngleMin": {
+     "enabled": true,
+     "value": -15.0
+    },
+    "AngleMax": {
+     "enabled": true,
+     "value": 15.0
+    },
+    "LengthMin": {
+     "enabled": false,
+     "value": 0.0
+    },
+    "LengthMax": {
+     "enabled": false,
+     "value": 0.0
+    }
+   },
+   "Distance": 0.0,
+   "Distance2": 0.0,
+   "Angle": 0.0,
+   "frame1": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    64.0
+   ],
+   "frame2": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    64.0
+   ],
+   "saved_value": null,
+   "saved_residual": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "warnings": [],
+ "motions": [
+  {
+   "joint": "Joint",
+   "label": "Fixed_Socket_in_Housing",
+   "type": "Fixed",
+   "unit": null,
+   "range_note": "Fixed joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  },
+  {
+   "joint": "Joint001",
+   "label": "Fixed_Nipple_in_Housing",
+   "type": "Fixed",
+   "unit": null,
+   "range_note": "Fixed joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  },
+  {
+   "joint": "Joint002",
+   "label": "Ball_InternalRing",
+   "type": "Ball",
+   "unit": null,
+   "range_note": "Ball joint: not driven by the browser",
+   "dof": "rot",
+   "method": "none"
+  }
+ ],
+ "set": {
+  "Size": 16
+ },
+ "recompute_errors": [],
+ "assembly": "Assembly",
+ "grounded": [
+  "Housing"
+ ],
+ "spreadsheets": {
+  "Sheet": {
+   "A1": [
+    "'SELECTORS (change these, then Recompute; assembly re-solves on recompute)",
+    null,
+    "SELECTORS (change these, then Recompute;"
+   ],
+   "A2": [
+    "'Size (bore d1 mm: 5,6,8,10,12,14,16,18,20,22,25,30)",
+    null,
+    "Size (bore d1 mm: 5,6,8,10,12,14,16,18,2"
+   ],
+   "B2": [
+    "16",
+    "Size",
+    "16"
+   ],
+   "A3": [
+    "'Thread (RH or LH; data-only handedness at nominal cylinder level)",
+    null,
+    "Thread (RH or LH; data-only handedness a"
+   ],
+   "B3": [
+    "'RH",
+    "Thread",
+    "RH"
+   ],
+   "A4": [
+    "'Type (NH (lubrication nipple, bronze socket) - fixed by document)",
+    null,
+    "Type (NH (lubrication nipple, bronze soc"
+   ],
+   "B4": [
+    "'NH",
+    "Type",
+    "NH"
+   ],
+   "A6": [
+    "'CURRENT DIMENSIONS (catalog symbol -> cell alias; mm, w in degrees)",
+    null,
+    "CURRENT DIMENSIONS (catalog symbol -> ce"
+   ],
+   "A7": [
+    "'d1 (bore, H7)",
+    null,
+    "d1 (bore, H7)"
+   ],
+   "B7": [
+    "=Size == 5 ? A57 : (Size == 6 ? A58 : (Size == 8 ? A59 : (Size == 10 ? A60 : (Si",
+    "d_1",
+    "16"
+   ],
+   "A8": [
+    "'b1 (internal ring width, -0.12)",
+    null,
+    "b1 (internal ring width, -0.12)"
+   ],
+   "B8": [
+    "=Size == 5 ? D57 : (Size == 6 ? D58 : (Size == 8 ? D59 : (Size == 10 ? D60 : (Si",
+    "b_1",
+    "21"
+   ],
+   "A9": [
+    "'b2 (housing eye width)",
+    null,
+    "b2 (housing eye width)"
+   ],
+   "B9": [
+    "=Size == 5 ? E57 : (Size == 6 ? E58 : (Size == 8 ? E59 : (Size == 10 ? E60 : (Si",
+    "b_2",
+    "15"
+   ],
+   "A10": [
+    "'d3 (internal ring end-face diameter)",
+    null,
+    "d3 (internal ring end-face diameter)"
+   ],
+   "B10": [
+    "=Size == 5 ? F57 : (Size == 6 ? F58 : (Size == 8 ? F59 : (Size == 10 ? F60 : (Si",
+    "d_3",
+    "19.3"
+   ],
+   "A11": [
+    "'d4 (housing eye outer diameter)",
+    null,
+    "d4 (housing eye outer diameter)"
+   ],
+   "B11": [
+    "=Size == 5 ? G57 : (Size == 6 ? G58 : (Size == 8 ? G59 : (Size == 10 ? G60 : (Si",
+    "d_4",
+    "42"
+   ],
+   "A12": [
+    "'d5 (housing shank outer diameter)",
+    null,
+    "d5 (housing shank outer diameter)"
+   ],
+   "B12": [
+    "=Size == 5 ? H57 : (Size == 6 ? H58 : (Size == 8 ? H59 : (Size == 10 ? H60 : (Si",
+    "d_5",
+    "22"
+   ],
+   "A13": [
+    "'d6 (housing bottom collar outer diameter)",
+    null,
+    "d6 (housing bottom collar outer diameter"
+   ],
+   "B13": [
+    "=Size == 5 ? I57 : (Size == 6 ? I58 : (Size == 8 ? I59 : (Size == 10 ? I60 : (Si",
+    "d_6",
+    "27"
+   ],
+   "A14": [
+    "'l1 (bottom face to bore d1 centerline)",
+    null,
+    "l1 (bottom face to bore d1 centerline)"
+   ],
+   "B14": [
+    "=Size == 5 ? J57 : (Size == 6 ? J58 : (Size == 8 ? J59 : (Size == 10 ? J60 : (Si",
+    "l_1",
+    "64"
+   ],
+   "A15": [
+    "'l2 (overall length = l1 + d4/2, not driving)",
+    null,
+    "l2 (overall length = l1 + d4/2, not driv"
+   ],
+   "B15": [
+    "=Size == 5 ? K57 : (Size == 6 ? K58 : (Size == 8 ? K59 : (Size == 10 ? K60 : (Si",
+    "l_2",
+    "85"
+   ],
+   "A16": [
+    "'A/F (width across parallel wrench flats)",
+    null,
+    "A/F (width across parallel wrench flats)"
+   ],
+   "B16": [
+    "=Size == 5 ? L57 : (Size == 6 ? L58 : (Size == 8 ? L59 : (Size == 10 ? L60 : (Si",
+    "AF",
+    "22"
+   ],
+   "A17": [
+    "'t (usable internal thread depth)",
+    null,
+    "t (usable internal thread depth)"
+   ],
+   "B17": [
+    "=Size == 5 ? M57 : (Size == 6 ? M58 : (Size == 8 ? M59 : (Size == 10 ? M60 : (Si",
+    "t_",
+    "28"
+   ],
+   "A18": [
+    "'w (max tilting angle per side, deg)",
+    null,
+    "w (max tilting angle per side, deg)"
+   ],
+   "B18": [
+    "=Size == 5 ? N57 : (Size == 6 ? N58 : (Size == 8 ? N59 : (Size == 10 ? N60 : (Si",
+    "w",
+    "15"
+   ],
+   "A19": [
+    "'d2 nominal thread diameter (mm)",
+    null,
+    "d2 nominal thread diameter (mm)"
+   ],
+   "B19": [
+    "=Size == 5 ? O57 : (Size == 6 ? O58 : (Size == 8 ? O59 : (Size == 10 ? O60 : (Si",
+    "d_2",
+    "16"
+   ],
+   "A20": [
+    "'P thread pitch (ISO 261, mm)",
+    null,
+    "P thread pitch (ISO 261, mm)"
+   ],
+   "B20": [
+    "=Size == 5 ? P57 : (Size == 6 ? P58 : (Size == 8 ? P59 : (Size == 10 ? P60 : (Si",
+    "P",
+    "2"
+   ],
+   "A21": [
+    "'d2 thread designation (RH / LH)",
+    null,
+    "d2 thread designation (RH / LH)"
+   ],
+   "B21": [
+    "=Thread == <<LH>> ? (Size == 5 ? C57 : (Size == 6 ? C58 : (Size == 8 ? C59 : (Si",
+    "d2_designation",
+    "M 16"
+   ],
+   "A22": [
+    "'thread length (full thread) = t",
+    null,
+    "thread length (full thread) = t"
+   ],
+   "B22": [
+    "=t_",
+    "d2_length",
+    "28"
+   ],
+   "A24": [
+    "'INTERFACE (design-around values)",
+    null,
+    "INTERFACE (design-around values)"
+   ],
+   "A25": [
+    "'bore axis height above shank end face (= l1), bore axis along model Y",
+    null,
+    "bore axis height above shank end face (="
+   ],
+   "B25": [
+    "=l_1",
+    "iface_bore_axis_z",
+    "64"
+   ],
+   "A26": [
+    "'mounting bore diameter d1 (H7)",
+    null,
+    "mounting bore diameter d1 (H7)"
+   ],
+   "B26": [
+    "=d_1",
+    "iface_bore_d",
+    "16"
+   ],
+   "A27": [
+    "'clamping width of internal ring end faces b1 (-0.12)",
+    null,
+    "clamping width of internal ring end face"
+   ],
+   "B27": [
+    "=b_1",
+    "iface_clamp_width",
+    "21"
+   ],
+   "A28": [
+    "'internal thread d2 depth t (from bottom face z=0, axis = model Z)",
+    null,
+    "internal thread d2 depth t (from bottom "
+   ],
+   "B28": [
+    "=t_",
+    "iface_thread_depth",
+    "28"
+   ],
+   "A29": [
+    "'wrench flats across A/F (normals along model Y)",
+    null,
+    "wrench flats across A/F (normals along m"
+   ],
+   "B29": [
+    "=AF",
+    "iface_AF",
+    "22"
+   ],
+   "A30": [
+    "'tilt range +-w (deg), spherical joint about bore center (0, 0, l1)",
+    null,
+    "tilt range +-w (deg), spherical joint ab"
+   ],
+   "B30": [
+    "=w",
+    "iface_tilt",
+    "15"
+   ],
+   "A31": [
+    "'overall length l2",
+    null,
+    "overall length l2"
+   ],
+   "B31": [
+    "=l_2",
+    "iface_overall_length",
+    "85"
+   ],
+   "A33": [
+    "'DERIVED (implied by documented dimensions)",
+    null,
+    "DERIVED (implied by documented dimension"
+   ],
+   "A34": [
+    "'sphere radius of internal ring, uniquely determined by d3 and b1 (D_ball = sqrt",
+    null,
+    "sphere radius of internal ring, uniquely"
+   ],
+   "B34": [
+    "=sqrt((d_3 / 2) ^ 2 + (b_1 / 2) ^ 2)",
+    "R_ball",
+    "14.260873044803393"
+   ],
+   "A35": [
+    "'bearing socket opening radius at housing eye faces, implied by R_ball and b2",
+    null,
+    "bearing socket opening radius at housing"
+   ],
+   "B35": [
+    "=sqrt(R_ball ^ 2 - (b_2 / 2) ^ 2)",
+    "r_open",
+    "12.129406415814419"
+   ],
+   "A37": [
+    "'ASSUMPTIONS (undimensioned in catalog; estimated proportionally)",
+    null,
+    "ASSUMPTIONS (undimensioned in catalog; e"
+   ],
+   "A38": [
+    "'bearing socket radial wall thickness (not dimensioned)",
+    null,
+    "bearing socket radial wall thickness (no"
+   ],
+   "B38": [
+    "=0.08 * d_1 + 0.3",
+    "t_sock",
+    "1.58"
+   ],
+   "A39": [
+    "'bearing socket outer diameter = housing eye inner bore",
+    null,
+    "bearing socket outer diameter = housing "
+   ],
+   "B39": [
+    "=2 * R_ball + 2 * t_sock",
+    "D_sock",
+    "31.681746089606786"
+   ],
+   "A40": [
+    "'radius of crowned eye periphery in axial section (estimated from drawing)",
+    null,
+    "radius of crowned eye periphery in axial"
+   ],
+   "B40": [
+    "=0.75 * d_4",
+    "R_crown",
+    "31.5"
+   ],
+   "A41": [
+    "'axial height of bottom wrench-flat collar d6 (estimated from drawing vs l1)",
+    null,
+    "axial height of bottom wrench-flat colla"
+   ],
+   "B41": [
+    "=0.115 * l_1",
+    "h_col",
+    "7.36"
+   ],
+   "A42": [
+    "'chamfer at bottom collar shoulder transitioning from d6 to d5",
+    null,
+    "chamfer at bottom collar shoulder transi"
+   ],
+   "B42": [
+    "=0.3 * (d_6 - d_5) / 2",
+    "ch_col",
+    "0.75"
+   ],
+   "A43": [
+    "'axial height where shank d5 begins flaring into eye head d4 (estimated)",
+    null,
+    "axial height where shank d5 begins flari"
+   ],
+   "B43": [
+    "=l_1 - 0.675 * d_4",
+    "z_flare",
+    "35.65"
+   ],
+   "A44": [
+    "'axial height where side taper reaches eye thickness b2 (estimated)",
+    null,
+    "axial height where side taper reaches ey"
+   ],
+   "B44": [
+    "=l_1 - 0.375 * d_4",
+    "z_taper",
+    "48.25"
+   ],
+   "A45": [
+    "'tap-drill / unthreaded bore diameter beyond thread depth t",
+    null,
+    "tap-drill / unthreaded bore diameter bey"
+   ],
+   "B45": [
+    "=d_2 - P",
+    "d_core",
+    "14"
+   ],
+   "A46": [
+    "'blind drilled pocket depth beyond usable thread depth t (not dimensioned)",
+    null,
+    "blind drilled pocket depth beyond usable"
+   ],
+   "B46": [
+    "=t_ + 0.4 * d_2",
+    "t_bore",
+    "34.4"
+   ],
+   "A47": [
+    "'118 deg drill point cone height at blind hole end (Types WH/WK)",
+    null,
+    "118 deg drill point cone height at blind"
+   ],
+   "B47": [
+    "=d_core / 2 / tan(59)",
+    "h_cone",
+    "4.206024333192922"
+   ],
+   "A48": [
+    "'internal vertical grease channel diameter from blind pocket to socket (Type NH ",
+    null,
+    "internal vertical grease channel diamete"
+   ],
+   "B48": [
+    "=0.2 * d_2",
+    "d_lube",
+    "3.2"
+   ],
+   "A49": [
+    "'axial height of radial lubrication nipple centerline above bottom face (Type NH",
+    null,
+    "axial height of radial lubrication nippl"
+   ],
+   "B49": [
+    "=t_ + 0.2 * d_2",
+    "z_nip",
+    "31.2"
+   ],
+   "A50": [
+    "'lubrication nipple press-fit shank diameter = radial cross-hole diameter (Type ",
+    null,
+    "lubrication nipple press-fit shank diame"
+   ],
+   "B50": [
+    "=0.18 * d_5",
+    "d_nip_pin",
+    "3.96"
+   ],
+   "A51": [
+    "'lubrication nipple head outer diameter (Type NH only)",
+    null,
+    "lubrication nipple head outer diameter ("
+   ],
+   "B51": [
+    "=0.25 * d_5",
+    "d_nip_head",
+    "5.5"
+   ],
+   "A52": [
+    "'lubrication nipple head protrusion above shank surface (Type NH only)",
+    null,
+    "lubrication nipple head protrusion above"
+   ],
+   "B52": [
+    "=0.12 * d_5",
+    "h_nip_head",
+    "2.6399999999999997"
+   ],
+   "A53": [
+    "'lubrication nipple internal grease bore diameter (Type NH only)",
+    null,
+    "lubrication nipple internal grease bore "
+   ],
+   "B53": [
+    "=0.08 * d_5",
+    "d_nip_bore",
+    "1.76"
+   ],
+   "A55": [
+    "'CATALOG TABLE GN 648.5 (mm) - all 12 sizes d1=5..30 (Types NH, WH, WK; RH and L",
+    null,
+    "CATALOG TABLE GN 648.5 (mm) - all 12 siz"
+   ],
+   "A56": [
+    "'d1 H7 (Bore)",
+    null,
+    "d1 H7 (Bore)"
+   ],
+   "B56": [
+    "'d2 Right hand",
+    null,
+    "d2 Right hand"
+   ],
+   "C56": [
+    "'d2 Left hand",
+    null,
+    "d2 Left hand"
+   ],
+   "D56": [
+    "'b1 -0.12",
+    null,
+    "b1 -0.12"
+   ],
+   "E56": [
+    "'b2",
+    null,
+    "b2"
+   ],
+   "F56": [
+    "'d3",
+    null,
+    "d3"
+   ],
+   "G56": [
+    "'d4",
+    null,
+    "d4"
+   ],
+   "H56": [
+    "'d5",
+    null,
+    "d5"
+   ],
+   "I56": [
+    "'d6",
+    null,
+    "d6"
+   ],
+   "J56": [
+    "'l1",
+    null,
+    "l1"
+   ],
+   "K56": [
+    "'l2",
+    null,
+    "l2"
+   ],
+   "L56": [
+    "'A/F",
+    null,
+    "A/F"
+   ],
+   "M56": [
+    "'t",
+    null,
+    "t"
+   ],
+   "N56": [
+    "'w (deg)",
+    null,
+    "w (deg)"
+   ],
+   "O56": [
+    "'d2 mm",
+    null,
+    "d2 mm"
+   ],
+   "P56": [
+    "'P mm",
+    null,
+    "P mm"
+   ],
+   "A57": [
+    "5",
+    null,
+    "5"
+   ],
+   "B57": [
+    "'M 5",
+    null,
+    "M 5"
+   ],
+   "C57": [
+    "'M 5L",
+    null,
+    "M 5L"
+   ],
+   "D57": [
+    "8",
+    null,
+    "8"
+   ],
+   "E57": [
+    "6",
+    null,
+    "6"
+   ],
+   "F57": [
+    "7.7",
+    null,
+    "7.7"
+   ],
+   "G57": [
+    "18",
+    null,
+    "18"
+   ],
+   "H57": [
+    "9",
+    null,
+    "9"
+   ],
+   "I57": [
+    "11",
+    null,
+    "11"
+   ],
+   "J57": [
+    "27",
+    null,
+    "27"
+   ],
+   "K57": [
+    "36",
+    null,
+    "36"
+   ],
+   "L57": [
+    "9",
+    null,
+    "9"
+   ],
+   "M57": [
+    "10",
+    null,
+    "10"
+   ],
+   "N57": [
+    "13",
+    null,
+    "13"
+   ],
+   "O57": [
+    "5",
+    null,
+    "5"
+   ],
+   "P57": [
+    "0.8",
+    null,
+    "0.8"
+   ],
+   "A58": [
+    "6",
+    null,
+    "6"
+   ],
+   "B58": [
+    "'M 6",
+    null,
+    "M 6"
+   ],
+   "C58": [
+    "'M 6L",
+    null,
+    "M 6L"
+   ],
+   "D58": [
+    "9",
+    null,
+    "9"
+   ],
+   "E58": [
+    "6.75",
+    null,
+    "6.75"
+   ],
+   "F58": [
+    "8.9",
+    null,
+    "8.9"
+   ],
+   "G58": [
+    "20",
+    null,
+    "20"
+   ],
+   "H58": [
+    "10",
+    null,
+    "10"
+   ],
+   "I58": [
+    "13",
+    null,
+    "13"
+   ],
+   "J58": [
+    "30",
+    null,
+    "30"
+   ],
+   "K58": [
+    "40",
+    null,
+    "40"
+   ],
+   "L58": [
+    "11",
+    null,
+    "11"
+   ],
+   "M58": [
+    "12",
+    null,
+    "12"
+   ],
+   "N58": [
+    "13",
+    null,
+    "13"
+   ],
+   "O58": [
+    "6",
+    null,
+    "6"
+   ],
+   "P58": [
+    "1",
+    null,
+    "1"
+   ],
+   "A59": [
+    "8",
+    null,
+    "8"
+   ],
+   "B59": [
+    "'M 8",
+    null,
+    "M 8"
+   ],
+   "C59": [
+    "'M 8L",
+    null,
+    "M 8L"
+   ],
+   "D59": [
+    "12",
+    null,
+    "12"
+   ],
+   "E59": [
+    "9",
+    null,
+    "9"
+   ],
+   "F59": [
+    "10.4",
+    null,
+    "10.4"
+   ],
+   "G59": [
+    "24",
+    null,
+    "24"
+   ],
+   "H59": [
+    "12.5",
+    null,
+    "12.5"
+   ],
+   "I59": [
+    "16",
+    null,
+    "16"
+   ],
+   "J59": [
+    "36",
+    null,
+    "36"
+   ],
+   "K59": [
+    "48",
+    null,
+    "48"
+   ],
+   "L59": [
+    "13",
+    null,
+    "13"
+   ],
+   "M59": [
+    "16",
+    null,
+    "16"
+   ],
+   "N59": [
+    "14",
+    null,
+    "14"
+   ],
+   "O59": [
+    "8",
+    null,
+    "8"
+   ],
+   "P59": [
+    "1.25",
+    null,
+    "1.25"
+   ],
+   "A60": [
+    "10",
+    null,
+    "10"
+   ],
+   "B60": [
+    "'M 10",
+    null,
+    "M 10"
+   ],
+   "C60": [
+    "'M 10L",
+    null,
+    "M 10L"
+   ],
+   "D60": [
+    "14",
+    null,
+    "14"
+   ],
+   "E60": [
+    "10.5",
+    null,
+    "10.5"
+   ],
+   "F60": [
+    "12.9",
+    null,
+    "12.9"
+   ],
+   "G60": [
+    "28",
+    null,
+    "28"
+   ],
+   "H60": [
+    "15",
+    null,
+    "15"
+   ],
+   "I60": [
+    "19",
+    null,
+    "19"
+   ],
+   "J60": [
+    "43",
+    null,
+    "43"
+   ],
+   "K60": [
+    "57",
+    null,
+    "57"
+   ],
+   "L60": [
+    "17",
+    null,
+    "17"
+   ],
+   "M60": [
+    "20",
+    null,
+    "20"
+   ],
+   "N60": [
+    "13",
+    null,
+    "13"
+   ],
+   "O60": [
+    "10",
+    null,
+    "10"
+   ],
+   "P60": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "A61": [
+    "12",
+    null,
+    "12"
+   ],
+   "B61": [
+    "'M 12",
+    null,
+    "M 12"
+   ],
+   "C61": [
+    "'M 12L",
+    null,
+    "M 12L"
+   ],
+   "D61": [
+    "16",
+    null,
+    "16"
+   ],
+   "E61": [
+    "12",
+    null,
+    "12"
+   ],
+   "F61": [
+    "15.4",
+    null,
+    "15.4"
+   ],
+   "G61": [
+    "32",
+    null,
+    "32"
+   ],
+   "H61": [
+    "17.5",
+    null,
+    "17.5"
+   ],
+   "I61": [
+    "22",
+    null,
+    "22"
+   ],
+   "J61": [
+    "50",
+    null,
+    "50"
+   ],
+   "K61": [
+    "66",
+    null,
+    "66"
+   ],
+   "L61": [
+    "19",
+    null,
+    "19"
+   ],
+   "M61": [
+    "22",
+    null,
+    "22"
+   ],
+   "N61": [
+    "13",
+    null,
+    "13"
+   ],
+   "O61": [
+    "12",
+    null,
+    "12"
+   ],
+   "P61": [
+    "1.75",
+    null,
+    "1.75"
+   ],
+   "A62": [
+    "14",
+    null,
+    "14"
+   ],
+   "B62": [
+    "'M 14",
+    null,
+    "M 14"
+   ],
+   "C62": [
+    "'M 14L",
+    null,
+    "M 14L"
+   ],
+   "D62": [
+    "19",
+    null,
+    "19"
+   ],
+   "E62": [
+    "13.5",
+    null,
+    "13.5"
+   ],
+   "F62": [
+    "16.8",
+    null,
+    "16.8"
+   ],
+   "G62": [
+    "36",
+    null,
+    "36"
+   ],
+   "H62": [
+    "20",
+    null,
+    "20"
+   ],
+   "I62": [
+    "25",
+    null,
+    "25"
+   ],
+   "J62": [
+    "57",
+    null,
+    "57"
+   ],
+   "K62": [
+    "75",
+    null,
+    "75"
+   ],
+   "L62": [
+    "22",
+    null,
+    "22"
+   ],
+   "M62": [
+    "25",
+    null,
+    "25"
+   ],
+   "N62": [
+    "16",
+    null,
+    "16"
+   ],
+   "O62": [
+    "14",
+    null,
+    "14"
+   ],
+   "P62": [
+    "2",
+    null,
+    "2"
+   ],
+   "A63": [
+    "16",
+    null,
+    "16"
+   ],
+   "B63": [
+    "'M 16",
+    null,
+    "M 16"
+   ],
+   "C63": [
+    "'M 16L",
+    null,
+    "M 16L"
+   ],
+   "D63": [
+    "21",
+    null,
+    "21"
+   ],
+   "E63": [
+    "15",
+    null,
+    "15"
+   ],
+   "F63": [
+    "19.3",
+    null,
+    "19.3"
+   ],
+   "G63": [
+    "42",
+    null,
+    "42"
+   ],
+   "H63": [
+    "22",
+    null,
+    "22"
+   ],
+   "I63": [
+    "27",
+    null,
+    "27"
+   ],
+   "J63": [
+    "64",
+    null,
+    "64"
+   ],
+   "K63": [
+    "85",
+    null,
+    "85"
+   ],
+   "L63": [
+    "22",
+    null,
+    "22"
+   ],
+   "M63": [
+    "28",
+    null,
+    "28"
+   ],
+   "N63": [
+    "15",
+    null,
+    "15"
+   ],
+   "O63": [
+    "16",
+    null,
+    "16"
+   ],
+   "P63": [
+    "2",
+    null,
+    "2"
+   ],
+   "A64": [
+    "18",
+    null,
+    "18"
+   ],
+   "B64": [
+    "'M 18 x 1.5",
+    null,
+    "M 18 x 1.5"
+   ],
+   "C64": [
+    "'M 18 x 1.5L",
+    null,
+    "M 18 x 1.5L"
+   ],
+   "D64": [
+    "23",
+    null,
+    "23"
+   ],
+   "E64": [
+    "16.5",
+    null,
+    "16.5"
+   ],
+   "F64": [
+    "21.8",
+    null,
+    "21.8"
+   ],
+   "G64": [
+    "46",
+    null,
+    "46"
+   ],
+   "H64": [
+    "25",
+    null,
+    "25"
+   ],
+   "I64": [
+    "31",
+    null,
+    "31"
+   ],
+   "J64": [
+    "71",
+    null,
+    "71"
+   ],
+   "K64": [
+    "94",
+    null,
+    "94"
+   ],
+   "L64": [
+    "27",
+    null,
+    "27"
+   ],
+   "M64": [
+    "32",
+    null,
+    "32"
+   ],
+   "N64": [
+    "15",
+    null,
+    "15"
+   ],
+   "O64": [
+    "18",
+    null,
+    "18"
+   ],
+   "P64": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "A65": [
+    "20",
+    null,
+    "20"
+   ],
+   "B65": [
+    "'M 20 x 1.5",
+    null,
+    "M 20 x 1.5"
+   ],
+   "C65": [
+    "'M 20 x 1.5L",
+    null,
+    "M 20 x 1.5L"
+   ],
+   "D65": [
+    "25",
+    null,
+    "25"
+   ],
+   "E65": [
+    "18",
+    null,
+    "18"
+   ],
+   "F65": [
+    "24.3",
+    null,
+    "24.3"
+   ],
+   "G65": [
+    "50",
+    null,
+    "50"
+   ],
+   "H65": [
+    "27.5",
+    null,
+    "27.5"
+   ],
+   "I65": [
+    "34",
+    null,
+    "34"
+   ],
+   "J65": [
+    "77",
+    null,
+    "77"
+   ],
+   "K65": [
+    "102",
+    null,
+    "102"
+   ],
+   "L65": [
+    "32",
+    null,
+    "32"
+   ],
+   "M65": [
+    "33",
+    null,
+    "33"
+   ],
+   "N65": [
+    "14",
+    null,
+    "14"
+   ],
+   "O65": [
+    "20",
+    null,
+    "20"
+   ],
+   "P65": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "A66": [
+    "22",
+    null,
+    "22"
+   ],
+   "B66": [
+    "'M 22 x 1.5",
+    null,
+    "M 22 x 1.5"
+   ],
+   "C66": [
+    "'M 22 x 1.5L",
+    null,
+    "M 22 x 1.5L"
+   ],
+   "D66": [
+    "28",
+    null,
+    "28"
+   ],
+   "E66": [
+    "20",
+    null,
+    "20"
+   ],
+   "F66": [
+    "25.8",
+    null,
+    "25.8"
+   ],
+   "G66": [
+    "54",
+    null,
+    "54"
+   ],
+   "H66": [
+    "30",
+    null,
+    "30"
+   ],
+   "I66": [
+    "37",
+    null,
+    "37"
+   ],
+   "J66": [
+    "84",
+    null,
+    "84"
+   ],
+   "K66": [
+    "111",
+    null,
+    "111"
+   ],
+   "L66": [
+    "32",
+    null,
+    "32"
+   ],
+   "M66": [
+    "37",
+    null,
+    "37"
+   ],
+   "N66": [
+    "15",
+    null,
+    "15"
+   ],
+   "O66": [
+    "22",
+    null,
+    "22"
+   ],
+   "P66": [
+    "1.5",
+    null,
+    "1.5"
+   ],
+   "A67": [
+    "25",
+    null,
+    "25"
+   ],
+   "B67": [
+    "'M 24 x 2",
+    null,
+    "M 24 x 2"
+   ],
+   "C67": [
+    "'M 24 x 2L",
+    null,
+    "M 24 x 2L"
+   ],
+   "D67": [
+    "31",
+    null,
+    "31"
+   ],
+   "E67": [
+    "22",
+    null,
+    "22"
+   ],
+   "F67": [
+    "29.6",
+    null,
+    "29.6"
+   ],
+   "G67": [
+    "60",
+    null,
+    "60"
+   ],
+   "H67": [
+    "33.5",
+    null,
+    "33.5"
+   ],
+   "I67": [
+    "42",
+    null,
+    "42"
+   ],
+   "J67": [
+    "94",
+    null,
+    "94"
+   ],
+   "K67": [
+    "124",
+    null,
+    "124"
+   ],
+   "L67": [
+    "36",
+    null,
+    "36"
+   ],
+   "M67": [
+    "42",
+    null,
+    "42"
+   ],
+   "N67": [
+    "15",
+    null,
+    "15"
+   ],
+   "O67": [
+    "24",
+    null,
+    "24"
+   ],
+   "P67": [
+    "2",
+    null,
+    "2"
+   ],
+   "A68": [
+    "30",
+    null,
+    "30"
+   ],
+   "B68": [
+    "'M 30 x 2",
+    null,
+    "M 30 x 2"
+   ],
+   "C68": [
+    "'M 30 x 2L",
+    null,
+    "M 30 x 2L"
+   ],
+   "D68": [
+    "37",
+    null,
+    "37"
+   ],
+   "E68": [
+    "25",
+    null,
+    "25"
+   ],
+   "F68": [
+    "34.8",
+    null,
+    "34.8"
+   ],
+   "G68": [
+    "70",
+    null,
+    "70"
+   ],
+   "H68": [
+    "40",
+    null,
+    "40"
+   ],
+   "I68": [
+    "51",
+    null,
+    "51"
+   ],
+   "J68": [
+    "110",
+    null,
+    "110"
+   ],
+   "K68": [
+    "145",
+    null,
+    "145"
+   ],
+   "L68": [
+    "41",
+    null,
+    "41"
+   ],
+   "M68": [
+    "51",
+    null,
+    "51"
+   ],
+   "N68": [
+    "17",
+    null,
+    "17"
+   ],
+   "O68": [
+    "30",
+    null,
+    "30"
+   ],
+   "P68": [
+    "2",
+    null,
+    "2"
+   ],
+   "A71": [
+    "'MATERIALS & SPECIFICATION (data, drive nothing)",
+    null,
+    "MATERIALS & SPECIFICATION (data, drive n"
+   ],
+   "A72": [
+    "'Housing",
+    null,
+    "Housing"
+   ],
+   "B72": [
+    "'Stainless steel AISI 431, forged, polished",
+    null,
+    "Stainless steel AISI 431, forged, polish"
+   ],
+   "A73": [
+    "'Type NH pairing",
+    null,
+    "Type NH pairing"
+   ],
+   "B73": [
+    "'Bronze CuSn8 bearing socket / 100Cr6 hard-chrome steel internal ring; lubricati",
+    null,
+    "Bronze CuSn8 bearing socket / 100Cr6 har"
+   ],
+   "A74": [
+    "'Symbol to alias mapping",
+    null,
+    "Symbol to alias mapping"
+   ],
+   "B74": [
+    "'d1->d_1; d2->d_2; b1->b_1; b2->b_2; d3->d_3; d4->d_4; d5->d_5; d6->d_6; l1->l_1",
+    null,
+    "d1->d_1; d2->d_2; b1->b_1; b2->b_2; d3->"
+   ]
+  }
+ },
+ "bodies": [
+  {
+   "name": "Housing",
+   "label": "Housing",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "NippleHole",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkEye",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 7
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "Eye",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkShank",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 10
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "ShankAndCollar",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkNeck",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 4
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "NeckFlare",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkTaper",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 20
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "SideTaper",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkEyeBore",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 2
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "EyeBore",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkFlats",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 16
+    },
+    {
+     "type": "PartDesign::Pocket",
+     "label": "WrenchFlats",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkThreadBore",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 12
+    },
+    {
+     "type": "PartDesign::Groove",
+     "label": "ThreadBore_d2_LubeChannel",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    },
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkNippleHole",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 5
+    },
+    {
+     "type": "PartDesign::Groove",
+     "label": "NippleHole",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  },
+  {
+   "name": "BearingSocket",
+   "label": "BearingSocket",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "Socket",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkSocket",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 8
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "Socket",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  },
+  {
+   "name": "InternalRing",
+   "label": "InternalRing",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Touched"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "Ring",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkRing",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 10
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "Ring",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  },
+  {
+   "name": "LubricationNipple",
+   "label": "LubricationNipple",
+   "type": "PartDesign::Body",
+   "in_assembly": true,
+   "state": [
+    "Up-to-date"
+   ],
+   "visible": true,
+   "has_solid": true,
+   "tip": "Nipple",
+   "features": [
+    {
+     "type": "Sketcher::SketchObject",
+     "label": "SkNipple",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 15
+    },
+    {
+     "type": "PartDesign::Revolution",
+     "label": "Nipple",
+     "state": [
+      "Up-to-date"
+     ],
+     "suppressed": false,
+     "expressions": 0
+    }
+   ]
+  }
+ ],
+ "expressions": 113,
+ "selectors": [
+  {
+   "object": "Sheet",
+   "cell": "B2",
+   "alias": "Size",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "16"
+  },
+  {
+   "object": "Sheet",
+   "cell": "B21",
+   "alias": "d2_designation",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "=Thread == <<LH>> ? (Size == 5 ? C57 : (Size == 6 ? C58 : (Size == 8 ? C59 : (Si"
+  },
+  {
+   "object": "Sheet",
+   "cell": "B40",
+   "alias": "R_crown",
+   "kind": "spreadsheet alias (guessed from its name)",
+   "value": "=0.75 * d_4"
+  },
+  {
+   "object": "Eye",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "ShankAndCollar",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "NeckFlare",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "Socket",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "Ring",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  },
+  {
+   "object": "Nipple",
+   "property": "FuseOrder",
+   "kind": "enumeration",
+   "value": "BaseFirst",
+   "options": [
+    "BaseFirst",
+    "FeatureFirst"
+   ]
+  }
+ ],
+ "part_names": [
+  "Housing",
+  "BearingSocket",
+  "InternalRing",
+  "LubricationNipple"
+ ],
+ "nv": 2340,
+ "ni": 14064
+}
