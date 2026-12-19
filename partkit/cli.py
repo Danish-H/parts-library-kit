@@ -131,9 +131,13 @@ def clashes(items, mos, p, tol):
     """Pairwise overlap volumes at rest and at 5 points along every motion (min, 25%, middle, 75%, max).
     Overlaps that already exist at rest (press fits, threads) are reported once at rest, not again for every pose."""
     found, rest = [], {}
-    def pairs(its, label):
+    def pairs(its, label, locs=None):
         for x in range(len(its)):
             for y in range(x + 1, len(its)):
+                if locs is not None:   # same placement as at rest relative to each other -> same overlap as at rest
+                    a, b = locs.get(its[x]["name"]), locs.get(its[y]["name"])
+                    if (a is None and b is None) or (a is not None and b is not None and loc_matrix(a) == loc_matrix(b)):
+                        continue
                 vol = overlap(its[x]["shape"], its[y]["shape"])
                 key = (its[x]["name"], its[y]["name"])
                 if label == "rest":
@@ -147,21 +151,25 @@ def clashes(items, mos, p, tol):
         for v in samples(mo, 5):
             locs = f(p, v)
             if locs:
-                pairs(posed(items, locs), f"{mo.get('name', 'motion')}={v:g}")
+                pairs(posed(items, locs), f"{mo.get('name', 'motion')}={v:g}", locs)
     return found
 
 
 def jumps(items, mos, p):
     """A piece that leaps between two neighbouring frames usually means a linkage solution flipped or a loop opened."""
     out = []
+    from build123d import Vector
     for mo, f in mos:
         vs = samples(mo, 25)
+        poses = {v: f(p, v) for v in vs}
         for it in items:
             c = it["shape"].bounding_box().center()
             pts = []
             for v in vs:
-                loc = f(p, v).get(it["name"])
-                pts.append(c if loc is None else it["shape"].moved(loc).bounding_box().center())
+                loc = poses[v].get(it["name"])
+                if loc is None: pts.append(c); continue
+                m = loc_matrix(loc)   # move the centre point with the pose matrix (no geometry work)
+                pts.append(Vector(m[0] * c.X + m[1] * c.Y + m[2] * c.Z + m[3], m[4] * c.X + m[5] * c.Y + m[6] * c.Z + m[7], m[8] * c.X + m[9] * c.Y + m[10] * c.Z + m[11]))
             steps = [(pts[k + 1] - pts[k]).length for k in range(len(pts) - 1)]
             nz = sorted(x for x in steps if x > 1e-6)
             if len(nz) >= 4:
@@ -247,6 +255,27 @@ def explode_clashes(items, steps, tol):
     return uniq
 
 
+_TESS = {}
+def tess(shape, tol, ang=0.5):
+    """(V, T) numpy arrays for a shape, computed once per shape and tolerance (OCC triangulation is the slow part,
+    especially for parts made of many faces). Poses move the vertices with a matrix instead of re-triangulating."""
+    import numpy as np
+    key = (id(shape), round(tol, 6), ang)
+    hit = _TESS.get(key)
+    if hit is None:
+        verts, tris = shape.tessellate(tol, ang)
+        hit = (shape, np.array([[v.X, v.Y, v.Z] for v in verts], dtype=float).reshape(-1, 3), np.array(tris, dtype=np.int64).reshape(-1, 3))
+        _TESS[key] = hit          # keeps `shape` alive so its id isn't reused
+    return hit[1], hit[2]
+
+
+def moved_verts(V, loc):
+    import numpy as np
+    if loc is None or not len(V): return V
+    m = np.array(loc_matrix(loc)).reshape(3, 4)
+    return V @ m[:, :3].T + m[:, 3]
+
+
 def mesh_tol(items, budget):
     """Tessellation tolerance that keeps the viewer mesh near `budget` bytes (fine threads/springs explode otherwise)."""
     lo = [min(bbox(it["shape"])[0][k] for it in items) for k in range(3)]; hi = [max(bbox(it["shape"])[1][k] for it in items) for k in range(3)]
@@ -305,11 +334,11 @@ def export_viewer(items, mos, p, d, budget=4_000_000, stem="viewer", dims=None, 
 def _export_viewer(items, mos, p, d, tol, stem, dims, steps=()):
     pos, idx, parts = [], [], []
     for it in items:
-        verts, tris = it["shape"].tessellate(tol, 0.5)
+        V, T = tess(it["shape"], tol, 0.5)
         v0, i0 = len(pos), len(idx)
-        pos += [(v.X, v.Y, v.Z) for v in verts]
-        idx += [k for t in tris for k in t]
-        parts.append({"name": it["name"], "label": it["name"], "color": it.get("color"), "v0": v0, "nv": len(verts), "i0": i0, "ni": len(idx) - i0, "pose": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]})
+        pos += V.tolist()
+        idx += (T + 0).ravel().tolist()
+        parts.append({"name": it["name"], "label": it["name"], "color": it.get("color"), "v0": v0, "nv": len(V), "i0": i0, "ni": len(idx) - i0, "pose": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]})
     eye = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]
     motions, moving = [], set()
     for mo, f in mos:
@@ -351,12 +380,10 @@ def render(items, path, view, title, pose=None, transparent=False):
     ax.set_proj_type("ortho")
     lo, hi = np.array([1e9] * 3), np.array([-1e9] * 3)
     light = np.array([0.4, -0.6, 0.7]); light /= np.linalg.norm(light)
+    tol = mesh_tol(items, 4_000_001) * 0.6          # ~0.1% of the model's size: plenty for a 650 px picture
     for it in items:
-        shape = it["shape"]
-        if pose and it["name"] in pose:
-            shape = shape.moved(pose[it["name"]])
-        verts, tris = shape.tessellate(0.05, 0.3)
-        V = np.array([[v.X, v.Y, v.Z] for v in verts]); T = np.array(tris)
+        V, T = tess(it["shape"], tol, 0.4)
+        V = moved_verts(V, (pose or {}).get(it["name"]))
         if not len(T):
             continue
         P = V[T]
@@ -374,6 +401,20 @@ def render(items, path, view, title, pose=None, transparent=False):
         fig.savefig(path, bbox_inches="tight", pad_inches=0.02, transparent=True); plt.close(fig); return
     ax.set_title(title, fontsize=9)
     fig.savefig(path, bbox_inches="tight", facecolor="white"); plt.close(fig)
+
+
+def write_stl(items, path, tol):
+    """Binary STL of all pieces from the cached triangulation (build123d's export_stl re-triangulates very finely)."""
+    import numpy as np
+    chunks = []
+    for it in items:
+        V, T = tess(it["shape"], tol, 0.5)
+        if len(T): chunks.append(V[T])
+    P = np.concatenate(chunks) if chunks else np.zeros((0, 3, 3))
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); n /= (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
+    rec = np.zeros(len(P), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]); rec["n"] = n; rec["v"] = P
+    with open(path, "wb") as fh:
+        fh.write(b"partkit STL".ljust(80, b" ")); fh.write(np.uint32(len(P)).tobytes()); fh.write(rec.tobytes())
 
 
 def contact_sheet(paths, out):
@@ -480,7 +521,7 @@ def cmd_check(a):
     contact_sheet(pics, d / "views.png")
     from build123d import Compound, export_step, export_stl
     comp = Compound(children=[it["shape"] for it in items])
-    export_step(comp, str(d / "model.step")); export_stl(comp, str(d / "model.stl"))
+    export_step(comp, str(d / "model.step")); write_stl(items, d / "model.stl", mesh_tol(items, 4_000_001))
     try:
         nb = export_viewer(items, mos, p, d, dims=dims_of(m, p, items), steps=explode_steps(m, p, items))
         report["viewer_bytes"] = nb
