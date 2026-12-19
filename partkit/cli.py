@@ -12,6 +12,7 @@ Instructions for the AI: https://www.danishhumair.com/parts/chat.md
   partkit pair part.py --drawing drawing.png # vendor drawing next to the model views (local only, never uploaded)
   partkit submit part.py --model "AI name" [--contributor "Name"] [--note "what changed"] [--fixes 3,5] [--token pct_...]
   partkit status part.py                     # the part's versions and comments
+  partkit comment gn-810 "what is wrong"     # report a problem with a library part you used
   partkit core [gn-237 --size 40 --holes]    # core-library parts as real STEP geometry + joints, every catalogue size
 
 (`python partkit.py ...` works the same if you only have this file.)
@@ -706,6 +707,15 @@ def cmd_pair(a):
     print(f"Drawing (left) next to model views (right): {p}\nLook at it yourself, then show it to the person. It is never uploaded.")
 
 
+def cmd_comment(a):
+    """Report a problem with a part you used (wrong size, its motion jams, missing info) so the next version fixes it."""
+    pid = a.id if (a.id.startswith("core:") or "T" in a.id[:16]) else "core:" + a.id     # a core slug (gn-810) or a community id
+    r = api("/comment", {"id": pid, "body": a.text, "name": a.name, "key": contributor_key()})
+    if r.get("error"): sys.exit(r["error"])
+    page = f"part.html?part={pid[5:]}" if pid.startswith("core:") else f"c.html?id={pid}"
+    print(f"Posted comment #{r.get('id')} on {pid}: https://www.danishhumair.com/parts/{page}")
+
+
 def cmd_core(a):
     """Core-library parts as real geometry at every catalogue size (STEP per piece, joints, solved motion)."""
     from partkit import core as C
@@ -746,9 +756,10 @@ def main():
     sp.add_parser("next")
     pr = sp.add_parser("pair"); pr.add_argument("script"); pr.add_argument("--drawing", required=True); pr.add_argument("--page", type=int, default=0)
     sp.add_parser("example")
+    cm = sp.add_parser("comment", help="report a problem with a library part you used"); cm.add_argument("id", help="core slug (gn-810) or community part id"); cm.add_argument("text"); cm.add_argument("--name", default="Anonymous")
     co = sp.add_parser("core", help="core-library parts as real geometry: list them, or show one size"); co.add_argument("slug", nargs="?"); co.add_argument("--size"); co.add_argument("--holes", action="store_true")
     a = ap.parse_args()
-    {"check": cmd_check, "submit": cmd_submit, "pair": cmd_pair, "example": cmd_example, "status": cmd_status, "get": cmd_get, "next": cmd_next, "core": cmd_core}[a.cmd](a)
+    {"check": cmd_check, "submit": cmd_submit, "pair": cmd_pair, "example": cmd_example, "status": cmd_status, "get": cmd_get, "next": cmd_next, "core": cmd_core, "comment": cmd_comment}[a.cmd](a)
 
 
 if __name__ == "__main__":
