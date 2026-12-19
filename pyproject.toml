@@ -9,7 +9,7 @@ description = "Build, check and submit moving mechanical parts for the Open Para
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
-dependencies = ["build123d", "matplotlib", "pillow"]
+dependencies = ["build123d>=0.9,<0.15", "matplotlib", "pillow"]   # 0.15 moved to nanocct bindings; partkit uses OCP directly
 
 [project.scripts]
 partkit = "partkit.cli:main"
